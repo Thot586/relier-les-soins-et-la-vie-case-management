@@ -1,0 +1,45 @@
+# Case management : relier les soins et la vie
+
+Ce que fait un case manager, et ce que montrent les études. 2 chapitres, 34 sources, 3 messages clés par chapitre.
+
+État : contrôle scientifique fait le 25 décembre 2026, voir `docs/controle-scientifique.md`. Les pages de droit n'ont pas encore été relues par un juriste : elles le disent.
+
+## Les messages clés
+
+### 1. Le case manager relie la personne et les services
+
+- Le case manager relie soins, droits et vie quotidienne.
+- La personne choisit ses objectifs, à partir de ses forces.
+- Il fait le lien entre les intervenants et ne travaille pas seul.
+
+### 2. L’intensité s’ajuste et les preuves varient
+
+- Le suivi intensif réduit surtout l’hôpital chez les personnes souvent hospitalisées.
+- Le FACT ajuste l’intensité, avec des preuves encore limitées.
+- Les résultats dépendent du public et des soins existants.
+
+## Voir le cours
+
+En ligne : https://thot586.github.io/relier-les-soins-et-la-vie-case-management/
+
+Ou ouvrir `index.html` dans un navigateur. La page est seule : elle n'a pas besoin d'internet.
+
+- Avancer : Espace, Entrée, flèche droite, Page suivante, ou le bouton. Au téléphone, glisser le doigt.
+- Reculer : Maj + Espace, flèche gauche, Page précédente.
+- Le menu en haut à gauche ouvre le plan. Un mot souligné montre son explication.
+- L'impression donne une version sur papier.
+
+## Modifier le cours
+
+Tout le contenu est dans `cours.json`. Python 3 suffit.
+
+```bash
+python3 outils/controle.py cours.json     # textes, sources et forme
+python3 outils/construire.py              # refait index.html
+node outils/regarde.js index.html /tmp/vues   # essai à 7 tailles d'écran, demande Playwright
+```
+
+## Auteur et licence
+
+Dr FENOHASINA T.J. Felicien, psychiatre. Licence CC BY-NC-SA 4.0 pour le texte : voir `LICENCE.md`.
+Les situations sont fictives. Ce cours informe. Il ne remplace ni un avis médical, ni un avis juridique.

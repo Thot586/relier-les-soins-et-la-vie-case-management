@@ -1,0 +1,1176 @@
+{
+ "titre": "Case management : relier les soins et la vie",
+ "sous_titre": "Ce que fait un case manager, et ce que montrent les études.",
+ "public": "Pour les étudiants, les professionnels et les personnes concernées.",
+ "piece": "rouages",
+ "chapitres": [
+  {
+   "id": "metier",
+   "titre": "Le case manager relie la personne et les services",
+   "piece": "rouages",
+   "objectifs": [
+    "Décrire les tâches d’un case manager.",
+    "Formuler un objectif à partir des forces d’une personne.",
+    "Distinguer référent, coordinateur de parcours et gestionnaire de cas."
+   ],
+   "vrai_faux": [
+    {
+     "affirmation": "Le case manager fait lui-même toutes les démarches.",
+     "reponse": false,
+     "explication": "Il coordonne les intervenants. Selon le modèle, il donne aussi une partie des soins.",
+     "sources": [
+      "referent2019"
+     ]
+    },
+    {
+     "affirmation": "La personne peut s’opposer au partage de ses informations.",
+     "reponse": true,
+     "explication": "Elle doit connaître ce droit. Elle peut l’utiliser à tout moment.",
+     "sources": [
+      "has2018"
+     ]
+    },
+    {
+     "affirmation": "L’équipe choisit seule les objectifs de la personne.",
+     "reponse": false,
+     "explication": "La personne est l’actrice principale de son accompagnement.",
+     "sources": [
+      "has2018",
+      "ibrahim2014"
+     ]
+    }
+   ],
+   "cas": {
+    "situation": [
+     "M. T. K. a 34 ans.",
+     "Il vit avec une schizophrénie.",
+     "Il sort d’un séjour à l’hôpital.",
+     "Son loyer a 2 mois de retard.",
+     "Il dit vouloir reprendre la cuisine."
+    ],
+    "question": "Par où commencer avec lui ?",
+    "suite": [
+     "Il a manqué 2 rendez-vous de soins.",
+     "Un voisin dit qu’il « refuse tout ».",
+     "M. T. K. suit depuis peu un stage en cuisine.",
+     "Les rendez-vous tombaient pendant ce stage."
+    ],
+    "issue": [
+     "Demander à M. T. K. ce qui s’est passé.",
+     "Déplacer les rendez-vous avec son accord.",
+     "Traiter le loyer avec un travailleur social.",
+     "Garder la cuisine comme objectif choisi."
+    ],
+    "incertain": [
+     "Le voisin ne connaît pas toute la situation.",
+     "La suite du stage reste inconnue.",
+     "Son état de santé peut changer."
+    ]
+   },
+   "ecrans": [
+    {
+     "titre": "Le case manager relie soins et vie quotidienne",
+     "texte": [
+      "Le case manager est le professionnel de référence.",
+      "Il évalue et planifie avec la personne.",
+      "Puis il met en lien et suit le plan."
+     ],
+     "schema": {
+      "type": "etapes",
+      "titre": "Un cycle qui recommence",
+      "items": [
+       {
+        "titre": "Évaluer",
+        "texte": "Besoins, forces, envies"
+       },
+       {
+        "titre": "Planifier",
+        "texte": "Des objectifs choisis ensemble"
+       },
+       {
+        "titre": "Relier",
+        "texte": "Soins, logement, droits, activités"
+       },
+       {
+        "titre": "Suivre",
+        "texte": "Ce qui avance ou bloque"
+       },
+       {
+        "titre": "Revoir",
+        "texte": "Le plan change avec la vie"
+       }
+      ]
+     },
+     "detail": {
+      "titre": "Une définition et des activités citées par la HAS",
+      "texte": [
+       "La Haute Autorité de santé, ou HAS, cite une définition de sociétés de case management américaine et australienne.",
+       "Le case management y évalue les besoins, planifie, facilite et coordonne les soins.",
+       "La liste comprend l’évaluation globale, le plan, l’information, le suivi, la réévaluation et le retour d’informations au médecin traitant.",
+       "Le mot « case » veut dire « cas ». Des personnes concernées le jugent péjoratif.",
+       "Rapp et Goscha le rappellent : ce sont les services qu’il faut organiser, pas les personnes."
+      ]
+     },
+     "critique": {
+      "force": 1,
+      "texte": [
+       "La note de la HAS date de 2014. Elle porte sur les soins de premier recours, pas sur la seule psychiatrie.",
+       "Elle cite des études aux résultats mitigés. Elles concernent surtout d’autres publics que la psychiatrie. Le même mot recouvre des pratiques très différentes."
+      ]
+     },
+     "sources": [
+      "has2014",
+      "rapp2004",
+      "harrison"
+     ]
+    },
+    {
+     "titre": "Le modèle des forces part des capacités",
+     "texte": [
+      "Ce modèle regarde d’abord ce que la personne sait faire.",
+      "Il cherche aussi des appuis dans son quartier.",
+      "Rapp et Goscha l’ont développé aux États-Unis."
+     ],
+     "schema": {
+      "type": "comparaison",
+      "titre": "Deux façons de regarder une situation",
+      "colonnes": [
+       {
+        "titre": "Centré sur les difficultés",
+        "items": [
+         "Liste des symptômes",
+         "Liste des manques",
+         "Services spécialisés seulement"
+        ]
+       },
+       {
+        "titre": "Centré sur les forces",
+        "items": [
+         "Talents et envies",
+         "Personnes ressources",
+         "Lieux ouverts à tous"
+        ]
+       }
+      ]
+     },
+     "detail": {
+      "titre": "Les outils et l’organisation du modèle des forces",
+      "texte": [
+       "Deux outils reviennent : une évaluation des forces et un plan personnel de rétablissement.",
+       "Les rencontres ont souvent lieu hors du bureau, dans les lieux de vie.",
+       "Les case managers suivent peu de personnes et se réunissent chaque semaine en supervision de groupe.",
+       "Le rétablissement désigne le chemin vers une vie choisie, avec ou sans symptômes."
+      ]
+     },
+     "critique": {
+      "force": 2,
+      "texte": [
+       "Une méta-analyse de 2014 réunit 5 études et moins de 200 personnes. Elle ne trouve pas de gain de fonctionnement ni de qualité de vie.",
+       "Pour les symptômes, le résultat favorisait les autres prises en charge. Sans une étude très différente, l’écart disparaît.",
+       "Ces études sont anciennes, petites et peu précises. Aucune n’a eu lieu en France. Des essais plus récents ne concordent pas. En Israël, avec 1276 personnes, la qualité de vie s’améliore. À Hong Kong, avec 209 personnes, il y a peu de différences.",
+       "La revue de Rapp et Goscha partait des études positives. Elle ne mesure pas l’efficacité moyenne."
+      ]
+     },
+     "sources": [
+      "tse2021",
+      "ibrahim2014",
+      "rapp2004",
+      "gelkopf2016",
+      "tse2022"
+     ]
+    },
+    {
+     "titre": "La personne choisit ses objectifs",
+     "texte": [
+      "La personne décide de ce qui compte pour elle.",
+      "Le case manager l’aide à le rendre concret.",
+      "Les objectifs sont écrits dans un plan personnel."
+     ],
+     "schema": {
+      "type": "etapes",
+      "titre": "Exemple fictif : reprendre la cuisine",
+      "items": [
+       {
+        "titre": "Envie",
+        "texte": "« Je veux recuisiner »"
+       },
+       {
+        "titre": "Force",
+        "texte": "Elle connaît des recettes"
+       },
+       {
+        "titre": "Appui",
+        "texte": "Un atelier près de chez elle"
+       },
+       {
+        "titre": "Premier pas",
+        "texte": "Visiter l’atelier cette semaine"
+       }
+      ]
+     },
+     "detail": {
+      "titre": "La place de la personne selon la HAS",
+      "texte": [
+       "La recommandation de 2018 sur le handicap dit que la personne est l’actrice principale de son accompagnement.",
+       "L’intervention de tiers demande son accord. Avec une mesure de protection, son avis compte toujours. Si son état le permet, la personne protégée décide seule de ses soins. Sinon, un juge peut prévoir une aide ou une représentation.",
+       "Quand la personne refuse, les professionnels cherchent à comprendre les raisons du refus."
+      ]
+     },
+     "critique": {
+      "force": 1,
+      "texte": [
+       "Il s’agit d’une recommandation de bonnes pratiques. Elle repose sur des principes et des avis, sans mesure d’effet.",
+       "Choisir suppose des informations claires et de vraies options. Une offre locale pauvre limite le choix."
+      ]
+     },
+     "sources": [
+      "has2018",
+      "ibrahim2014",
+      "sp_sante"
+     ]
+    },
+    {
+     "titre": "Le case manager défend l’accès aux droits",
+     "texte": [
+      "Il aide à obtenir des prestations sociales.",
+      "Il facilite aussi l’accès aux soins.",
+      "Il ne décide pas à la place de la personne."
+     ],
+     "schema": {
+      "type": "comparaison",
+      "titre": "Défendre sans prendre la place",
+      "colonnes": [
+       {
+        "titre": "Il peut",
+        "items": [
+         "Expliquer un droit",
+         "Préparer un rendez-vous",
+         "Relancer un service"
+        ]
+       },
+       {
+        "titre": "La personne garde",
+        "items": [
+         "Ses choix",
+         "Sa parole",
+         "Son droit de dire non"
+        ]
+       }
+      ]
+     },
+     "detail": {
+      "titre": "Ce que les textes appellent la défense des intérêts",
+      "texte": [
+       "La note de la HAS cite la « défense des intérêts du patient » : accès aux prestations sociales et aux soins.",
+       "Défendre un droit ne fait pas du case manager un avocat ni un représentant légal."
+      ]
+     },
+     "critique": {
+      "force": 1,
+      "texte": [
+       "Les textes cités décrivent ce rôle sans mesurer son effet.",
+       "Le case manager dépend souvent du service qui l’emploie. Un conflit de loyauté peut apparaître."
+      ]
+     },
+     "sources": [
+      "has2014",
+      "has2018"
+     ]
+    },
+    {
+     "titre": "Partager une information suit des règles",
+     "texte": [
+      "La personne est informée des échanges prévus.",
+      "Hors de l’équipe de soins, son accord est demandé.",
+      "Elle peut s’opposer à tout moment."
+     ],
+     "schema": {
+      "type": "etapes",
+      "titre": "Avant de partager une information",
+      "items": [
+       {
+        "titre": "Utile ?",
+        "texte": "Seulement ce qui sert la coordination"
+       },
+       {
+        "titre": "Qui ?",
+        "texte": "Équipe de soins ou non"
+       },
+       {
+        "titre": "Informer",
+        "texte": "Dire quoi, à qui, pourquoi"
+       },
+       {
+        "titre": "Accord",
+        "texte": "Demandé hors de l’équipe"
+       }
+      ]
+     },
+     "detail": {
+      "titre": "Ce que rappelle la recommandation de la HAS",
+      "texte": [
+       "Les professionnels d’une même équipe de soins peuvent partager les informations nécessaires à la coordination.",
+       "Le partage avec des professionnels hors de cette équipe demande un consentement préalable. Ces professionnels doivent aussi participer à la prise en charge.",
+       "Ce consentement peut être recueilli par tout moyen, y compris par voie électronique.",
+       "La personne doit connaître son droit d’opposition."
+      ]
+     },
+     "critique": {
+      "force": 1,
+      "texte": [
+       "Ce résumé vient d’une recommandation de 2018. Le texte de loi en vigueur reste la référence.",
+       "La frontière d’une équipe de soins n’est pas toujours simple quand soins et social se mêlent."
+      ]
+     },
+     "sources": [
+      "has2018"
+     ],
+     "droit": true
+    },
+    {
+     "titre": "Une petite équipe assure le relais",
+     "texte": [
+      "Le case manager ne fait pas tout lui-même.",
+      "Il coordonne les autres professionnels. Selon le modèle, il soigne aussi.",
+      "Quelques collègues peuvent assurer le relais."
+     ],
+     "schema": {
+      "type": "reseau",
+      "titre": "Un relais autour du référent",
+      "centre": "Personne et référent",
+      "autour": [
+       "Collègue de relais",
+       "Professionnel de santé",
+       "Travailleur social",
+       "Pair-aidant"
+      ]
+     },
+     "detail": {
+      "titre": "Ce que dit la recherche sur le travail en équipe",
+      "texte": [
+       "Une revue de 2023 porte sur les personnes sans domicile. Ses données sont en faveur d’une approche en équipe.",
+       "La HAS conseille de prévoir un remplacement ou un relais du coordinateur lors des transitions.",
+       "Un pair-aidant est une personne qui a connu des troubles psychiques et soutient les autres."
+      ]
+     },
+     "critique": {
+      "force": 2,
+      "texte": [
+       "La revue ne montre pas qu’un référent unique fait mieux qu’une équipe.",
+       "Ces résultats concernent le sans-abrisme. Leur application à la psychiatrie en France reste à vérifier.",
+       "Trop d’intervenants peuvent aussi brouiller le repère pour la personne."
+      ]
+     },
+     "sources": [
+      "referent2019",
+      "weightman2023",
+      "has2018"
+     ]
+    },
+    {
+     "titre": "En France, les noms du rôle varient",
+     "texte": [
+      "Plusieurs métiers français coordonnent des parcours.",
+      "Le mot anglais « case manager » reste peu précis.",
+      "Il faut regarder les missions réelles."
+     ],
+     "schema": {
+      "type": "tableau",
+      "titre": "Trois mots proches",
+      "entetes": [
+       "Mot",
+       "Cadre",
+       "Repère"
+      ],
+      "lignes": [
+       [
+        "Référent de parcours",
+        "Action sociale",
+        "La personne peut le désigner"
+       ],
+       [
+        "Coordinateur de parcours",
+        "Santé et médico-social",
+        "Il organise les liens"
+       ],
+       [
+        "Gestionnaire de cas",
+        "Anciennes MAIA, maladie d’Alzheimer",
+        "Arrêté de 2012"
+       ]
+      ]
+     },
+     "detail": {
+      "titre": "Les repères officiels",
+      "texte": [
+       "Un document de janvier 2019 décrit le référent de parcours : une vision globale des interventions sociales qu’il coordonne.",
+       "Le ministère de la santé publie une fiche métier du coordinateur de parcours en santé, datée du 7 avril 2026.",
+       "MAIA a d’abord désigné des maisons pour les malades d’Alzheimer. Le sigle a ensuite désigné une méthode pour relier les services.",
+       "La loi du 24 juillet 2019 crée les dispositifs d’appui à la coordination, ou DAC. Ils ont réuni les MAIA et d’autres réseaux."
+      ]
+     },
+     "critique": {
+      "force": 1,
+      "texte": [
+       "Ces fonctions se recouvrent en partie. Aucune ne couvre à elle seule tout le case management.",
+       "Les organisations locales changent. Le DAC du territoire renseigne sur l’offre actuelle."
+      ]
+     },
+     "sources": [
+      "referent2019",
+      "metier2026",
+      "arrete2012",
+      "dac_idf",
+      "dac_na",
+      "dac"
+     ]
+    }
+   ],
+   "messages": [
+    "Le case manager relie soins, droits et vie quotidienne.",
+    "La personne choisit ses objectifs, à partir de ses forces.",
+    "Il fait le lien entre les intervenants et ne travaille pas seul."
+   ],
+   "quiz": [
+    {
+     "question": "Que fait le case manager au début ?",
+     "choix": [
+      "Il impose un programme de soins",
+      "Il évalue la situation avec la personne",
+      "Il remplit seul tous les dossiers"
+     ],
+     "bonne": 1,
+     "explication": "Le plan vient après une évaluation partagée.",
+     "sources": [
+      "has2014"
+     ]
+    },
+    {
+     "question": "Le modèle des forces cherche d’abord :",
+     "choix": [
+      "La liste des symptômes",
+      "Le service le plus spécialisé",
+      "Les capacités et les appuis de la personne"
+     ],
+     "bonne": 2,
+     "explication": "Il part des forces et des ressources du quartier.",
+     "sources": [
+      "ibrahim2014",
+      "tse2021"
+     ]
+    },
+    {
+     "question": "Un professionnel qui suit la personne, hors de l’équipe, demande des informations. Que faire ?",
+     "choix": [
+      "Demander d’abord l’accord de la personne",
+      "Envoyer tout le dossier",
+      "Répondre sans prévenir la personne"
+     ],
+     "bonne": 0,
+     "explication": "Hors de l’équipe de soins, son consentement est requis. Seul le nécessaire est partagé.",
+     "sources": [
+      "has2018"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "preuves",
+   "titre": "L’intensité s’ajuste et les preuves varient",
+   "piece": "rouages",
+   "objectifs": [
+    "Comparer les principaux modèles de suivi.",
+    "Citer une limite des études sur le suivi intensif.",
+    "Expliquer le rôle des soins habituels dans les résultats."
+   ],
+   "vrai_faux": [
+    {
+     "affirmation": "Le suivi intensif réduit toujours les jours à l’hôpital.",
+     "reponse": false,
+     "explication": "Il les réduit surtout quand les hospitalisations étaient nombreuses.",
+     "sources": [
+      "burns2007"
+     ]
+    },
+    {
+     "affirmation": "Le modèle FACT garde la même équipe quand l’intensité change.",
+     "reponse": true,
+     "explication": "L’équipe renforce puis allège son aide.",
+     "sources": [
+      "delespaul2023",
+      "tang2025"
+     ]
+    },
+    {
+     "affirmation": "Le modèle des forces a prouvé une meilleure qualité de vie.",
+     "reponse": false,
+     "explication": "La méta-analyse de 2014 ne trouve pas cet effet. Les essais plus récents ne concordent pas.",
+     "sources": [
+      "ibrahim2014"
+     ]
+    }
+   ],
+   "cas": {
+    "situation": [
+     "Mme A. S. a 22 ans.",
+     "Elle a vécu un premier épisode psychotique.",
+     "Elle a été hospitalisée 2 fois cette année.",
+     "Une équipe spécialisée la suit."
+    ],
+    "question": "Quelle aide proposer pour la suite ?",
+    "suite": [
+     "Depuis 3 mois, elle ne retourne pas à l’hôpital.",
+     "Elle dit : « Tout va très bien. »",
+     "Elle a quitté ses études.",
+     "Elle sort peu et dort mal."
+    ],
+    "issue": [
+     "L’absence d’hospitalisation ne dit pas tout.",
+     "Reparler avec elle de ses projets et difficultés. Faire vite évaluer son état par un soignant. Cette évaluation recherche aussi des idées suicidaires. En cas d’idées suicidaires, le 3114 peut être appelé.",
+     "Décider avec elle du rythme des contacts.",
+     "Prévoir des relais avant de réduire l’aide."
+    ],
+    "incertain": [
+     "La bonne durée du suivi reste inconnue.",
+     "Ces signes peuvent avoir plusieurs causes.",
+     "Une évaluation soignante est nécessaire."
+    ]
+   },
+   "ecrans": [
+    {
+     "titre": "Les modèles diffèrent par leur intensité",
+     "texte": [
+      "Certains modèles mettent surtout en lien.",
+      "D’autres donnent aussi des soins, souvent à domicile.",
+      "Un suivi intensif limite le nombre de personnes par professionnel."
+     ],
+     "schema": {
+      "type": "niveaux",
+      "titre": "Du suivi léger au suivi complet",
+      "items": [
+       {
+        "titre": "Courtage",
+        "texte": "Il oriente vers les services"
+       },
+       {
+        "titre": "Clinique",
+        "texte": "Il soigne et coordonne"
+       },
+       {
+        "titre": "Intensif",
+        "texte": "Peu de personnes par professionnel"
+       },
+       {
+        "titre": "Suivi assertif ACT",
+        "texte": "Une équipe va vers les personnes"
+       }
+      ]
+     },
+     "detail": {
+      "titre": "Les noms utilisés dans les études",
+      "texte": [
+       "Le courtage, « brokerage » en anglais, est la forme la plus ancienne. Le case manager oriente sans soigner.",
+       "Le case management clinique est assuré par un soignant. Il suit en général plus de personnes qu’en suivi intensif.",
+       "L’ICM, ou « intensive case management », désigne un suivi intensif. Chaque case manager suit moins de 20 personnes.",
+       "L’ACT, ou « assertive community treatment », est une équipe mobile complète, avec une offre 24 heures sur 24.",
+       "Le modèle des forces décrit surtout une manière de travailler. Il prévoit aussi peu de personnes par professionnel."
+      ]
+     },
+     "critique": {
+      "force": 2,
+      "texte": [
+       "Les frontières entre modèles sont floues. ICM et ACT sont souvent employés l’un pour l’autre.",
+       "Le nom d’une équipe ne suffit pas. Il faut connaître ses effectifs, ses horaires et ses pratiques."
+      ]
+     },
+     "sources": [
+      "dieterich2017",
+      "mueser1998",
+      "harrison"
+     ]
+    },
+    {
+     "titre": "Le suivi intensif limite les abandons",
+     "texte": [
+      "Une revue Cochrane réunit 40 essais avec tirage au sort.",
+      "Le suivi intensif est comparé aux soins habituels ou moins intensifs.",
+      "Il réduit un peu les jours d’hôpital.",
+      "La confiance dans ces résultats est faible."
+     ],
+     "schema": {
+      "type": "pour100",
+      "titre": "Personnes qui quittent l’étude",
+      "n": 23,
+      "legende": "Sur 100 personnes en suivi intensif, environ 23 partent.",
+      "reste": "77 restent. Avec les soins habituels, 67 restent."
+     },
+     "detail": {
+      "titre": "Les chiffres de la revue Cochrane de 2017",
+      "texte": [
+       "La revue Cochrane est une revue systématique faite selon une méthode stricte. Elle compte 7524 personnes.",
+       "Avec les soins habituels, 33 personnes sur 100 quittaient l’étude, contre environ 23 avec le suivi intensif.",
+       "Face aux soins habituels, l’hôpital baisse d’environ 1 jour par mois. La confiance est faible.",
+       "Face à un suivi moins intensif, les jours d’hôpital ne changent probablement pas, ou très peu.",
+       "Une revue plus ancienne de 75 études concluait aussi à un logement plus stable."
+      ]
+     },
+     "critique": {
+      "force": 3,
+      "texte": [
+       "Quitter une étude n’est pas exactement quitter les soins. C’est un signe indirect d’engagement.",
+       "La plupart des essais risquaient de ne publier qu’une partie des résultats.",
+       "Les effets sur les symptômes et la qualité de vie restent incertains."
+      ]
+     },
+     "sources": [
+      "dieterich2017",
+      "mueser1998"
+     ]
+    },
+    {
+     "titre": "L’effet dépend des soins habituels",
+     "texte": [
+      "Les études comparent avec des soins très différents.",
+      "Le gain est plus net si l’hôpital est très utilisé.",
+      "Il est faible si l’hôpital est déjà peu utilisé."
+     ],
+     "schema": {
+      "type": "comparaison",
+      "titre": "Le même modèle, deux contextes",
+      "colonnes": [
+       {
+        "titre": "Beaucoup d’hôpital avant",
+        "items": [
+         "Gain plus probable",
+         "Moins de jours d’hôpital"
+        ]
+       },
+       {
+        "titre": "Peu d’hôpital avant",
+        "items": [
+         "Gain plus faible",
+         "Peu de jours à gagner"
+        ]
+       }
+      ]
+     },
+     "detail": {
+      "titre": "La méta-régression de Burns",
+      "texte": [
+       "Une méta-régression cherche pourquoi les essais donnent des résultats différents.",
+       "Celle de 2007 portait sur 29 essais exploitables. Le niveau d’hospitalisation de départ expliquait une part des écarts.",
+       "L’organisation en équipe comptait aussi, mais ce résultat était moins solide."
+      ]
+     },
+     "critique": {
+      "force": 3,
+      "texte": [
+       "Cette analyse compare des essais entre eux. Elle montre une association, pas une preuve de cause.",
+       "Les soins habituels en France diffèrent de ceux des essais. Le résultat ne se transpose pas directement."
+      ]
+     },
+     "sources": [
+      "burns2007",
+      "dieterich2017"
+     ]
+    },
+    {
+     "titre": "Le FACT ajuste l’intensité dans la même équipe",
+     "texte": [
+      "FACT veut dire « suivi intensif flexible » dans la communauté.",
+      "L’équipe renforce son aide pendant les périodes difficiles.",
+      "Elle l’allège quand la situation se calme."
+     ],
+     "schema": {
+      "type": "comparaison",
+      "titre": "Une équipe, deux rythmes",
+      "colonnes": [
+       {
+        "titre": "Période calme",
+        "items": [
+         "Un référent",
+         "Contacts espacés"
+        ]
+       },
+       {
+        "titre": "Période difficile",
+        "items": [
+         "Toute l’équipe",
+         "Contacts rapprochés"
+        ]
+       }
+      ]
+     },
+     "detail": {
+      "titre": "D’où vient le FACT",
+      "texte": [
+       "FACT signifie « flexible assertive community treatment ». Le modèle vient des Pays-Bas.",
+       "Selon Philippe Delespaul, professeur à Maastricht, une équipe d’environ 10 à 12 postes suit 200 personnes.",
+       "La personne garde la même équipe quand l’intensité baisse."
+      ]
+     },
+     "critique": {
+      "force": 2,
+      "texte": [
+       "Au Danemark, une étude sans tirage au sort trouve moins d’admissions. Les jours d’hôpital et la contrainte ne changent pas.",
+       "Une autre étude danoise trouve un fonctionnement un peu moins bon qu’en ACT. Ses limites sont importantes.",
+       "En Norvège, la contrainte et les jours d’hôpital diminuent après l’entrée en FACT. Cette étude n’a pas de groupe de comparaison.",
+       "En 2025, des auteurs notaient l’absence de nouvelle revue des preuves depuis 2014. Aucune de ces études n’est française."
+      ]
+     },
+     "sources": [
+      "delespaul2023",
+      "tang2025",
+      "trane2021",
+      "nielsen2021",
+      "nielsen2023",
+      "brekke2025"
+     ]
+    },
+    {
+     "titre": "Des équipes renforcent l’aide aux moments difficiles",
+     "texte": [
+      "Une équipe de crise peut soigner à domicile.",
+      "La CTI est une aide pendant un passage fragile.",
+      "Après une sortie d’hôpital, elle dure 9 mois."
+     ],
+     "schema": {
+      "type": "comparaison",
+      "titre": "Deux aides ciblées",
+      "colonnes": [
+       {
+        "titre": "Crise à domicile",
+        "items": [
+         "Pendant la crise",
+         "Proches moins chargés",
+         "Meilleure satisfaction"
+        ]
+       },
+       {
+        "titre": "CTI après sortie",
+        "items": [
+         "Pendant la transition",
+         "Moins de vie sans logement",
+         "Relais durables recherchés"
+        ]
+       }
+      ]
+     },
+     "detail": {
+      "titre": "Les études sur la crise et la transition",
+      "texte": [
+       "La revue Cochrane de 2015 réunit 8 essais et 1144 personnes. La confiance va de faible à modérée.",
+       "Un essai à Londres teste une équipe de crise disponible 24 heures sur 24. Les admissions baissent sur 8 semaines.",
+       "La CTI, ou « critical time intervention », transfère peu à peu l’appui vers les services du territoire.",
+       "Dans un essai de 150 personnes, la CTI réduit le retour à la rue et les réhospitalisations."
+      ]
+     },
+     "critique": {
+      "force": 2,
+      "texte": [
+       "Les essais de crise sont petits. L’effet sur les réadmissions à 6 mois reste incertain.",
+       "La CTI repose ici sur un essai américain avec des personnes auparavant sans domicile. La marge d’erreur est large.",
+       "Une revue de 13 études la juge favorable au logement et au lien avec les services. Son mécanisme reste mal connu."
+      ]
+     },
+     "sources": [
+      "murphy2015",
+      "johnson2005",
+      "herman2011",
+      "tomita2012",
+      "manuel2023"
+     ]
+    },
+    {
+     "titre": "L’intervention précoce aide après un premier épisode",
+     "texte": [
+      "Une équipe spécialisée suit les premiers épisodes psychotiques.",
+      "Elle réduit les hospitalisations et les ruptures de soins.",
+      "Ces gains peuvent s’affaiblir après son arrêt."
+     ],
+     "schema": {
+      "type": "etapes",
+      "titre": "Le parcours à préparer",
+      "items": [
+       {
+        "titre": "Premier épisode",
+        "texte": "Besoin de soins rapides"
+       },
+       {
+        "titre": "Suivi spécialisé",
+        "texte": "Soins, études, emploi"
+       },
+       {
+        "titre": "Relais",
+        "texte": "Préparé avec la personne"
+       },
+       {
+        "titre": "Après",
+        "texte": "Rester attentif aux difficultés"
+       }
+      ]
+     },
+     "detail": {
+      "titre": "Les deux revues utilisées",
+      "texte": [
+       "Une méta-analyse de 2018 réunit 10 essais et 2176 personnes. Une méta-analyse combine les chiffres de plusieurs études.",
+       "Face aux soins habituels, le risque d’hospitalisation baisse d’environ un quart. La présence aux études ou au travail augmente un peu.",
+       "Une revue Cochrane de 2020 étudie la prolongation après environ 2 ans. Si l’équipe spécialisée continue, 15 personnes sur 100 rompent le suivi. Si les soins habituels prennent le relais, elles sont 34. Les autres résultats restent incertains."
+      ]
+     },
+     "critique": {
+      "force": 3,
+      "texte": [
+       "La méta-analyse de 2018 mesure les effets pendant le suivi, pas des années après.",
+       "Pour la prolongation, la confiance est faible à très faible. La bonne durée reste débattue.",
+       "Les équipes d’intervention précoce combinent plusieurs soins. L’effet ne revient pas au seul case management."
+      ]
+     },
+     "sources": [
+      "correll2018",
+      "puntis2020",
+      "challis2013"
+     ]
+    },
+    {
+     "titre": "En France, les preuves restent limitées",
+     "texte": [
+      "L’essai « Un chez-soi d’abord » a eu lieu en France.",
+      "Logement et suivi intensif sont comparés aux services habituels.",
+      "Après 4 ans, le logement est plus stable."
+     ],
+     "schema": {
+      "type": "comparaison",
+      "titre": "Résultats à 4 ans",
+      "colonnes": [
+       {
+        "titre": "Mieux",
+        "items": [
+         "Logement stable",
+         "Jours d’hôpital moindres",
+         "Autonomie"
+        ]
+       },
+       {
+        "titre": "Pas mieux ou moins bien",
+        "items": [
+         "Rétablissement personnel",
+         "Symptômes déclarés",
+         "Alcool plus consommé"
+        ]
+       }
+      ]
+     },
+     "detail": {
+      "titre": "L’essai français et ses participants",
+      "texte": [
+       "Il compare 703 personnes sans domicile ou mal logées, dans 4 villes. Elles sont réparties par tirage au sort.",
+       "Elles vivaient avec une schizophrénie ou un trouble bipolaire.",
+       "Une revue sur le sans-abrisme trouve aussi que le case management aide au logement. La santé mentale ne change pas nettement."
+      ]
+     },
+     "critique": {
+      "force": 2,
+      "texte": [
+       "Le logement et l’équipe sont donnés ensemble. L’essai ne sépare pas leurs effets.",
+       "Il ne dit rien du case management pour les autres publics.",
+       "La revue Cochrane réunit des essais d’Australie, du Canada, de Chine, d’Europe et des États-Unis.",
+       "Peu de données françaises comparent ces modèles en psychiatrie générale. Une absence de preuve n’est pas une preuve d’absence d’effet."
+      ]
+     },
+     "sources": [
+      "loubiere2022",
+      "dieterich2017",
+      "weightman2023"
+     ]
+    }
+   ],
+   "messages": [
+    "Le suivi intensif réduit surtout l’hôpital chez les personnes souvent hospitalisées.",
+    "Le FACT ajuste l’intensité, avec des preuves encore limitées.",
+    "Les résultats dépendent du public et des soins existants."
+   ],
+   "quiz": [
+    {
+     "question": "Quand le suivi intensif réduit-il surtout l’hôpital ?",
+     "choix": [
+      "Quand l’hôpital était déjà peu utilisé",
+      "Quand aucun service n’intervient",
+      "Quand l’hôpital était très utilisé avant"
+     ],
+     "bonne": 2,
+     "explication": "Le gain possible dépend du point de départ.",
+     "sources": [
+      "burns2007"
+     ]
+    },
+    {
+     "question": "À quel moment la CTI intervient-elle ?",
+     "choix": [
+      "Pendant toute la vie",
+      "Lors d’une transition, pour un temps limité",
+      "Seulement à l’intérieur de l’hôpital"
+     ],
+     "bonne": 1,
+     "explication": "Elle prépare aussi le relais avec le territoire.",
+     "sources": [
+      "herman2011",
+      "manuel2023"
+     ]
+    },
+    {
+     "question": "Que montrent les études sur les équipes de crise à domicile ?",
+     "choix": [
+      "Elles peuvent alléger la charge des proches",
+      "Elles suppriment toute hospitalisation",
+      "Leurs preuves sont très solides"
+     ],
+     "bonne": 0,
+     "explication": "La revue Cochrane trouve cet effet, avec une confiance faible.",
+     "sources": [
+      "murphy2015"
+     ]
+    }
+   ]
+  }
+ ],
+ "glossaire": {
+  "case management": "Accompagnement qui évalue les besoins, planifie avec la personne et coordonne l’aide.",
+  "case manager": "Professionnel référent. Il relie la personne aux services et suit le plan.",
+  "rétablissement": "Chemin vers une vie choisie, avec ou sans symptômes.",
+  "HAS": "Haute Autorité de santé. Elle publie des recommandations en France.",
+  "pair-aidant": "Personne qui a connu des troubles psychiques et soutient d’autres personnes.",
+  "MAIA": "Ancien dispositif lié à la maladie d’Alzheimer. Il a rejoint les DAC.",
+  "DAC": "Dispositif d’appui à la coordination. Il aide pour les parcours complexes.",
+  "ACT": "Suivi assertif. Une équipe mobile complète va vers les personnes.",
+  "ICM": "Suivi intensif. Chaque professionnel accompagne peu de personnes.",
+  "FACT": "Suivi intensif flexible. La même équipe ajuste le rythme de son aide.",
+  "CTI": "Aide de durée limitée pendant un passage fragile, comme une sortie d’hôpital.",
+  "Cochrane": "Réseau qui publie des revues de la recherche avec une méthode stricte.",
+  "méta-analyse": "Calcul qui combine les résultats de plusieurs études."
+ },
+ "sources": {
+  "has2014": {
+   "apa": "Haute Autorité de santé. (2014). Coordination des parcours. Comment organiser l’appui aux professionnels de soins primaires ? Note méthodologique et de synthèse documentaire.",
+   "url": "https://www.has-sante.fr/upload/docs/application/pdf/2014-09/note_appui_coordo_25_09_14.pdf",
+   "doi": null,
+   "nature": "recommandation",
+   "court": "HAS, 2014"
+  },
+  "has2018": {
+   "apa": "Haute Autorité de Santé. (2018). Pratiques de coopération et de coordination du parcours de la personne en situation de handicap. Recommandations de bonnes pratiques professionnelles, volet 1.",
+   "url": "https://www.has-sante.fr/upload/docs/application/pdf/2018-03/web_rbpp_coordination.pdf",
+   "doi": null,
+   "nature": "recommandation",
+   "court": "HAS, 2018"
+  },
+  "referent2019": {
+   "apa": "Mise en œuvre de la démarche du référent de parcours. Document de référence. (2019, janvier). solidarites.gouv.fr.",
+   "url": "https://solidarites.gouv.fr/sites/solidarite/files/2022-12/5._referentiel_referent_de_parcours.pdf",
+   "doi": null,
+   "nature": "page officielle",
+   "court": "Référent de parcours, 2019",
+   "droit": true
+  },
+  "metier2026": {
+   "apa": "Ministère chargé de la santé. (2026, 7 avril). Coordinateur(trice) de parcours en santé.",
+   "url": "https://sante.gouv.fr/coordinateurtrice-de-parcours-en-sante",
+   "doi": null,
+   "nature": "page officielle",
+   "court": "Ministère de la santé, 2026"
+  },
+  "arrete2012": {
+   "apa": "Arrêté du 8 novembre 2012 fixant les référentiels d’activités et de compétences pour exercer le rôle et les missions du gestionnaire de cas dans les maisons pour l’autonomie et l’intégration des malades d’Alzheimer.",
+   "url": "https://affairesjuridiques.aphp.fr/textes/arrete-du-8-novembre-2012-fixant-les-referentiels-dactivites-et-de-competences-pour-exercer-le-role-et-les-missions-du-gestionnaire-de-cas-dans-les-maisons-pour-lautonomie-et-lintegration-des-ma/?pdf=611944",
+   "doi": null,
+   "nature": "loi",
+   "court": "Arrêté du 8 novembre 2012",
+   "droit": true
+  },
+  "dac_idf": {
+   "apa": "Agence régionale de santé Île-de-France. (s. d.). Les dispositifs d’appui à la coordination (DAC).",
+   "url": "https://www.iledefrance.ars.sante.fr/les-dispositifs-dappui-la-coordination-dac",
+   "doi": null,
+   "nature": "page officielle",
+   "court": "ARS Île-de-France"
+  },
+  "dac_na": {
+   "apa": "Agence régionale de santé Nouvelle-Aquitaine. (s. d.). Dispositifs d’appui à la coordination (DAC).",
+   "url": "https://www.nouvelle-aquitaine.ars.sante.fr/dispositifs-dappui-la-coordination-dac-5",
+   "doi": null,
+   "nature": "page officielle",
+   "court": "ARS Nouvelle-Aquitaine"
+  },
+  "rapp2004": {
+   "apa": "Rapp, C. A., & Goscha, R. J. (2004). The principles of effective case management of mental health services. Psychiatric Rehabilitation Journal, 27(4), 319-333. https://doi.org/10.2975/27.2004.319.333",
+   "url": "https://doi.org/10.2975/27.2004.319.333",
+   "doi": "10.2975/27.2004.319.333",
+   "nature": "revue"
+  },
+  "ibrahim2014": {
+   "apa": "Ibrahim, N., Michail, M., & Callaghan, P. (2014). The strengths based approach as a service delivery model for severe mental illness: A meta-analysis of clinical trials. BMC Psychiatry, 14, Article 243. https://doi.org/10.1186/s12888-014-0243-6",
+   "url": "https://doi.org/10.1186/s12888-014-0243-6",
+   "doi": "10.1186/s12888-014-0243-6",
+   "nature": "meta-analyse"
+  },
+  "tse2021": {
+   "apa": "Tse, S., Ng, C. S. M., Yuen, W. W. Y., Lo, I. W. K., Fukui, S., Goscha, R. J., Wan, E., Wong, S., & Chan, S.-K. (2021). Process research: Compare and contrast the recovery-orientated strengths model of case management and usual community mental health care. BMC Psychiatry, 21, Article 534. https://doi.org/10.1186/s12888-021-03523-5",
+   "url": "https://doi.org/10.1186/s12888-021-03523-5",
+   "doi": "10.1186/s12888-021-03523-5",
+   "nature": "etude"
+  },
+  "weightman2023": {
+   "apa": "Weightman, A. L., Kelson, M. J., Thomas, I., Mann, M. K., Searchfield, L., Willis, S., Hannigan, B., Smith, R. J., & Cordiner, R. (2023). Exploring the effect of case management in homelessness per components: A systematic review of effectiveness and implementation, with meta-analysis and thematic synthesis. Campbell Systematic Reviews, 19(2), e1329. https://doi.org/10.1002/cl2.1329",
+   "url": "https://doi.org/10.1002/cl2.1329",
+   "doi": "10.1002/cl2.1329",
+   "nature": "meta-analyse"
+  },
+  "dieterich2017": {
+   "apa": "Dieterich, M., Irving, C. B., Bergman, H., Khokhar, M. A., Park, B., & Marshall, M. (2017). Intensive case management for severe mental illness. Cochrane Database of Systematic Reviews, 1, CD007906. https://doi.org/10.1002/14651858.CD007906.pub3",
+   "url": "https://doi.org/10.1002/14651858.CD007906.pub3",
+   "doi": "10.1002/14651858.CD007906.pub3",
+   "nature": "meta-analyse"
+  },
+  "mueser1998": {
+   "apa": "Mueser, K. T., Bond, G. R., Drake, R. E., & Resnick, S. G. (1998). Models of community care for severe mental illness: A review of research on case management. Schizophrenia Bulletin, 24(1), 37-74. https://doi.org/10.1093/oxfordjournals.schbul.a033314",
+   "url": "https://doi.org/10.1093/oxfordjournals.schbul.a033314",
+   "doi": "10.1093/oxfordjournals.schbul.a033314",
+   "nature": "revue"
+  },
+  "burns2007": {
+   "apa": "Burns, T., Catty, J., Dash, M., Roberts, C., Lockwood, A., & Marshall, M. (2007). Use of intensive case management to reduce time in hospital in people with severe mental illness: Systematic review and meta-regression. BMJ, 335(7615), 336. https://doi.org/10.1136/bmj.39251.599259.55",
+   "url": "https://doi.org/10.1136/bmj.39251.599259.55",
+   "doi": "10.1136/bmj.39251.599259.55",
+   "nature": "meta-analyse"
+  },
+  "delespaul2023": {
+   "apa": "Santé mentale. (2023, octobre). Suivi intensif dans la communauté : « Il y a plusieurs façons de délivrer de bons soins » [Entretien avec Philippe Delespaul].",
+   "url": "https://www.santementale.fr/2023/10/suivi-intensif-dans-communaute-il-y-a-plusieurs-facons-delivrer-bons-soins/",
+   "doi": null,
+   "nature": "revue",
+   "court": "Delespaul, 2023"
+  },
+  "tang2025": {
+   "apa": "Tang, F., Evans, C., Bogdan, A., Bullock, H., Westen, K., Kroon, H., & Delespaul, P. (2025). What is known about flexible assertive community treatment across populations and contexts? A scoping review protocol. BMJ Open, 15(11), e096100. https://doi.org/10.1136/bmjopen-2024-096100",
+   "url": "https://doi.org/10.1136/bmjopen-2024-096100",
+   "doi": "10.1136/bmjopen-2024-096100",
+   "nature": "etude"
+  },
+  "trane2021": {
+   "apa": "Trane, K., Aasbrenn, K., Rønningen, M., Odden, S., Lexén, A., & Landheim, A. (2021). Flexible assertive community treatment teams can change complex and fragmented service systems: Experiences of service providers. International Journal of Mental Health Systems, 15, Article 38. https://doi.org/10.1186/s13033-021-00463-1",
+   "url": "https://doi.org/10.1186/s13033-021-00463-1",
+   "doi": "10.1186/s13033-021-00463-1",
+   "nature": "etude"
+  },
+  "nielsen2021": {
+   "apa": "Nielsen, C. M., Hjorthøj, C., Killaspy, H., & Nordentoft, M. (2021). The effect of flexible assertive community treatment in Denmark: A quasi-experimental controlled study. The Lancet Psychiatry, 8(1), 27-35. https://doi.org/10.1016/S2215-0366(20)30424-7",
+   "url": "https://doi.org/10.1016/S2215-0366(20)30424-7",
+   "doi": "10.1016/S2215-0366(20)30424-7",
+   "nature": "etude"
+  },
+  "nielsen2023": {
+   "apa": "Nielsen, C. M., Hjorthøj, C., Arnfred, B. T., & Nordentoft, M. (2023). Patient outcomes of flexible assertive community treatment compared with assertive community treatment. Psychiatric Services, 74(7), 695-701. https://doi.org/10.1176/appi.ps.20220235",
+   "url": "https://doi.org/10.1176/appi.ps.20220235",
+   "doi": "10.1176/appi.ps.20220235",
+   "nature": "etude"
+  },
+  "brekke2025": {
+   "apa": "Brekke, E., Lamu, A. N., Angeles, R. C., Clausen, H., & Landheim, A. S. (2025). Changes in inpatient mental health treatment and related costs before and after flexible assertive community treatment: A naturalistic observational cohort study. BMC Psychiatry, 25, Article 164. https://doi.org/10.1186/s12888-025-06614-9",
+   "url": "https://doi.org/10.1186/s12888-025-06614-9",
+   "doi": "10.1186/s12888-025-06614-9",
+   "nature": "etude"
+  },
+  "murphy2015": {
+   "apa": "Murphy, S. M., Irving, C. B., Adams, C. E., & Waqar, M. (2015). Crisis intervention for people with severe mental illnesses. Cochrane Database of Systematic Reviews, 12, CD001087. https://doi.org/10.1002/14651858.CD001087.pub5",
+   "url": "https://doi.org/10.1002/14651858.CD001087.pub5",
+   "doi": "10.1002/14651858.CD001087.pub5",
+   "nature": "meta-analyse"
+  },
+  "johnson2005": {
+   "apa": "Johnson, S., Nolan, F., Pilling, S., Sandor, A., Hoult, J., McKenzie, N., White, I. R., Thompson, M., & Bebbington, P. (2005). Randomised controlled trial of acute mental health care by a crisis resolution team: The north Islington crisis study. BMJ, 331(7517), 599. https://doi.org/10.1136/bmj.38519.678148.8F",
+   "url": "https://doi.org/10.1136/bmj.38519.678148.8F",
+   "doi": "10.1136/bmj.38519.678148.8F",
+   "nature": "etude"
+  },
+  "herman2011": {
+   "apa": "Herman, D. B., Conover, S., Gorroochurn, P., Hinterland, K., Hoepner, L., & Susser, E. S. (2011). Randomized trial of critical time intervention to prevent homelessness after hospital discharge. Psychiatric Services, 62(7), 713-719. https://doi.org/10.1176/ps.62.7.pss6207_0713",
+   "url": "https://doi.org/10.1176/ps.62.7.pss6207_0713",
+   "doi": "10.1176/ps.62.7.pss6207_0713",
+   "nature": "etude"
+  },
+  "tomita2012": {
+   "apa": "Tomita, A., & Herman, D. B. (2012). The impact of critical time intervention in reducing psychiatric rehospitalization after hospital discharge. Psychiatric Services, 63(9), 935-937. https://doi.org/10.1176/appi.ps.201100468",
+   "url": "https://doi.org/10.1176/appi.ps.201100468",
+   "doi": "10.1176/appi.ps.201100468",
+   "nature": "etude"
+  },
+  "manuel2023": {
+   "apa": "Manuel, J. I., Nizza, M., Herman, D. B., Conover, S., Esquivel, L., Yuan, Y., & Susser, E. (2023). Supporting vulnerable people during challenging transitions: A systematic review of critical time intervention. Administration and Policy in Mental Health and Mental Health Services Research, 50(1), 100-113. https://doi.org/10.1007/s10488-022-01224-z",
+   "url": "https://doi.org/10.1007/s10488-022-01224-z",
+   "doi": "10.1007/s10488-022-01224-z",
+   "nature": "revue"
+  },
+  "correll2018": {
+   "apa": "Correll, C. U., Galling, B., Pawar, A., Krivko, A., Bonetto, C., Ruggeri, M., Craig, T. J., Nordentoft, M., Srihari, V. H., Guloksuz, S., Hui, C. L. M., Chen, E. Y. H., Valencia, M., Juarez, F., Robinson, D. G., Schooler, N. R., Brunette, M. F., Mueser, K. T., Rosenheck, R. A., . . . Kane, J. M. (2018). Comparison of early intervention services vs treatment as usual for early-phase psychosis: A systematic review, meta-analysis, and meta-regression. JAMA Psychiatry, 75(6), 555-565. https://doi.org/10.1001/jamapsychiatry.2018.0623",
+   "url": "https://doi.org/10.1001/jamapsychiatry.2018.0623",
+   "doi": "10.1001/jamapsychiatry.2018.0623",
+   "nature": "meta-analyse"
+  },
+  "puntis2020": {
+   "apa": "Puntis, S., Minichino, A., De Crescenzo, F., Cipriani, A., Lennox, B., & Harrison, R. (2020). Specialised early intervention teams (extended time) for recent-onset psychosis. Cochrane Database of Systematic Reviews, 11, CD013287. https://doi.org/10.1002/14651858.CD013287.pub2",
+   "url": "https://doi.org/10.1002/14651858.CD013287.pub2",
+   "doi": "10.1002/14651858.CD013287.pub2",
+   "nature": "meta-analyse"
+  },
+  "loubiere2022": {
+   "apa": "Loubière, S., Lemoine, C., Boucekine, M., Boyer, L., Girard, V., Tinland, A., Auquier, P., & French Housing First Study Group. (2022). Housing First for homeless people with severe mental illness: Extended 4-year follow-up and analysis of recovery and housing stability from the randomized Un Chez Soi d’Abord trial. Epidemiology and Psychiatric Sciences, 31, e14. https://doi.org/10.1017/S2045796022000026",
+   "url": "https://doi.org/10.1017/S2045796022000026",
+   "doi": "10.1017/S2045796022000026",
+   "nature": "etude"
+  },
+  "sp_sante": {
+   "apa": "Service-Public. (2025). Santé d’une personne sous tutelle ou curatelle.",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33899",
+   "doi": null,
+   "nature": "page officielle",
+   "court": "Service-Public, santé et protection"
+  },
+  "harrison": {
+   "apa": "Harrison, A. (s. d.). Effective care coordination approaches for individuals with mental health and substance use concerns. Evidence Exchange Network.",
+   "url": "https://kmb.camh.ca/uploads/d9119918-b5b4-4fd0-9aa6-fb8d8d183000",
+   "doi": null,
+   "nature": "revue",
+   "court": "Harrison, s. d."
+  },
+  "gelkopf2016": {
+   "apa": "Gelkopf, M., Lapid, L., Werbeloff, N., Levine, S. Z., Telem, A., Zisman-Ilani, Y., & Roe, D. (2016). A strengths-based case management service for people with serious mental illness in Israel: A randomized controlled trial. Psychiatry Research, 241, 182-189. https://doi.org/10.1016/j.psychres.2016.04.106",
+   "url": "https://doi.org/10.1016/j.psychres.2016.04.106",
+   "doi": "10.1016/j.psychres.2016.04.106",
+   "nature": "etude",
+   "court": "Gelkopf et al., 2016"
+  },
+  "tse2022": {
+   "apa": "Tse, S. S.-K., Yu, C. H., Yuen, W. W. Y., Ng, C. S. M., Lo, I. W.-K., et al. (2022). Randomised controlled trial evaluating the strengths model case management in Hong Kong. Research on Social Work Practice, 33(7), 728-742. https://doi.org/10.1177/10497315221118550",
+   "url": "https://doi.org/10.1177/10497315221118550",
+   "doi": "10.1177/10497315221118550",
+   "nature": "etude",
+   "court": "Tse et al., 2022"
+  },
+  "dac": {
+   "apa": "Ministère de la santé. (s. d.). Tout comprendre des dispositifs d’appui à la coordination.",
+   "url": "https://sante.gouv.fr/tout-comprendre-des-dispositifs-dappui-la-coordination",
+   "doi": null,
+   "nature": "page officielle",
+   "court": "Ministère de la santé, DAC"
+  },
+  "challis2013": {
+   "apa": "Challis, S., Nielssen, O., Harris, A., & Large, M. (2013). Systematic meta-analysis of the risk factors for deliberate self-harm before and after treatment for first-episode psychosis. Acta Psychiatrica Scandinavica, 127(6), 442-454. https://doi.org/10.1111/acps.12074",
+   "url": "https://doi.org/10.1111/acps.12074",
+   "doi": "10.1111/acps.12074",
+   "nature": "meta-analyse",
+   "court": "Challis et al., 2013"
+  }
+ },
+ "mentions": "Cours écrit pour fenohasina.fr par le Dr Fenohasina. Licence CC BY-NC-SA 4.0 : partage libre avec le nom de l’auteur, sans usage commercial, sous la même licence. Ce cours informe. Il ne remplace ni un avis médical, ni un avis juridique. Les pages de droit n’ont pas encore été relues par un juriste. Elles portent cette mention. Contenu vérifié en décembre 2026.",
+ "juriste": "à relire"
+}
