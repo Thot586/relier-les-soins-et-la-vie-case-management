@@ -2,6 +2,7 @@
   const html = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const vues = $$('.vue'), doux = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth';
   const plan = $('.plan'), def = $('.def'), av = $('.av'), re = $('.re');
+  for (const i of $$('img[data-copie]')) i.src = $(`img[data-piece="${i.dataset.copie}"]`).src;
   let n = 0, saut = null;
   const rang = () => { const i = vues.findIndex(v => v.id === decodeURIComponent(location.hash.slice(1))); return i < 0 ? 0 : i; };
   function montre(i, { bas = false, garde = false, focus = true } = {}) {
@@ -75,7 +76,7 @@
   /* La diapositive des réponses reprend le choix fait à la question. */
   document.addEventListener('change', e => {
     const c = document.getElementById(e.target.name + '-r');
-    if (c) c.textContent = +e.target.value === +c.dataset.b ? 'Votre réponse est juste.' : 'Votre réponse\u00a0: ' + e.target.closest('label').innerText.trim();
+    if (c) c.textContent = +e.target.value === +c.dataset.b ? 'Votre réponse est juste.' : 'Votre réponse\u00a0: ' + e.target.labels[0].innerText.trim();
   });
   addEventListener('popstate', () => { montre(rang(), { garde: true }); requestAnimationFrame(() => scrollTo({ top: 0, behavior: 'instant' })); });
   html.classList.add('js');
