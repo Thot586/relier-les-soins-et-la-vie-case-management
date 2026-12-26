@@ -75,7 +75,7 @@
   /* La diapositive des réponses reprend le choix fait à la question. */
   document.addEventListener('change', e => {
     const c = document.getElementById(e.target.name + '-r');
-    if (c) c.textContent = +e.target.value === +c.dataset.b ? 'Votre réponse est juste.' : 'Votre réponse\u00a0: ' + e.target.closest('label').innerText.trim();
+    if (c) c.textContent = +e.target.value === +c.dataset.b ? 'Votre réponse est juste.' : 'Votre réponse\u00a0: ' + e.target.labels[0].innerText.trim();
   });
   addEventListener('popstate', () => { montre(rang(), { garde: true }); requestAnimationFrame(() => scrollTo({ top: 0, behavior: 'instant' })); });
   html.classList.add('js');

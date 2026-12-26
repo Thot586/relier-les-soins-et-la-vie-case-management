@@ -4,14 +4,17 @@
     python3 outils/construire.py            écrit index.html, un fichier qui contient tout
 """
 import base64
+import hashlib
 import html
 import json
 import math
 import pathlib
 import re
+import sys
 
 ICI = pathlib.Path(__file__).resolve().parent
 RACINE = ICI.parent
+SOCLE = RACINE / "vendor" / "socle"
 E = lambda t: html.escape(t, quote=True)
 FORCES = {1: "Preuve faible", 2: "Preuve limitée", 3: "Preuve bonne", 4: "Preuve solide"}
 AVIS = '<p class="droit">Page de droit, pas encore relue par un juriste.</p>'
@@ -30,6 +33,29 @@ def insecables(o):
     if isinstance(o, list):
         return [insecables(v) for v in o]
     return re.sub(r" (?=[:;?!»%€])|(?<=«) ", "\u00a0", o) if isinstance(o, str) else o
+
+
+def socle_intact():
+    """Chaque fichier de la copie du socle doit suivre son manifeste. Une copie ne se modifie pas à la main."""
+    attendus = json.loads((SOCLE / "manifeste.json").read_text("utf-8"))["fichiers"]
+    vus = {f.relative_to(SOCLE).as_posix(): hashlib.sha256(f.read_bytes()).hexdigest() for f in SOCLE.rglob("*") if f.is_file() and f.name != "manifeste.json"}
+    faux = sorted(n for n in attendus.keys() | vus.keys() if attendus.get(n) != vus.get(n))
+    if faux:
+        sys.exit("vendor/socle ne suit pas son manifeste : " + ", ".join(faux))
+
+
+def polices(page):
+    """Les polices du socle, écrites dans la page. Le latin étendu n'entre que si un caractère de la page le demande."""
+    faces = re.findall(r"@font-face \{[^}]*\}", (SOCLE / "polices" / "polices.css").read_text("utf-8"))
+
+    def couvre(face):
+        bornes = [[int(x, 16) for x in p.strip()[2:].split("-")] for p in re.search(r"unicode-range: ([^;]+);", face)[1].split(",")]
+        return {c for c in set(page) if any(b[0] <= ord(c) <= b[-1] for b in bornes)}
+
+    latin = set().union(*(couvre(x) for x in faces if "latin-ext" not in x))
+    fichier = lambda m: "url(data:font/woff2;base64," + base64.b64encode((SOCLE / "polices" / m[1]).read_bytes()).decode() + ") format('woff2')"
+    licence = "/* Jost, copyright 2020 The Jost Project Authors. Atkinson Hyperlegible Next, copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors. SIL Open Font License 1.1 : https://openfontlicense.org */\n"
+    return licence + "".join(re.sub(r"url\(\./([^)]+)\) format\('woff2-variations'\)", fichier, x) + "\n" for x in faces if "latin-ext" not in x or couvre(x) - latin)
 
 
 class Cours:
@@ -65,7 +91,7 @@ class Cours:
     def piece(self, nom, grande=False):
         f = RACINE / "images" / (f"{nom}.webp" if grande else f"{nom}-480.webp")
         uri = "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode()
-        return f'<img class="piece" alt="{E(self.alts[nom])}" width="480" height="480" src="{uri}">'
+        return f'<span class="niche lx-niche"><img class="piece" alt="{E(self.alts[nom])}" width="480" height="480" src="{uri}"></span>'
 
     def court(self, i):
         s = self.d["sources"][i]
@@ -94,14 +120,14 @@ class Cours:
     def schema(self, s, deja):
         t, k = lambda x: self.texte(x, deja), s["type"]
         if k == "etapes":
-            c = '<ol class="et">' + "".join(f'<li><span class="num">{i}</span><h3>{t(x["titre"])}</h3>' + (f'<p>{t(x["texte"])}</p>' if x.get("texte") else "") + "</li>" for i, x in enumerate(s["items"], 1)) + "</ol>"
+            c = '<ol class="et">' + "".join(f'<li><span class="num lx-medaillon">{i}</span><h3>{t(x["titre"])}</h3>' + (f'<p>{t(x["texte"])}</p>' if x.get("texte") else "") + "</li>" for i, x in enumerate(s["items"], 1)) + "</ol>"
         elif k == "comparaison":
-            c = '<ul class="cmp">' + "".join(f'<li><h3>{t(x["titre"])}</h3><ul class="puces">' + "".join(f"<li>{t(y)}</li>" for y in x["items"]) + "</ul></li>" for x in s["colonnes"]) + "</ul>"
+            c = '<ul class="cmp">' + "".join(f'<li class="lx-creux"><h3>{t(x["titre"])}</h3><ul class="puces">' + "".join(f"<li>{t(y)}</li>" for y in x["items"]) + "</ul></li>" for x in s["colonnes"]) + "</ul>"
         elif k == "pour100":
             c = '<div class="p100" aria-hidden="true">' + "".join(f'<i{" class=o" if i < s["n"] else ""}></i>' for i in range(100)) + f'</div><p>{t(s["legende"])}</p><p>{t(s["reste"])}</p>'
         elif k == "niveaux":
             n = len(s["items"])
-            c = f'<ol class="niv" style="--n:{n};--pas:{min(9, 40 // n)}%">' + "".join(f'<li style="--i:{i}"><h3>{t(x["titre"])}</h3>' + (f'<p>{t(x["texte"])}</p>' if x.get("texte") else "") + "</li>" for i, x in enumerate(s["items"])) + "</ol>"
+            c = f'<ol class="niv" style="--n:{n};--pas:{min(9, 40 // n)}%">' + "".join(f'<li class="lx-creux" style="--i:{i}"><h3>{t(x["titre"])}</h3>' + (f'<p>{t(x["texte"])}</p>' if x.get("texte") else "") + "</li>" for i, x in enumerate(s["items"])) + "</ol>"
         elif k == "frise":
             c = '<ol class="fr">' + "".join(f'<li><b>{E(x["date"])}</b><p>{t(x["texte"])}</p></li>' for x in s["items"]) + "</ol>"
         elif k == "reseau":
@@ -109,33 +135,33 @@ class Cours:
             for i in range(n):
                 a = -math.pi / 2 + 2 * math.pi * i / n + (math.pi / 4 if n == 4 else 0)
                 pts.append((50 + (36 if n == 5 else 33) * math.cos(a), 50 + 40 * math.sin(a)))
-            c = '<div class="res"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + "".join(f'<line x1="50" y1="50" x2="{x:.1f}" y2="{y:.1f}"/>' for x, y in pts) + f'</svg><div class="c">{E(s["centre"])}</div><ul>' + "".join(f'<li style="--x:{x:.1f}%;--y:{y:.1f}%">{t(v)}</li>' for v, (x, y) in zip(s["autour"], pts)) + "</ul></div>"
+            c = '<div class="res"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + "".join(f'<line x1="50" y1="50" x2="{x:.1f}" y2="{y:.1f}"/>' for x, y in pts) + f'</svg><div class="c lx-plaque">{E(s["centre"])}</div><ul>' + "".join(f'<li class="lx-creux" style="--x:{x:.1f}%;--y:{y:.1f}%">{t(v)}</li>' for v, (x, y) in zip(s["autour"], pts)) + "</ul></div>"
         else:
             c = '<div class="tab"><table><thead><tr>' + "".join(f'<th scope="col">{E(x)}</th>' for x in s["entetes"]) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f'<td data-t="{E(s["entetes"][i])}">{t(x)}</td>' for i, x in enumerate(li)) + "</tr>" for li in s["lignes"]) + "</tbody></table></div>"
-        return f'<figure class="sch"><figcaption>{E(s["titre"])}</figcaption>{c}</figure>'
+        return f'<figure class="sch lx-carte"><figcaption>{E(s["titre"])}</figcaption>{c}</figure>'
 
     def replis(self, e, deja):
         r = ""
         if e.get("detail"):
-            r += f'<details><summary>{E(e["detail"]["titre"])}</summary><div>{self.ps(e["detail"]["texte"], deja)}</div></details>'
+            r += f'<details class="lx-carte"><summary>{E(e["detail"]["titre"])}</summary><div>{self.ps(e["detail"]["texte"], deja)}</div></details>'
         if e.get("critique"):
             f = e["critique"]["force"]
-            r += f'<details><summary>{FORCES[f]}<span class="force" role="img" aria-label="{f} sur 4">' + "".join(f'<i{" class=o" if i < f else ""}></i>' for i in range(4)) + f'</span></summary><div>{self.ps(e["critique"]["texte"], deja)}</div></details>'
+            r += f'<details class="lx-carte"><summary>{FORCES[f]}<span class="force" role="img" aria-label="{f} sur 4">' + "".join(f'<i{" class=o" if i < f else ""}></i>' for i in range(4)) + f'</span></summary><div>{self.ps(e["critique"]["texte"], deja)}</div></details>'
         return r
 
     def chapitre(self, i, c):
         ident, lieu = c["id"], f'{i}. {c["titre"]}'
         sur = f'<p class="sur">Chapitre {i}</p>'
         v = lambda s, corps, classe="": self.vue(f"{ident}-{s}" if s else ident, ident, lieu, corps, classe)
-        plan = "".join(f'<li><a href="#{E(x["id"])}"{" aria-current=true" if x is c else ""}><b>{k}</b>{E(x["titre"])}</a></li>' for k, x in enumerate(self.d["chapitres"], 1))
+        plan = "".join(f'<li><a class="lx-carte lx-carte--touche" href="#{E(x["id"])}"{" aria-current=true" if x is c else ""}><b class="lx-medaillon">{k}</b>{E(x["titre"])}</a></li>' for k, x in enumerate(self.d["chapitres"], 1))
         obj = "".join(f"<li>{E(x)}</li>" for x in c["objectifs"])
         v("", f'<div class="duo"><div>{sur}<h2 tabindex="-1">{E(c["titre"])}</h2><h3 style="margin-top:1.1em">Après ce chapitre, vous pourrez\u00a0:</h3><ul class="puces">{obj}</ul></div>{self.piece(c["piece"])}</div><ol class="chaps">{plan}</ol>', "ouv")
-        v("vf", f'{sur}<h2 tabindex="-1">Vrai ou faux\u00a0?</h2><ol class="grille vf seul">' + "".join(f'<li class="carte"><p>{E(x["affirmation"])}</p></li>' for x in c["vrai_faux"]) + "</ol>")
+        v("vf", f'{sur}<h2 tabindex="-1">Vrai ou faux\u00a0?</h2><ol class="grille vf seul">' + "".join(f'<li class="carte lx-carte"><p>{E(x["affirmation"])}</p></li>' for x in c["vrai_faux"]) + "</ol>")
         deja = set()
-        v("vf-reponses", f'{sur}<h2 tabindex="-1">Vrai ou faux\u00a0: les réponses</h2><ol class="grille vf">' + "".join(f'<li class="carte {"vrai" if x["reponse"] else "faux"}"><p class="etiq">{OUI + "Vrai" if x["reponse"] else NON + "Faux"}</p><h3>{E(x["affirmation"])}</h3><p>{self.texte(x["explication"], deja)}</p></li>' for x in c["vrai_faux"]) + "</ol>" + self.sources([s for x in c["vrai_faux"] for s in x["sources"]], c.get("droit")))
+        v("vf-reponses", f'{sur}<h2 tabindex="-1">Vrai ou faux\u00a0: les réponses</h2><ol class="grille vf">' + "".join(f'<li class="carte lx-carte {"vrai" if x["reponse"] else "faux"}"><p class="etiq lx-creux{"" if x["reponse"] else " lx-creux--garde"}">{OUI + "Vrai" if x["reponse"] else NON + "Faux"}</p><h3>{E(x["affirmation"])}</h3><p>{self.texte(x["explication"], deja)}</p></li>' for x in c["vrai_faux"]) + "</ol>" + self.sources([s for x in c["vrai_faux"] for s in x["sources"]], c.get("droit")))
         k = c["cas"]
         dialogue = self.piece(k.get("piece") or self.d.get("piece_cas", "entretien"))
-        v("cas", f'<div class="duo"><div><p class="sur">Une situation fictive</p><h2 tabindex="-1">La situation</h2><div class="txt">{self.ps(k["situation"], set())}</div><p class="filet">{E(k["question"])}</p></div>{dialogue}</div>', "cas")
+        v("cas", f'<div class="duo"><div><p class="sur">Une situation fictive</p><h2 tabindex="-1">La situation</h2><div class="txt">{self.ps(k["situation"], set())}</div><p class="filet lx-creux">{E(k["question"])}</p></div>{dialogue}</div>', "cas")
         coupe = math.ceil(len(c["ecrans"]) * .6)
         for n, e in enumerate(c["ecrans"], 1):
             deja = set()
@@ -143,17 +169,17 @@ class Cours:
             s = self.schema(e["schema"], deja) if e.get("schema") else self.piece(c["piece"])
             v(str(n), f'<div class="duo">{tete}{self.replis(e, deja)}</div>{s}</div>{self.sources(e["sources"], e.get("droit"))}')
             if n == coupe:
-                v("cas-2", f'<div class="duo"><div><p class="sur">Une situation fictive, la suite</p><h2 tabindex="-1">Du nouveau dans la situation</h2><div class="txt">{self.ps(k["suite"], set())}</div><p class="filet">{E(k["question"])}</p></div>{dialogue}</div>', "cas")
-        v("cas-3", f'<p class="sur">Une situation fictive, la fin</p><h2 tabindex="-1">Ce qui peut se dire de la situation</h2><div class="grille"><div class="carte"><h3>Ce qui peut se dire</h3>{self.ps(k["issue"], set())}</div><div class="carte"><h3>Ce qui reste incertain</h3>{self.ps(k["incertain"], set())}</div></div>{self.sources([], c.get("droit"))}')
+                v("cas-2", f'<div class="duo"><div><p class="sur">Une situation fictive, la suite</p><h2 tabindex="-1">Du nouveau dans la situation</h2><div class="txt">{self.ps(k["suite"], set())}</div><p class="filet lx-creux">{E(k["question"])}</p></div>{dialogue}</div>', "cas")
+        v("cas-3", f'<p class="sur">Une situation fictive, la fin</p><h2 tabindex="-1">Ce qui peut se dire de la situation</h2><div class="grille"><div class="carte lx-carte"><h3>Ce qui peut se dire</h3>{self.ps(k["issue"], set())}</div><div class="carte lx-carte"><h3>Ce qui reste incertain</h3>{self.ps(k["incertain"], set())}</div></div>{self.sources([], c.get("droit"))}')
         p = c["pratique"]
         for n, x in enumerate(p["items"], 1):
             deja = set()
-            cote = f'<div class="suites"><div class="carte"><h3>Ce que fait cette phrase</h3><p>{self.texte(x["pourquoi"], deja)}</p></div><div class="carte bloque"><h3>{E(x["bloque"]["si"])}</h3><p>{self.texte(x["bloque"]["alors"][0].upper() + x["bloque"]["alors"][1:], deja)}</p></div></div>'
-            v("pratique" if n == 1 else f"pratique-{n}", f'<p class="sur">{E(p["titre"])},\u00a0{n}\u00a0sur\u00a0{len(p["items"])}</p><div class="duo"><div><h2 class="moment" tabindex="-1">{E(x["moment"])}</h2><p class="paroles">{E(x["dire"])}</p></div>{cote}</div>' + self.sources(p["sources"], c.get("droit")))
-        v("retenir", f'<div class="duo"><div>{sur}<h2 tabindex="-1">À retenir</h2><ol class="msg">' + "".join(f'<li><span class="num">{j}</span><span>{E(x)}</span></li>' for j, x in enumerate(c["messages"], 1)) + f'</ol></div>{self.piece(c["piece"])}</div>{self.sources([], c.get("droit"))}')
+            cote = f'<div class="suites"><div class="carte lx-carte"><h3>Ce que fait cette phrase</h3><p>{self.texte(x["pourquoi"], deja)}</p></div><div class="carte bloque lx-creux"><h3>{E(x["bloque"]["si"])}</h3><p>{self.texte(x["bloque"]["alors"][0].upper() + x["bloque"]["alors"][1:], deja)}</p></div></div>'
+            v("pratique" if n == 1 else f"pratique-{n}", f'<p class="sur">{E(p["titre"])},\u00a0{n}\u00a0sur\u00a0{len(p["items"])}</p><div class="duo"><div><h2 class="moment" tabindex="-1">{E(x["moment"])}</h2><p class="paroles lx-carte lx-carte--grande">{E(x["dire"])}</p></div>{cote}</div>' + self.sources(p["sources"], c.get("droit")))
+        v("retenir", f'<div class="duo"><div>{sur}<h2 tabindex="-1">À retenir</h2><ol class="msg lx-carte lx-carte--grande">' + "".join(f'<li><span class="num lx-medaillon">{j}</span><span>{E(x)}</span></li>' for j, x in enumerate(c["messages"], 1)) + f'</ol></div>{self.piece(c["piece"])}</div>{self.sources([], c.get("droit"))}')
         q = lambda j: f"{ident}-q{j}"
-        v("quiz", f'{sur}<h2 tabindex="-1">Quiz</h2><div class="grille">' + "".join(f'<fieldset class="carte choix"><legend>{E(x["question"])}</legend>' + "".join(f'<label><input type="radio" name="{q(j)}" value="{b}"><span>{E(y)}</span></label>' for b, y in enumerate(x["choix"])) + "</fieldset>" for j, x in enumerate(c["quiz"])) + "</div>")
-        v("quiz-reponses", f'{sur}<h2 tabindex="-1">Quiz\u00a0: les réponses expliquées</h2><ol class="grille vf">' + "".join(f'<li class="carte vrai"><h3>{E(x["question"])}</h3><p class="etiq">{OUI}{E(x["choix"][x["bonne"]])}</p><p>{E(x["explication"])}</p><p id="{q(j)}-r" data-b="{x["bonne"]}"></p></li>' for j, x in enumerate(c["quiz"])) + "</ol>" + self.sources([s for x in c["quiz"] for s in x["sources"]], c.get("droit")))
+        v("quiz", f'{sur}<h2 tabindex="-1">Quiz</h2><div class="grille">' + "".join(f'<fieldset class="carte lx-carte choix"><legend>{E(x["question"])}</legend>' + "".join(f'<div class="rep"><input type="radio" id="{q(j)}-{b}" name="{q(j)}" value="{b}"><label class="lx-choix" for="{q(j)}-{b}"><span class="lx-clou"></span><span>{E(y)}</span></label></div>' for b, y in enumerate(x["choix"])) + "</fieldset>" for j, x in enumerate(c["quiz"])) + "</div>")
+        v("quiz-reponses", f'{sur}<h2 tabindex="-1">Quiz\u00a0: les réponses expliquées</h2><ol class="grille vf">' + "".join(f'<li class="carte lx-carte vrai"><h3>{E(x["question"])}</h3><p class="etiq lx-creux">{OUI}{E(x["choix"][x["bonne"]])}</p><p>{E(x["explication"])}</p><p id="{q(j)}-r" data-b="{x["bonne"]}"></p></li>' for j, x in enumerate(c["quiz"])) + "</ol>" + self.sources([s for x in c["quiz"] for s in x["sources"]], c.get("droit")))
 
     @staticmethod
     def cites(o):
@@ -181,33 +207,34 @@ class Cours:
 
     def page(self):
         d = self.d
-        chaps = "".join(f'<li><a href="#{E(c["id"])}"><b>{i}</b>{E(c["titre"])}</a></li>' for i, c in enumerate(d["chapitres"], 1))
+        chaps = "".join(f'<li><a class="lx-carte lx-carte--touche" href="#{E(c["id"])}"><b class="lx-medaillon">{i}</b>{E(c["titre"])}</a></li>' for i, c in enumerate(d["chapitres"], 1))
         self.vue("accueil", "accueil", d["titre"], f'<div class="duo"><div><h1 tabindex="-1">{self.titre(d["titre"])}</h1><p class="sous">{E(d["sous_titre"])}</p><ol class="chaps">{chaps}</ol></div>{self.piece(d["piece"], True)}</div><p class="src">{E(d["public"])}<br>Dr FENOHASINA T.J. Felicien, psychiatre.</p>', "couv")
         for i, c in enumerate(d["chapitres"], 1):
             self.chapitre(i, c)
-        self.vue("bilan", "bilan", "Le bilan du cours", '<h2 tabindex="-1">Le bilan du cours</h2><ol class="grille bilan">' + "".join(f'<li class="carte"><h3><a href="#{E(c["id"])}">{i}. {E(c["titre"])}</a></h3><ul class="puces">' + "".join(f"<li>{E(x)}</li>" for x in c["messages"]) + "</ul></li>" for i, c in enumerate(d["chapitres"], 1)) + "</ol>")
+        self.vue("bilan", "bilan", "Le bilan du cours", '<h2 tabindex="-1">Le bilan du cours</h2><ol class="grille bilan">' + "".join(f'<li class="carte lx-carte"><h3><a href="#{E(c["id"])}">{i}. {E(c["titre"])}</a></h3><ul class="puces">' + "".join(f"<li>{E(x)}</li>" for x in c["messages"]) + "</ul></li>" for i, c in enumerate(d["chapitres"], 1)) + "</ol>")
         self.vue("mots", "mots", "Les mots difficiles", '<h2 tabindex="-1">Les mots difficiles</h2><dl class="liste">' + "".join(f"<div><dt>{E(m)}</dt><dd>{E(s)}</dd></div>" for m, s in sorted(d["glossaire"].items(), key=lambda x: x[0].lower())) + "</dl>")
         self.bibliographie()
-        police = base64.b64encode((ICI / "inter.woff2").read_bytes()).decode()
-        css = f'@font-face{{font-family:"Inter Variable";font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{police}) format("woff2")}}' + (ICI / "style.css").read_text("utf-8")
-        detail = "".join(f'<li><a href="#{E(c["id"])}"><b>{i}</b>{E(c["titre"])}</a>{self.notions(c)}</li>' for i, c in enumerate(d["chapitres"], 1))
+        detail = "".join(f'<li><a href="#{E(c["id"])}"><b class="lx-medaillon">{i}</b>{E(c["titre"])}</a>{self.notions(c)}</li>' for i, c in enumerate(d["chapitres"], 1))
         plan = f'<li><a href="#accueil"><b></b>Début du cours</a></li>{detail}<li><a href="#bilan"><b></b>Le bilan du cours</a></li><li><a href="#mots"><b></b>Les mots difficiles</a></li><li><a href="#sources"><b></b>Les sources</a></li>'
+        corps = f'''<body class="luxe"><a class="saut lx-touche lx-touche--petite" href="#accueil">Aller au cours</a>
+<header class="barre"><button type="button" class="ici lx-touche lx-touche--petite" aria-haspopup="dialog">{fleche("M4 7h16M4 12h16M4 17h10")}<span></span></button><span class="rang"></span><i class="fil"></i></header>
+<dialog class="plan lx-carte" aria-label="Plan du cours"><header><h2>Plan du cours</h2><button type="button" class="lx-touche lx-touche--petite ferme">Fermer</button></header><ol>{plan}</ol></dialog>
+<main>{"".join(self.vues)}</main>
+<nav class="pas" aria-label="Avancer dans le cours"><button type="button" class="lx-touche re" aria-label="Précédent">{fleche("m15 5-7 7 7 7")}</button><button type="button" class="lx-touche lx-touche--pleine av" aria-label="Suivant">{fleche("m9 5 7 7-7 7")}</button></nav>
+<div class="def lx-carte" popover role="status"></div>
+<script>{(ICI / "page.js").read_text("utf-8")}</script></body></html>
+'''
+        css = polices(corps) + "".join((SOCLE / n).read_text("utf-8") for n in ("jetons.css", "luxe.css", "luxe-nuit.css")) + (ICI / "style.css").read_text("utf-8")
         return f'''<!DOCTYPE html>
 <html lang="fr" data-titre="{E(d["titre"])}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(d["titre"])}</title><meta name="description" content="{E(d["sous_titre"])}">
 <style>{css}</style></head>
-<body><a class="saut" href="#accueil">Aller au cours</a>
-<header class="barre"><button type="button" class="ici" aria-haspopup="dialog">{fleche("M4 7h16M4 12h16M4 17h10")}<span></span></button><span class="rang"></span><i class="fil"></i></header>
-<dialog class="plan" aria-label="Plan du cours"><header><h2>Plan du cours</h2><button type="button" class="rond ferme">Fermer</button></header><ol>{plan}</ol></dialog>
-<main>{"".join(self.vues)}</main>
-<nav class="pas" aria-label="Avancer dans le cours"><button type="button" class="re" aria-label="Précédent">{fleche("m15 5-7 7 7 7")}</button><button type="button" class="av" aria-label="Suivant">{fleche("m9 5 7 7-7 7")}</button></nav>
-<div class="def" popover role="status"></div>
-<script>{(ICI / "page.js").read_text("utf-8")}</script></body></html>
-'''
+{corps}'''
 
 
 if __name__ == "__main__":
+    socle_intact()
     donnees = insecables(json.loads((RACINE / "cours.json").read_text("utf-8")))
     alts = json.loads((RACINE / "images" / "textes.json").read_text("utf-8"))
     sortie = RACINE / "index.html"
