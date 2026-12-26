@@ -14,8 +14,8 @@ await Promise.all([[320,568],[360,640],[390,844,'dark'],[768,1024],[844,390],[12
   if(d.length){bad+=d.length;console.log(w+'x'+h,id,d.join(' | '))}
   if(cap==='toutes'?[390,1280,1920].includes(w):false)await p.screenshot({path:`${out}/${w}-${String(ids.indexOf(id)).padStart(3,'0')}-${id}.png`,fullPage:w==390});}
  // touches : tout lire à l'espace, chaque diapositive vue une fois, aucun bloc sauté
- await p.evaluate(()=>{location.hash='accueil'});await p.waitForTimeout(30);let vus=[],n=0;const touches=['Space','Enter','ArrowRight','PageDown'];
- while(n<2000){const id=await p.evaluate(()=>{document.activeElement?.blur?.();document.querySelectorAll('.vue.on h1,.vue.on h2,.vue.on h3,.vue.on p,.vue.on li,.vue.on label').forEach(e=>{const q=e.getBoundingClientRect();if(q.top<innerHeight-2&&q.bottom>44)e.dataset.vu=1});return document.querySelector('.vue.on').id});if(vus.at(-1)!==id)vus.push(id);if(id===ids.at(-1))break;await p.keyboard.press(touches[n++%4]);await p.waitForTimeout(4)}
+ await p.evaluate(()=>{location.hash='accueil'});await p.waitForTimeout(400);let vus=[],n=0;const touches=['Space','Enter','ArrowRight','PageDown'];
+ while(n<2000){const id=await p.evaluate(()=>{document.activeElement?.blur?.();const m=document.querySelector('.pas').getBoundingClientRect(),fin=m.width>=innerWidth-2?m.top:innerHeight;document.querySelectorAll('.vue.on h1,.vue.on h2,.vue.on h3,.vue.on p,.vue.on li,.vue.on label').forEach(e=>{const q=e.getBoundingClientRect();if(q.top<fin-2&&q.bottom>44)e.dataset.vu=1});return document.querySelector('.vue.on').id});if(vus.at(-1)!==id)vus.push(id);if(id===ids.at(-1))break;await p.keyboard.press(touches[n++%4]);await p.waitForTimeout(4)}
  const saut=await p.evaluate(()=>[...document.querySelectorAll('.vue:not(.on) :is(h1,h2,h3,p,li,label)')].filter(e=>!e.dataset.vu&&!e.closest('details')&&e.textContent.trim()).map(e=>e.closest('.vue').id+':'+e.textContent.slice(0,30)));
  if(vus.join()!==ids.join()){bad++;console.log(w,'ordre',vus.length,ids.length)}if(saut.length){bad++;console.log(w,'sautés',saut.length,saut.slice(0,3))}
  await p.keyboard.press('ArrowLeft');if(er.length){bad++;console.log(w,er)}

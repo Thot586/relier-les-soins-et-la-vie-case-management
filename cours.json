@@ -56,10 +56,11 @@
      "Les rendez-vous tombaient pendant ce stage."
     ],
     "issue": [
-     "Demander à M. T. K. ce qui s’est passé.",
-     "Déplacer les rendez-vous avec son accord.",
-     "Traiter le loyer avec un travailleur social.",
-     "Garder la cuisine comme objectif choisi."
+     "D’abord, demander à M. T. K. ce qui s’est passé, sans reproche.",
+     "« Vos rendez-vous tombaient pendant votre stage. Ce n’était pas simple. Quel moment vous irait mieux ? »",
+     "Déplacer alors les rendez-vous avec son accord.",
+     "Pour le loyer, proposer de l’aide : « 2 mois de retard, ça peut inquiéter. Voulez-vous voir un travailleur social avec moi ? »",
+     "Garder la cuisine comme objectif, puisqu’il l’a choisie."
     ],
     "incertain": [
      "Le voisin ne connaît pas toute la situation.",
@@ -73,7 +74,7 @@
      "texte": [
       "Le case manager est le professionnel de référence.",
       "Il évalue et planifie avec la personne.",
-      "Puis il met en lien et suit le plan."
+      "Puis il la relie aux services et suit le plan."
      ],
      "schema": {
       "type": "etapes",
@@ -426,6 +427,43 @@
      ]
     }
    ],
+   "pratique": {
+    "titre": "Dans la vraie vie : objectifs, droits et informations",
+    "items": [
+     {
+      "moment": "En préparant le plan, la personne soupire : « Des objectifs ? Je n’en ai plus. »",
+      "dire": "« Quand tout a été bousculé, faire des projets paraît loin. Qu’est-ce que vous aimiez faire, avant que les choses se compliquent ? »",
+      "pourquoi": "La lassitude est reconnue. La question part de ce que la personne sait faire.",
+      "bloque": {
+       "si": "Si la personne répond « Rien » :",
+       "alors": "partir d’un moment de la semaine un peu moins pénible. Les objectifs peuvent attendre le prochain rendez-vous."
+      }
+     },
+     {
+      "moment": "Après un nouveau courrier de refus, la personne dit : « Faites-le à ma place. »",
+      "dire": "« Encore un refus, il y a de quoi avoir envie de tout lâcher. On peut préparer l’appel ensemble, ou le passer tous les deux. Qu’est-ce qui vous aiderait le plus ? »",
+      "pourquoi": "Le découragement est entendu. La personne reçoit de l’aide et garde sa parole.",
+      "bloque": {
+       "si": "Si elle ne peut pas parler au téléphone aujourd’hui :",
+       "alors": "appeler devant elle, avec son accord. Relire ensuite avec elle ce qui a été dit."
+      }
+     },
+     {
+      "moment": "Avant un appel au travailleur social, la personne demande : « Vous allez tout lui raconter ? »",
+      "dire": "« Vous avez raison de poser la question, il s’agit de votre vie. Je vous dis ce que j’aimerais transmettre, et pourquoi. Vous me dites ce que vous acceptez. »",
+      "pourquoi": "L’inquiétude est prise au sérieux. La personne sait ce qui serait dit, et à qui.",
+      "bloque": {
+       "si": "Si elle refuse tout échange :",
+       "alors": "respecter son refus et lui demander ce qu’elle redoute. En cas de danger, la loi prévoit des exceptions."
+      }
+     }
+    ],
+    "sources": [
+     "has2018",
+     "has2014",
+     "rapp2004"
+    ]
+   },
    "messages": [
     "Le case manager relie soins, droits et vie quotidienne.",
     "La personne choisit ses objectifs, à partir de ses forces.",
@@ -477,7 +515,7 @@
   {
    "id": "preuves",
    "titre": "L’intensité s’ajuste et les preuves varient",
-   "piece": "rouages",
+   "piece": "loupe",
    "objectifs": [
     "Comparer les principaux modèles de suivi.",
     "Citer une limite des études sur le suivi intensif.",
@@ -525,10 +563,13 @@
      "Elle sort peu et dort mal."
     ],
     "issue": [
-     "L’absence d’hospitalisation ne dit pas tout.",
-     "Reparler avec elle de ses projets et difficultés. Faire vite évaluer son état par un soignant. Cette évaluation recherche aussi des idées suicidaires. En cas d’idées suicidaires, le 3114 peut être appelé.",
-     "Décider avec elle du rythme des contacts.",
-     "Prévoir des relais avant de réduire l’aide."
+     "L’absence d’hospitalisation ne dit pas tout : reparler avec elle de ses projets et difficultés.",
+     "« Tant mieux si ça va. Vous sortez peu et dormez mal. Comment se passent vos journées ? »",
+     "Puis demander directement, avec calme : « Est-ce qu’il vous arrive de penser au suicide ? »",
+     "Même si elle répond non, faire vite évaluer son état, idées suicidaires comprises.",
+     "Si elle répond oui, ne pas la laisser seule. Un soignant la voit le jour même.",
+     "Appeler le 3114. En urgence, appeler le 15 ou le 112.",
+     "Décider avec elle du rythme des contacts, avec des relais avant d’alléger."
     ],
     "incertain": [
      "La bonne durée du suivi reste inconnue.",
@@ -540,7 +581,7 @@
     {
      "titre": "Les modèles diffèrent par leur intensité",
      "texte": [
-      "Certains modèles mettent surtout en lien.",
+      "Certains modèles orientent surtout la personne vers les services.",
       "D’autres donnent aussi des soins, souvent à domicile.",
       "Un suivi intensif limite le nombre de personnes par professionnel."
      ],
@@ -885,6 +926,44 @@
      ]
     }
    ],
+   "pratique": {
+    "titre": "Dans la vraie vie : ajuster le suivi et l’expliquer",
+    "items": [
+     {
+      "moment": "Après des mois calmes, l’équipe FACT propose d’espacer les visites. La personne dit : « Vous me lâchez ? »",
+      "dire": "« Je comprends que ça inquiète, surtout après ce que vous avez traversé. Vous gardez la même équipe, avec des visites moins rapprochées. Si ça redevient difficile, appelez-nous, et l’équipe pourra venir plus souvent. »",
+      "pourquoi": "La peur est entendue. La façon de retrouver plus d’aide est dite d’avance.",
+      "bloque": {
+       "si": "Si la personne est sûre que tout va recommencer :",
+       "alors": "écrire ensemble ses premiers signes d’alerte et qui appeler. Proposer un essai d’un mois, puis faire le point."
+      }
+     },
+     {
+      "moment": "La personne sort moins et dort mal. Quand une visite de plus est proposée, elle dit : « Vous voulez me surveiller ? »",
+      "dire": "« Des visites en plus, ça peut ressembler à un contrôle, je comprends. Vos nuits difficiles m’inquiètent. Cette semaine, quel jour et quel endroit vous conviendraient ? »",
+      "pourquoi": "La crainte est reconnue. La raison est dite, et la personne choisit la forme.",
+      "bloque": {
+       "si": "Si elle répond « Je n’en peux plus » :",
+       "alors": "demander avec calme : « Est-ce que vous pensez au suicide ? » Si oui, ne pas la laisser seule. La faire voir par un soignant le jour même. Appeler le 3114. En urgence, appeler le 15 ou le 112. Sinon, convenir au moins d’un appel à date fixe."
+      }
+     },
+     {
+      "moment": "Reçu avec l’accord de la personne, un proche demande : « Avec ce suivi intensif, fini l’hôpital ? »",
+      "dire": "« Après ce que vous avez vécu, c’est normal de vouloir une garantie. Je ne peux pas vous la donner. Ce suivi peut réduire les jours d’hôpital, surtout quand les séjours étaient nombreux. »",
+      "pourquoi": "La peur du proche est reconnue. La réponse suit les études, sans promesse.",
+      "bloque": {
+       "si": "Si le proche demande alors à quoi sert ce suivi :",
+       "alors": "décrire ce qu’il change en pratique, comme des contacts plus rapprochés. Convenir aussi de qui le proche appelle s’il s’inquiète."
+      }
+     }
+    ],
+    "sources": [
+     "dieterich2017",
+     "burns2007",
+     "delespaul2023",
+     "dazzi2014"
+    ]
+   },
    "messages": [
     "Le suivi intensif réduit surtout l’hôpital chez les personnes souvent hospitalisées.",
     "Le FACT ajuste l’intensité, avec des preuves encore limitées.",
@@ -899,7 +978,7 @@
       "Quand l’hôpital était très utilisé avant"
      ],
      "bonne": 2,
-     "explication": "Le gain possible dépend du point de départ.",
+     "explication": "Il y a plus de jours à gagner après des séjours nombreux.",
      "sources": [
       "burns2007"
      ]
@@ -1169,6 +1248,13 @@
    "doi": "10.1111/acps.12074",
    "nature": "meta-analyse",
    "court": "Challis et al., 2013"
+  },
+  "dazzi2014": {
+   "apa": "Dazzi, T., Gribble, R., Wessely, S., & Fear, N. T. (2014). Does asking about suicide and related behaviours induce suicidal ideation? What is the evidence? Psychological Medicine, 44(16), 3361-3363. https://doi.org/10.1017/S0033291714001299",
+   "url": "https://doi.org/10.1017/S0033291714001299",
+   "doi": "10.1017/S0033291714001299",
+   "nature": "revue",
+   "court": "Dazzi et al., 2014"
   }
  },
  "mentions": "Cours écrit pour fenohasina.fr par le Dr Fenohasina. Licence CC BY-NC-SA 4.0 : partage libre avec le nom de l’auteur, sans usage commercial, sous la même licence. Ce cours informe. Il ne remplace ni un avis médical, ni un avis juridique. Les pages de droit n’ont pas encore été relues par un juriste. Elles portent cette mention. Contenu vérifié en décembre 2026.",
