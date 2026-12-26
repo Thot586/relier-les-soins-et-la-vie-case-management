@@ -60,7 +60,7 @@ def polices(page):
 
 class Cours:
     def __init__(self, d, alts):
-        self.d, self.alts, self.vues = d, alts, []
+        self.d, self.alts, self.vues, self.posees = d, alts, [], set()
         self.gloss = sorted(d["glossaire"].items(), key=lambda x: -len(x[0]))
 
     def texte(self, t, deja=None):
@@ -90,8 +90,12 @@ class Cours:
 
     def piece(self, nom, grande=False):
         f = RACINE / "images" / (f"{nom}.webp" if grande else f"{nom}-480.webp")
-        uri = "data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode()
-        return f'<span class="niche lx-niche"><img class="piece" alt="{E(self.alts[nom])}" width="480" height="480" src="{uri}"></span>'
+        # Une image qui revient n'est écrite qu'une fois : page.js la recopie, la page reste légère.
+        source = f'data-copie="{f.stem}"'
+        if f.stem not in self.posees:
+            self.posees.add(f.stem)
+            source = f'data-piece="{f.stem}" src="data:image/webp;base64,{base64.b64encode(f.read_bytes()).decode()}"'
+        return f'<span class="niche lx-niche"><img class="piece" alt="{E(self.alts[nom])}" width="480" height="480" {source}></span>'
 
     def court(self, i):
         s = self.d["sources"][i]
