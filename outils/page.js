@@ -16,7 +16,7 @@
     $('.fil').style.transform = `scaleX(${(i + 1) / vues.length})`;
     document.title = v.dataset.lieu + ' : ' + html.dataset.titre;
     re.disabled = i === 0; av.disabled = i === vues.length - 1;
-    $$('.plan a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + v.dataset.partie));
+    $$('.plan a').forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + v.dataset.partie || a.hash === '#' + v.id));
     if (def.matches(':popover-open')) def.hidePopover();
     scrollTo({ top: bas ? html.scrollHeight : 0, behavior: 'instant' });
     if (focus) $('h1,h2', v)?.focus({ preventScroll: true });
@@ -58,7 +58,11 @@
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
     if (Math.abs(dx) > 70 && Math.abs(dx) > 2.5 * Math.abs(dy)) dx < 0 ? n < vues.length - 1 && montre(n + 1) : n > 0 && montre(n - 1);
   }, { passive: true });
-  $('.ici').onclick = () => plan.showModal();
+  $('.ici').onclick = () => {
+    $$('details', plan).forEach(d => { d.open = d.dataset.chapitre === vues[n].dataset.partie; });
+    plan.showModal();
+    $('[aria-current]', plan)?.scrollIntoView({ block: 'nearest' });
+  };
   $('.ferme').onclick = () => plan.close();
   plan.onclick = e => { if (e.target === plan) plan.close(); };
   document.addEventListener('click', e => {

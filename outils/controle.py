@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Contrôle un cours.json : forme, renvois, tirets, longueur des phrases, volume."""
 import json, re, sys, unicodedata
-PIECES = {"balance", "boussole", "cadenas", "cubes", "entretien", "calendrier", "rouages"}
+PIECES = {"balance", "boussole", "cadenas", "cubes", "entretien", "calendrier", "rouages", "loupe", "connaissances", "telephone"}
 SCHEMAS = {"etapes": "items", "comparaison": "colonnes", "pour100": "n", "niveaux": "items",
            "frise": "items", "reseau": "autour", "tableau": "lignes"}
 REFUS = r"plutôt que|\betc\b|n['’]hésitez pas|il est important de|en résumé|schizophrènes?\b|\bbipolaires\b"
@@ -83,6 +83,16 @@ def main(chemin):
             if e.get("critique") and e["critique"]["force"] not in (1, 2, 3, 4): err.append(f"{oo} : force")
             cite(e["sources"], oo)
         if nb * 2 < len(c["ecrans"]): err.append(f"{o} : trop peu de schémas")
+        p = c["pratique"]
+        texte(p["titre"], o + "/pratique")
+        if len(p["items"]) != 3: err.append(f"{o}/pratique : 3 moments attendus")
+        cite(p["sources"], o + "/pratique")
+        for x in p["items"]:
+            # Une phrase à dire garde le ton de la parole : « on » et « nous » y sont permis.
+            texte(x["dire"], o + "/pratique/dire", 20, False)
+            if not re.fullmatch(r"«[\u00a0 ].+[\u00a0 ]»", x["dire"]): err.append(f"{o}/pratique : phrase sans guillemets : {x['dire'][:50]}")
+            if mots(x["dire"]) < 8: err.append(f"{o}/pratique : phrase trop courte pour servir : {x['dire']}")
+            for y in (x["moment"], x["pourquoi"], x["bloque"]["si"], x["bloque"]["alors"]): texte(y, o + "/pratique")
         for q in c["quiz"]:
             texte(q["question"], o + "/quiz"); texte(q["explication"], o + "/quiz"); cite(q["sources"], o + "/quiz")
             for x in q["choix"]: texte(x, o + "/quiz")

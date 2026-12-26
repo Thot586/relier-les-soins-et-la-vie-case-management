@@ -198,3 +198,10 @@ Une étude est le plus souvent lue par son résumé. Un texte de loi est souvent
 | Il compare 703 personnes sans domicile, réparties par tirage au sort, dans 4 villes. | Il compare 703 personnes sans domicile ou mal logées, dans 4 villes. Elles sont réparties par tirage au sort. | 10.1017/S2045796022000026 |
 | Le suivi intensif aide surtout les personnes souvent hospitalisées. | Le suivi intensif réduit surtout l’hôpital chez les personnes souvent hospitalisées. | 10.1136/bmj.39251.599259.55 |
 | Elle prépare ensuite le relais avec le territoire. | Elle prépare aussi le relais avec le territoire. | 10.1176/ps.62.7.pss6207_0713 |
+
+## Ajout du 26 décembre 2026 : les écrans « Dans la vraie vie »
+
+Chaque chapitre a 3 moments avec une phrase à dire. Ces phrases sont les nôtres : aucune étude ne les a testées mot à mot.
+Les sources citées soutiennent les faits et la manière d'écouter. Sources ajoutées :
+
+- Dazzi et al., 2014 : résumé lu sur PubMed, PMID 24998511. https://doi.org/10.1017/S0033291714001299
