@@ -1453,7 +1453,7 @@ html.js:not([data-partie=accueil]){scroll-padding-block-end:6rem}
 :is(#lx,.luxe) .pas .lx-touche--pleine{min-width:94px;min-height:56px}
 .pas button svg{width:24px;height:24px;flex:none}
 .pas button{gap:.3em}
-.pas button span{overflow-wrap:anywhere}
+.pas button span{min-width:0;overflow-wrap:anywhere}
 
 .sur{font-size:max(16px,.8em);color:var(--encre-3);font-weight:var(--lx-graisse);margin-bottom:.4em}
 .txt{display:grid;gap:.75em;margin-top:.9em;max-width:36em}
@@ -1511,7 +1511,7 @@ html.js:not([data-partie=accueil]){scroll-padding-block-end:6rem}
 :is(#lx,.luxe) .ec-premier:is([data-serre="2"],[data-serre="3"]) .debut{min-height:3rem}
 @media (max-width:41.99em){:is(#lx,.luxe) .entrer .debut{padding-left:.7rem;padding-right:.7rem}:is(#lx,.luxe) .entrer .cherchefaux{gap:.4em;padding-left:.55rem;padding-right:.4rem;font-size:1rem}}
 /* Une colonne : des rangées à leur hauteur, l'image plus grande tant que tout tient. Peu de chapitres, image large. */
-@container ec-choix (max-width:32rem){.ec-texte{flex-direction:row;align-items:center;text-align:left;gap:.6em}.ec-premier .ec-grille[data-n]{grid-auto-rows:auto;flex-grow:0}.ec-premier .ec-grille[data-n] .ec-image{block-size:3.5rem}.ec-premier[data-serre="0"] .ec-grille[data-n]>a{grid-template-columns:4.5rem minmax(0,1fr)}.ec-premier[data-serre="0"] .ec-grille[data-n] .ec-image{block-size:4.5rem}.ec-premier[data-serre="0"] .ec-grille[data-n="2"]>a{grid-template-columns:7rem minmax(0,1fr)}.ec-premier[data-serre="0"] .ec-grille[data-n="2"] .ec-image{block-size:7rem}}
+@container ec-choix (max-width:32rem){.ec-texte{flex-direction:row;align-items:center;text-align:left;gap:.6em}.ec-premier .ec-grille[data-n]{grid-auto-rows:auto;flex-grow:0}.ec-premier .ec-grille[data-n] .ec-image{block-size:3.5rem}.ec-premier[data-serre="0"] .ec-grille[data-n]>a{grid-template-columns:4.5rem minmax(0,1fr)}.ec-premier[data-serre="0"] .ec-grille[data-n] .ec-image{block-size:4.5rem}.ec-premier[data-serre="0"] .ec-grille[data-n="2"]>a{grid-template-columns:min(7rem,38%) minmax(0,1fr)}.ec-premier[data-serre="0"] .ec-grille[data-n="2"] .ec-image{block-size:min(7rem,38cqw)}}
 .outils{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px}
 :is(#lx,.luxe) .outils .lx-touche{margin:0 0 6px;gap:0;white-space:normal;font-size:max(1rem,.72em)}
 /* Trop étroit pour une ligne : le champ dit « Chercher », le reste demeure pour le lecteur d'écran. */
@@ -1646,6 +1646,16 @@ mark{background:color-mix(in srgb,var(--lx-laiton-vif) 38%,transparent);color:in
 html.js[data-partie=accueil] :is(.pas,.rang){display:none}
 /* Texte très agrandi au téléphone : les liens passent sur leur rangée, les blocs s'empilent, rien n'est coupé. */
 @media (max-width:18em){body{overflow-wrap:anywhere}.barre{flex-wrap:wrap;justify-content:space-between}.entrer{flex-direction:column;align-items:stretch}.entrer .cherchefaux{flex:none;width:100%}.ec-premier .ec-image{display:none}.ec-premier .ec-grille[data-n]>a.ec-carte{grid-template-columns:minmax(0,1fr)}.ec-texte{font-size:1rem}.outils{grid-template-columns:minmax(0,1fr)!important}.pas .ou{display:none}h1,h2,.couv h1{font-size:1.4rem}th,td{padding-right:.3em}}
+/* Sur un écran très étroit, le texte garde toute la largeur de la touche. La rangée défile avec la page. */
+@media screen{
+  :root[data-pas-libre].js:not([data-partie=accueil]){scroll-padding-block-end:0}
+  :root[data-pas-libre] .pas{position:static;padding:0 max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-shadow:none}
+  :root[data-pas-libre] :is(#lx,.luxe) .pas .lx-touche{flex:1;min-width:44px}
+  :root[data-pas-libre] .pas :is(.ou,button svg){display:none}
+  :root[data-pas-libre] .vue{padding-bottom:1.5rem}
+  .vue{overflow-wrap:anywhere}
+  .vue :is(.niv,.res ul,details>div){grid-template-columns:minmax(0,1fr)}
+}
 /* Écran court : téléphone couché. */
 @media (max-height:480px){.pas{gap:10px}:is(#lx,.luxe) .pas .lx-touche{min-width:56px}:is(#lx,.luxe) .pas .lx-touche--pleine{min-width:76px}.vue{padding-top:14px;padding-bottom:1.5rem}.pas{position:static;justify-content:flex-end;padding:0 max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom));box-shadow:none}html.js:not([data-partie=accueil]){scroll-padding-block-end:0}:is(#lx,.luxe) .pas .lx-touche{min-height:44px}:is(#lx,.luxe) .pas .lx-touche--pleine{min-height:48px}.vue.couv{padding-top:0}}
 @media (prefers-contrast:more){.luxe{--encre-3:var(--encre)}.barre,.quoi,.trouve li a,.plan .fenetre-tete,.plan details ul,.tab tr,td{border-color:var(--encre)}}
@@ -1662,7 +1672,7 @@ html.js[data-partie=accueil] :is(.pas,.rang){display:none}
 <dialog class="def lx-carte" aria-labelledby="def-mot" aria-describedby="def-sens"><div class="fenetre-tete"><h2 id="def-mot"></h2><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" autofocus>Fermer</button></div><p id="def-sens"></p></dialog>
 <script>(() => {
   const html = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-  const vues = $$('.vue');
+  const vues = $$('.vue'), saut = $('.saut');
   const plan = $('.plan'), def = $('.def'), av = $('.av'), re = $('.re');
   for (const i of $$('img[data-copie]')) i.src = $(`img[data-piece="${i.dataset.copie}"]`).src;
   let n = 0;
@@ -1687,7 +1697,10 @@ html.js[data-partie=accueil] :is(.pas,.rang){display:none}
   function amene(e, focus) {
     for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
     e.scrollIntoView({ block: 'start', behavior: 'instant' });
-    if (focus) { e.tabIndex = -1; e.focus({ preventScroll: true }); }
+    if (focus) {
+      if (e.tabIndex < 0 && !e.matches('summary, button, [tabindex]')) e.tabIndex = -1;
+      e.focus({ preventScroll: true });
+    }
     e.classList.add('vise'); clearTimeout(e.fin); e.fin = setTimeout(() => e.classList.remove('vise'), 2500);
   }
 
@@ -1704,6 +1717,7 @@ html.js[data-partie=accueil] :is(.pas,.rang){display:none}
     $('.barre-retour').hash = v.id !== partie && !['mots', 'sources'].includes(partie) ? partie : 'accueil';
     partie === 'accueil' ? $('.barre-accueil').setAttribute('aria-current', 'page') : $('.barre-accueil').removeAttribute('aria-current');
     html.dataset.partie = partie;
+    saut.setAttribute('href', '#' + v.id);
     const titre = $('h1,h2', v);
     $$('.barre .lieu, .pas .lieu, .plan .lieu').forEach(e => { e.textContent = titre.textContent; });
     $$('.rang').forEach(e => { e.textContent = (i + 1) + ' sur ' + vues.length; });
@@ -1741,9 +1755,15 @@ html.js[data-partie=accueil] :is(.pas,.rang){display:none}
     plan.showModal();
     $('[aria-current]', plan)?.scrollIntoView({ block: 'nearest' });
   };
+  /* Un clic sur la marge intérieure et un clic sur le voile visent tous deux le dialogue. */
+  function surLeVoile(e, dialogue) {
+    if (e.target !== dialogue) return false;
+    const { left, right, top, bottom } = dialogue.getBoundingClientRect();
+    return e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom;
+  }
   $$('dialog').forEach(d => {
     $('.fenetre-fermer', d).onclick = () => d.close();
-    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    d.addEventListener('click', e => { if (surLeVoile(e, d)) d.close(); });
   });
 
   /* La recherche. L'index est lu dans la page à la première ouverture : rien à télécharger, rien à tenir à jour. */
@@ -1870,6 +1890,12 @@ html.js[data-partie=accueil] :is(.pas,.rang){display:none}
     /* « Retour » est au socle (naviguer.js). */
     const a = e.target.closest('a[href^="#"]:not(.barre-retour)'), m = e.target.closest('.mot');
     if (a && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      if (a === saut) {
+        e.preventDefault();
+        scrollTo({ top: 0, behavior: 'instant' });
+        $('h1,h2', vues[n]).focus({ preventScroll: true });
+        return;
+      }
       const c = document.getElementById(a.hash.slice(1)), v = c?.closest('.vue');
       if (v) { e.preventDefault(); if (plan.open) plan.close(); montre(vues.indexOf(v), { ancre: c }); }
     }
@@ -1890,7 +1916,16 @@ html.js[data-partie=accueil] :is(.pas,.rang){display:none}
     fenetre()?.close();
     montre(rang(), { garde: true, ancre: vise() });
   });
+  /* La place du pied se compte avec le texte affiché, y compris si sa taille change sans redimensionnement. */
+  const pas = $('.pas');
+  function reglePas() {
+    const corps = parseFloat(getComputedStyle(html).fontSize);
+    html.toggleAttribute('data-pas-libre', innerWidth <= 22 * corps);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(reglePas).observe(pas);
+  addEventListener('resize', reglePas);
   html.classList.add('js');
+  reglePas();
   montre(rang(), { garde: true, focus: false });
   addEventListener('load', () => requestAnimationFrame(() => { const c = vise(); if (c && c !== vues[n]) amene(c); }));
 })();
