@@ -28,7 +28,9 @@ Ou ouvrir `index.html` dans un navigateur. La page est seule : elle n'a pas beso
 
 - Avancer : Espace, Entrée, flèche droite, Page suivante, ou le bouton. Au téléphone, glisser le doigt.
 - Reculer : Maj + Espace, flèche gauche, Page précédente.
-- Le menu en haut à gauche ouvre le plan. Un mot souligné montre son explication.
+- L'accueil tient sur un écran : la recherche, les chapitres, le glossaire, les sources et le bilan. « Reprendre » rouvre la dernière page lue.
+- En haut : le plan, le cours, le glossaire, les sources et la recherche. La recherche lit le cours, le glossaire et les sources.
+- Un mot souligné montre son explication.
 - L'impression donne une version sur papier.
 
 ## Modifier le cours
@@ -38,7 +40,7 @@ Tout le contenu est dans `cours.json`. Python 3 suffit.
 ```bash
 python3 outils/controle.py cours.json     # textes, sources et forme
 python3 outils/construire.py              # refait index.html
-node outils/regarde.js index.html /tmp/vues   # essai à 7 tailles d'écran, demande Playwright
+node outils/regarde.js index.html /tmp/vues   # essai des écrans, de l'accueil, de la barre et de la recherche, demande Playwright
 ```
 
 ## Auteur et licence
