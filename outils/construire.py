@@ -45,6 +45,12 @@ def module(nom):
     return '<script type="module">' + re.sub(r"(?m)^export ", "", (SOCLE / nom).read_text("utf-8")) + "</script>"
 
 
+def tete(titre, dit, explication):
+    """La tête d'une fenêtre (naviguer.css du socle) : le titre, « i », « Fermer ». Puis ce que dit « i »."""
+    return (f'<div class="fenetre-tete">{titre}<button type="button" class="lx-touche lx-touche--petite fenetre-info" aria-expanded="false" aria-controls="{dit}"><span>Qu’est-ce que c’est ?</span></button>'
+            f'<button type="button" class="lx-touche lx-touche--petite fenetre-fermer">Fermer</button></div><p id="{dit}" class="fenetre-dit" hidden>{E(explication)}</p>')
+
+
 def insecables(o):
     """Pose les espaces insécables du français, pour qu'un signe ne parte pas seul à la ligne."""
     if isinstance(o, dict):
@@ -251,16 +257,18 @@ class Cours:
         detail = "".join(f'<li><a href="#{E(c["id"])}"><b class="lx-medaillon">{i}</b>{E(c["titre"])}</a>{self.notions(c)}</li>' for i, c in enumerate(d["chapitres"], 1))
         plan = f'<li><a href="#accueil"><b></b>Début du cours</a></li>{detail}<li><a href="#bilan"><b></b>Le bilan du cours</a></li><li><a href="#mots"><b></b>Glossaire</a></li><li><a href="#sources"><b></b>Sources</a></li>'
         filtres = "".join(f'<button type="button" class="lx-touche lx-touche--petite" data-filtre="{k}" aria-pressed="{"true" if k == "tout" else "false"}">{t}</button>' for k, t in (("tout", "Tout"), ("cours", "Cours"), ("mots", "Glossaire"), ("sources", "Sources")))
+        tete_plan = tete("<h2>Plan du cours</h2>", "dit-plan", "Le plan liste les chapitres du cours. Touchez une ligne pour y aller.")
+        tete_cherche = tete('<label id="cherche-nom" for="cherche-q">Chercher</label>', "dit-cherche", "La recherche lit le cours, le glossaire et les sources. Touchez un résultat pour y aller.")
         corps = f'''<body class="luxe"><a class="saut lx-touche lx-touche--petite" href="#accueil">Aller au cours</a>
-<header class="barre barre-fixe lx-bande lx-bande--haut"><button type="button" class="ici" aria-haspopup="dialog">{fleche("M4 7h16M4 12h16M4 17h10")}<span class="cache">Plan du cours. </span><span class="lieu"></span></button><span class="rang"></span><nav aria-label="Cours"><a href="#accueil">Cours</a><a href="#mots">Glossaire</a><a href="#sources">Sources</a></nav><button type="button" class="lx-touche lx-touche--petite loupe" data-cherche="tout" aria-haspopup="dialog">{LOUPE}<span>Chercher</span></button><i class="fil"></i></header>
-<dialog class="plan lx-carte" aria-label="Plan du cours"><header><h2>Plan du cours</h2><button type="button" class="lx-touche lx-touche--petite ferme">Fermer</button></header><ol>{plan}</ol></dialog>
-<dialog class="cherche lx-carte" aria-labelledby="cherche-nom"><div class="quoi"><label id="cherche-nom" for="cherche-q">Chercher</label><button type="button" class="lx-touche lx-touche--petite ferme">Fermer</button><input type="search" id="cherche-q" class="lx-champ" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="filtres" role="group" aria-label="Où chercher">{filtres}</div></div><p class="combien" role="status"></p><div class="trouve"></div></dialog>
+<header class="barre barre-fixe lx-bande lx-bande--haut"><a class="lx-touche lx-touche--sombre barre-accueil" href="#accueil"><span>Accueil</span></a><a class="lx-touche lx-touche--sombre barre-retour" href="#accueil"><span>Retour</span></a><button type="button" class="ici" aria-haspopup="dialog">{fleche("M4 7h16M4 12h16M4 17h10")}<span class="cache">Plan du cours. </span><span class="lieu"></span></button><span class="rang"></span><nav aria-label="Rubriques"><a href="#mots">Glossaire</a><a href="#sources">Sources</a></nav><button type="button" class="lx-touche lx-touche--petite loupe" data-cherche="tout" aria-haspopup="dialog">{LOUPE}<span>Chercher</span></button><i class="fil"></i></header>
+<dialog class="plan lx-carte" aria-label="Plan du cours">{tete_plan}<ol>{plan}</ol></dialog>
+<dialog class="cherche lx-carte" aria-labelledby="cherche-nom"><div class="quoi">{tete_cherche}<input type="search" id="cherche-q" class="lx-champ" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="filtres" role="group" aria-label="Où chercher">{filtres}</div></div><p class="combien" role="status"></p><div class="trouve"></div></dialog>
 <main>{"".join(self.vues)}</main>
 <nav class="pas" aria-label="Avancer dans le cours"><p class="ou"><span class="lieu" aria-hidden="true"></span><span class="rang"></span></p><button type="button" class="lx-touche re" aria-label="Précédent">{fleche("m15 5-7 7 7 7")}</button><button type="button" class="lx-touche lx-touche--pleine av" aria-label="Suivant">{fleche("m9 5 7 7-7 7")}</button></nav>
-<div class="def lx-carte" popover role="status"></div>
-<script>{(ICI / "page.js").read_text("utf-8")}</script>{module("barre.js")}{module("ecran.js")}</body></html>
+<div class="def lx-carte" id="def" popover role="dialog" aria-labelledby="def-mot" aria-describedby="def-sens"><div class="fenetre-tete"><p id="def-mot"></p><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" popovertarget="def" popovertargetaction="hide" autofocus>Fermer</button></div><p id="def-sens"></p></div>
+<script>{(ICI / "page.js").read_text("utf-8")}</script>{module("barre.js")}{module("naviguer.js")}{module("ecran.js")}</body></html>
 '''
-        css = polices(corps) + "".join((SOCLE / n).read_text("utf-8") for n in ("jetons.css", "luxe.css", "luxe-nuit.css", "barre.css", "ecran.css")) + (ICI / "style.css").read_text("utf-8")
+        css = polices(corps) + "".join((SOCLE / n).read_text("utf-8") for n in ("jetons.css", "luxe.css", "luxe-nuit.css", "barre.css", "naviguer.css", "ecran.css")) + (ICI / "style.css").read_text("utf-8")
         return f'''<!DOCTYPE html>
 <html lang="fr" data-titre="{E(d["titre"])}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
