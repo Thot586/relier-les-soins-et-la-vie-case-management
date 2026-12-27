@@ -40,9 +40,9 @@ def champ(ou, label):
     return f'<button type="button" class="lx-champ cherchefaux" data-cherche="{ou}" aria-haspopup="dialog">{LOUPE}<span>{label}</span></button>'
 
 
-def module(nom):
+def module(nom, ajout=""):
     """Un module du socle écrit dans la page : sans « export », le fichier du socle reste tel quel."""
-    return '<script type="module">' + re.sub(r"(?m)^export ", "", (SOCLE / nom).read_text("utf-8")) + "</script>"
+    return '<script type="module">' + re.sub(r"(?m)^export ", "", (SOCLE / nom).read_text("utf-8")) + ajout + "</script>"
 
 
 def tete(titre, dit, explication):
@@ -100,7 +100,7 @@ class Cours:
                 deja.add(mot)
         out, i = "", 0
         for a, b, mot, sens in sorted(pris):
-            out += E(t[i:a]) + f'<button type="button" class="mot" data-t="{E(mot)}" data-d="{E(sens)}">{E(t[a:b])}</button>'
+            out += E(t[i:a]) + f'<button type="button" class="mot" aria-haspopup="dialog" data-t="{E(mot)}" data-d="{E(sens)}">{E(t[a:b])}</button>'
             i = b
         return out + E(t[i:])
 
@@ -189,7 +189,7 @@ class Cours:
         plan = "".join(f'<li><a class="lx-carte lx-carte--touche" href="#{E(x["id"])}"{" aria-current=true" if x is c else ""}><b class="lx-medaillon">{k}</b>{E(x["titre"])}</a></li>' for k, x in enumerate(self.d["chapitres"], 1))
         obj = "".join(f"<li>{E(x)}</li>" for x in c["objectifs"])
         v("", f'<div class="duo"><div>{sur}<h2 tabindex="-1">{E(c["titre"])}</h2><h3 style="margin-top:1.1em">Après ce chapitre, vous pourrez\u00a0:</h3><ul class="puces">{obj}</ul></div>{self.piece(c["piece"])}</div><ol class="chaps">{plan}</ol>', "ouv")
-        v("vf", f'{sur}<h2 tabindex="-1">Vrai ou faux\u00a0?</h2><ol class="grille vf seul">' + "".join(f'<li class="carte lx-carte"><p>{E(x["affirmation"])}</p></li>' for x in c["vrai_faux"]) + "</ol>")
+        v("vf", f'{sur}<h2 tabindex="-1">Vrai ou faux\u00a0?</h2><p class="txt">Décidez si chaque phrase est vraie ou fausse. Puis ouvrez la page suivante pour comparer vos réponses.</p><ol class="grille vf seul">' + "".join(f'<li class="carte lx-carte"><p>{E(x["affirmation"])}</p></li>' for x in c["vrai_faux"]) + "</ol>")
         deja = set()
         v("vf-reponses", f'{sur}<h2 tabindex="-1">Vrai ou faux\u00a0: les réponses</h2><ol class="grille vf">' + "".join(f'<li class="carte lx-carte {"vrai" if x["reponse"] else "faux"}"><p class="etiq lx-creux{"" if x["reponse"] else " lx-creux--garde"}">{OUI + "Vrai" if x["reponse"] else NON + "Faux"}</p><h3>{E(x["affirmation"])}</h3><p>{self.texte(x["explication"], deja)}</p></li>' for x in c["vrai_faux"]) + "</ol>" + self.sources([s for x in c["vrai_faux"] for s in x["sources"]], c.get("droit")))
         k = c["cas"]
@@ -245,9 +245,9 @@ class Cours:
     def page(self):
         d = self.d
         chaps = d["chapitres"]
-        cartes = "".join(f'<a class="ec-carte lx-carte lx-carte--touche" href="#{E(c["id"])}"><span class="ec-image">{self.image(c["piece"], "")}</span><span class="ec-texte"><b class="lx-medaillon">{i}</b><span>{E(c["titre"])}</span></span></a>' for i, c in enumerate(chaps, 1))
+        cartes = "".join(f'<a class="ec-carte lx-carte lx-carte--touche" data-ec-cible href="#{E(c["id"])}"><span class="ec-image">{self.image(c["piece"], "")}</span><span class="ec-texte"><b class="lx-medaillon">{i}</b><span>{E(c["titre"])}</span></span></a>' for i, c in enumerate(chaps, 1))
         outils = "".join(f'<a class="lx-touche lx-touche--petite" href="#{a}">{t}' + (f'<span class="virgule">, </span><span class="nombre">{n}</span>' if n else "") + "</a>" for a, t, n in (("mots", "Glossaire", f'{len(d["glossaire"])}\u00a0mots'), ("sources", "Sources", f'{len(d["sources"])}\u00a0références'), ("bilan", "Bilan du cours", "")))
-        self.vue("accueil", "accueil", d["titre"], f'<div class="ec-premier"><div class="tete"><div><h1 tabindex="-1">{self.titre(d["titre"])}</h1><p class="sous ec-facultatif">{E(d["sous_titre"])}</p></div><div class="entrer">{champ("tout", 'Chercher<span class="long"> dans le cours</span>')}<a class="lx-touche lx-touche--pleine debut" href="#{E(chaps[0]["id"])}">Commencer</a></div></div><div class="ec-choix"><nav class="ec-grille" aria-label="Chapitres" data-n="{len(chaps)}">{cartes}</nav><p class="outils">{outils}</p></div></div><p class="src">{E(d["public"])}<br>Dr FENOHASINA T.J. Felicien, psychiatre.</p>', "couv")
+        self.vue("accueil", "accueil", d["titre"], f'<div class="ec-premier" data-ec-repli="3"><div class="tete"><div><h1 tabindex="-1">{self.titre(d["titre"])}</h1><p class="sous ec-facultatif">{E(d["sous_titre"])}</p></div><div class="entrer">{champ("tout", 'Chercher<span class="long"> dans le cours</span>')}<a class="lx-touche lx-touche--pleine debut" href="#{E(chaps[0]["id"])}">Commencer</a></div></div><div class="ec-choix"><nav class="ec-grille" aria-label="Chapitres" data-n="{len(chaps)}">{cartes}</nav><p class="outils">{outils}</p></div></div><p class="src">{E(d["public"])}<br>Dr FENOHASINA T.J. Felicien, psychiatre.</p>', "couv")
         for i, c in enumerate(d["chapitres"], 1):
             self.chapitre(i, c)
         self.vue("bilan", "bilan", "Le bilan du cours", '<h2 tabindex="-1">Le bilan du cours</h2><ol class="grille bilan">' + "".join(f'<li class="carte lx-carte"><h3><a href="#{E(c["id"])}">{i}. {E(c["titre"])}</a></h3><ul class="puces">' + "".join(f"<li>{E(x)}</li>" for x in c["messages"]) + "</ul></li>" for i, c in enumerate(d["chapitres"], 1)) + "</ol>")
@@ -255,18 +255,18 @@ class Cours:
         self.vue("mots", "mots", "Glossaire", f'<h2 tabindex="-1">Glossaire</h2>{champ("mots", "Chercher un mot")}<dl class="liste gloss">' + "".join(f'<div id="mot-{ancre(m)}"><dt>{E(m)}</dt><dd>{E(s)}</dd></div>' for m, s in noms) + "</dl>")
         self.bibliographie()
         detail = "".join(f'<li><a href="#{E(c["id"])}"><b class="lx-medaillon">{i}</b>{E(c["titre"])}</a>{self.notions(c)}</li>' for i, c in enumerate(d["chapitres"], 1))
-        plan = f'<li><a href="#accueil"><b></b>Début du cours</a></li>{detail}<li><a href="#bilan"><b></b>Le bilan du cours</a></li><li><a href="#mots"><b></b>Glossaire</a></li><li><a href="#sources"><b></b>Sources</a></li>'
+        plan = f'<li><a href="#accueil"><b></b>Accueil</a></li>{detail}<li><a href="#bilan"><b></b>Le bilan du cours</a></li><li><a href="#mots"><b></b>Glossaire</a></li><li><a href="#sources"><b></b>Sources</a></li>'
         filtres = "".join(f'<button type="button" class="lx-touche lx-touche--petite" data-filtre="{k}" aria-pressed="{"true" if k == "tout" else "false"}">{t}</button>' for k, t in (("tout", "Tout"), ("cours", "Cours"), ("mots", "Glossaire"), ("sources", "Sources")))
-        tete_plan = tete("<h2>Plan du cours</h2>", "dit-plan", "Le plan liste les chapitres du cours. Touchez une ligne pour y aller.")
-        tete_cherche = tete('<label id="cherche-nom" for="cherche-q">Chercher</label>', "dit-cherche", "La recherche lit le cours, le glossaire et les sources. Touchez un résultat pour y aller.")
+        tete_plan = tete("<h2>Plan du cours</h2>", "dit-plan", "Choisissez le chapitre ou le passage que vous voulez lire.")
+        tete_cherche = tete('<label id="cherche-nom" for="cherche-q">Chercher</label>', "dit-cherche", "Saisissez quelques mots, puis choisissez un résultat pour l’ouvrir.")
         corps = f'''<body class="luxe"><a class="saut lx-touche lx-touche--petite" href="#accueil">Aller au cours</a>
-<header class="barre barre-fixe lx-bande lx-bande--haut"><a class="lx-touche lx-touche--sombre barre-accueil" href="#accueil"><span>Accueil</span></a><a class="lx-touche lx-touche--sombre barre-retour" href="#accueil"><span>Retour</span></a><button type="button" class="ici" aria-haspopup="dialog">{fleche("M4 7h16M4 12h16M4 17h10")}<span class="cache">Plan du cours. </span><span class="lieu"></span></button><span class="rang"></span><nav aria-label="Rubriques"><a href="#mots">Glossaire</a><a href="#sources">Sources</a></nav><button type="button" class="lx-touche lx-touche--petite loupe" data-cherche="tout" aria-haspopup="dialog">{LOUPE}<span>Chercher</span></button><i class="fil"></i></header>
-<dialog class="plan lx-carte" aria-label="Plan du cours">{tete_plan}<ol>{plan}</ol></dialog>
+<header class="barre barre-fixe lx-bande lx-bande--haut"><a class="lx-touche lx-touche--sombre barre-accueil" href="#accueil"><span>Accueil</span></a><a class="lx-touche lx-touche--sombre barre-retour" href="#accueil"><span>Retour</span></a><button type="button" class="ici" aria-haspopup="dialog">{fleche("M4 7h16M4 12h16M4 17h10")}<span>Plan</span><span class="lieu" aria-hidden="true"></span></button><span class="rang"></span><nav aria-label="Rubriques"><a href="#mots">Glossaire</a><a href="#sources">Sources</a></nav><button type="button" class="lx-touche lx-touche--petite loupe" data-cherche="tout" aria-haspopup="dialog">{LOUPE}<span>Chercher</span></button><i class="fil" aria-hidden="true"></i></header>
+<dialog class="plan lx-carte" aria-label="Plan du cours">{tete_plan}<p class="plan-lieu">Vous lisez <strong class="lieu"></strong></p><ol>{plan}</ol></dialog>
 <dialog class="cherche lx-carte" aria-labelledby="cherche-nom"><div class="quoi">{tete_cherche}<input type="search" id="cherche-q" class="lx-champ" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="filtres" role="group" aria-label="Où chercher">{filtres}</div></div><p class="combien" role="status"></p><div class="trouve"></div></dialog>
 <main>{"".join(self.vues)}</main>
-<nav class="pas" aria-label="Avancer dans le cours"><p class="ou"><span class="lieu" aria-hidden="true"></span><span class="rang"></span></p><button type="button" class="lx-touche re" aria-label="Précédent">{fleche("m15 5-7 7 7 7")}</button><button type="button" class="lx-touche lx-touche--pleine av" aria-label="Suivant">{fleche("m9 5 7 7-7 7")}</button></nav>
-<div class="def lx-carte" id="def" popover role="dialog" aria-labelledby="def-mot" aria-describedby="def-sens"><div class="fenetre-tete"><p id="def-mot"></p><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" popovertarget="def" popovertargetaction="hide" autofocus>Fermer</button></div><p id="def-sens"></p></div>
-<script>{(ICI / "page.js").read_text("utf-8")}</script>{module("barre.js")}{module("naviguer.js")}{module("ecran.js")}</body></html>
+<nav class="pas" aria-label="Pages du cours"><p class="ou"><span class="lieu" aria-hidden="true"></span><span class="rang"></span></p><button type="button" class="lx-touche re">{fleche("m15 5-7 7 7 7")}<span>Précédent</span></button><button type="button" class="lx-touche lx-touche--pleine av">{fleche("m9 5 7 7-7 7")}<span>Suivant</span></button></nav>
+<dialog class="def lx-carte" aria-labelledby="def-mot" aria-describedby="def-sens"><div class="fenetre-tete"><h2 id="def-mot"></h2><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" autofocus>Fermer</button></div><p id="def-sens"></p></dialog>
+<script>{(ICI / "page.js").read_text("utf-8")}</script>{module("barre.js")}{module("naviguer.js")}{module("ecran.js", 'addEventListener("cours:accueil", regleLEcran);')}</body></html>
 '''
         css = polices(corps) + "".join((SOCLE / n).read_text("utf-8") for n in ("jetons.css", "luxe.css", "luxe-nuit.css", "barre.css", "naviguer.css", "ecran.css")) + (ICI / "style.css").read_text("utf-8")
         return f'''<!DOCTYPE html>

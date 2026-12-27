@@ -1,11 +1,13 @@
 (() => {
   const html = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-  const vues = $$('.vue'), doux = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth';
-  const plan = $('.plan'), def = $('.def'), av = $('.av'), re = $('.re'), pas = $('.pas');
+  const vues = $$('.vue');
+  const plan = $('.plan'), def = $('.def'), av = $('.av'), re = $('.re');
   for (const i of $$('img[data-copie]')) i.src = $(`img[data-piece="${i.dataset.copie}"]`).src;
-  let n = 0, saut = null;
+  let n = 0;
   /* Une adresse vise une vue, ou une entrée dans une vue : un mot, une source. */
-  const vise = () => document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  function vise() {
+    try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return null; }
+  }
   const rang = () => Math.max(0, vues.indexOf(vise()?.closest('.vue')));
 
   /* « Reprendre » : la dernière vue lue de ce cours. Sans mémoire permise, la touche reste « Commencer ». */
@@ -27,11 +29,11 @@
     e.classList.add('vise'); clearTimeout(e.fin); e.fin = setTimeout(() => e.classList.remove('vise'), 2500);
   }
 
-  function montre(i, { bas = false, garde = false, focus = true, ancre = null } = {}) {
+  function montre(i, { garde = false, focus = true, ancre = null } = {}) {
     i = Math.max(0, Math.min(vues.length - 1, i));
     html.style.setProperty('--sens', i < n ? '-14px' : '14px');
     vues.forEach((v, k) => v.classList.toggle('on', k === i));
-    n = i; saut = null;
+    n = i;
     const v = vues[i], partie = v.dataset.partie, ici = ['mots', 'sources'].includes(partie) ? partie : 'accueil';
     /* Pas 2 fois la même adresse : « Retour » resterait sur place. */
     const cible = '#' + (ancre?.id || v.id);
@@ -40,64 +42,38 @@
     $('.barre-retour').hash = v.id !== partie && !['mots', 'sources'].includes(partie) ? partie : 'accueil';
     partie === 'accueil' ? $('.barre-accueil').setAttribute('aria-current', 'page') : $('.barre-accueil').removeAttribute('aria-current');
     html.dataset.partie = partie;
-    $$('.barre .lieu, .pas .lieu').forEach(e => { e.textContent = v.dataset.lieu; });
+    const titre = $('h1,h2', v);
+    $$('.barre .lieu, .pas .lieu, .plan .lieu').forEach(e => { e.textContent = titre.textContent; });
     $$('.rang').forEach(e => { e.textContent = (i + 1) + ' sur ' + vues.length; });
     $('.fil').style.transform = `scaleX(${(i + 1) / vues.length})`;
     document.title = v.dataset.lieu + ' : ' + html.dataset.titre;
     re.disabled = i === 0; av.disabled = i === vues.length - 1;
-    $$('.plan a').forEach(a => a.hash === '#' + partie || a.hash === '#' + v.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    const liensPlan = $$('.plan a');
+    const courant = liensPlan.find(a => a.hash === '#' + v.id) || liensPlan.find(a => a.hash === '#' + partie);
+    liensPlan.forEach(a => a.removeAttribute('aria-current'));
+    courant?.setAttribute('aria-current', 'location');
     $$('.barre nav a').forEach(a => a.hash === '#' + ici ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     if (!['accueil', 'mots', 'sources'].includes(partie)) try { localStorage.setItem(cle, v.id); } catch { /* mémoire refusée */ }
     /* Cachée, la vue d'accueil mesurait 0 : ecran.js la reprend quand elle revient. */
-    if (partie === 'accueil') { reprise(); dispatchEvent(new Event('resize')); }
-    if (def.matches(':popover-open')) def.hidePopover();
-    scrollTo({ top: bas ? html.scrollHeight : 0, behavior: 'instant' });
+    if (partie === 'accueil') { reprise(); dispatchEvent(new Event('cours:accueil')); }
+    if (def.open) def.close();
+    scrollTo({ top: 0, behavior: 'instant' });
     if (ancre && ancre !== v) amene(ancre, focus);
-    else if (focus) $('h1,h2', v)?.focus({ preventScroll: true });
+    else if (focus) titre.focus({ preventScroll: true });
   }
-  /* Écran suivant : le premier bloc pas entièrement visible remonte sous la barre. */
-  const blocs = v => $$('h1,h2,h3,p,li,label,figure,summary,.piece,tr', v).filter(e => e.offsetParent);
-  /* La hauteur que la barre garde en haut : 0 quand elle défile avec la page. */
-  const haut = () => parseFloat(getComputedStyle(html).getPropertyValue('--barre-haut')) || 0;
-  const pied = () => pas.getClientRects().length ? pas.getBoundingClientRect().top : innerHeight;
-  /* Le bas de ce qui se lit : au téléphone, la bande des boutons prend toute la largeur. */
-  const bas = () => pas.offsetWidth >= innerWidth - 2 ? pied() : innerHeight;
-  const max = () => html.scrollHeight - innerHeight;
-  const depuis = () => saut !== null && performance.now() - saut.t < 600 ? saut.y : scrollY;
-  const va = y => { y = Math.round(Math.max(0, Math.min(y, max()))); saut = { y, t: performance.now() }; scrollTo({ top: y, behavior: doux() }); };
-  function avance() {
-    const y0 = depuis(), d = scrollY - y0, h = haut(), v = vues[n];
-    const reste = blocs(v).some(e => e.getBoundingClientRect().bottom + d > bas() - 4);
-    if (!reste || y0 >= max() - 4) return n < vues.length - 1 && montre(n + 1);
-    const vu = innerHeight - h, b = blocs(v).map(e => e.getBoundingClientRect()).filter(r => r.bottom + d > Math.min(pied(), innerHeight) - 4 && r.top + d > h + vu * .35).sort((a, c) => a.top - c.top)[0];
-    va(b ? b.top + scrollY - h - 12 : y0 + vu - 90);
-  }
-  function recule() {
-    const y0 = depuis(), h = haut();
-    if (y0 <= 4) return n > 0 && montre(n - 1, { bas: true });
-    va(y0 - (innerHeight - h - 90));
-  }
-  /* Une fenêtre ouverte, plan ou recherche : aucune touche ni aucun geste du cours n'agit. */
+  /* Les touches de page changent de vue. Les gestes de défilement restent au navigateur. */
   const fenetre = () => $('dialog[open]');
+  const tourne = sens => { if (vues[n + sens]) montre(n + sens); };
+  av.onclick = () => tourne(1);
+  re.onclick = () => tourne(-1);
   addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented || fenetre()) return;
-    const t = e.target, champ = t.closest?.('input,textarea,select,video,[contenteditable]'), bouton = t.closest?.('a,button,summary');
-    if (champ && !(champ.type === 'radio' && ['Enter', 'PageDown', 'PageUp'].includes(e.key))) return;
-    const tape = e.key === 'Enter' || e.key === ' ';
-    if (tape && bouton) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (tape && !e.shiftKey)) { e.preventDefault(); avance(); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || (tape && e.shiftKey)) { e.preventDefault(); recule(); }
-    else if (e.key === 'Home') { e.preventDefault(); montre(0); }
-    else if (e.key === 'End') { e.preventDefault(); montre(vues.length - 1); }
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented || fenetre()) return;
+    if (e.target.closest?.('input,textarea,select,video,[contenteditable],a,button,summary')) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      tourne(e.key === 'ArrowRight' ? 1 : -1);
+    }
   });
-  av.onclick = avance; re.onclick = recule;
-  let x0 = null, y0 = 0;
-  addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
-  addEventListener('touchend', e => {
-    if (x0 === null || fenetre()) return;
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 70 && Math.abs(dx) > 2.5 * Math.abs(dy)) dx < 0 ? n < vues.length - 1 && montre(n + 1) : n > 0 && montre(n - 1);
-  }, { passive: true });
   $('.ici').onclick = () => {
     $$('details', plan).forEach(d => { d.open = d.dataset.chapitre === vues[n].dataset.partie; });
     plan.showModal();
@@ -231,8 +207,17 @@
     if (e.defaultPrevented) return;
     /* « Retour » est au socle (naviguer.js). */
     const a = e.target.closest('a[href^="#"]:not(.barre-retour)'), m = e.target.closest('.mot');
-    if (a) { const c = document.getElementById(a.hash.slice(1)), v = c?.closest('.vue'); if (v) { e.preventDefault(); if (plan.open) plan.close(); montre(vues.indexOf(v), { ancre: c }); } }
-    if (m) { $('#def-mot').textContent = m.dataset.t; $('#def-sens').textContent = m.dataset.d; if (!def.matches(':popover-open')) def.showPopover(); }
+    if (a && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      const c = document.getElementById(a.hash.slice(1)), v = c?.closest('.vue');
+      if (v) { e.preventDefault(); if (plan.open) plan.close(); montre(vues.indexOf(v), { ancre: c }); }
+    }
+    if (m) {
+      $('#def-mot').textContent = m.dataset.t;
+      $('#def-sens').textContent = m.dataset.d;
+      // Certains navigateurs ne donnent pas le focus aux boutons au toucher.
+      m.focus({ preventScroll: true });
+      def.showModal();
+    }
   });
   /* La diapositive des réponses reprend le choix fait à la question. */
   document.addEventListener('change', e => {
@@ -241,8 +226,7 @@
   });
   addEventListener('popstate', () => {
     fenetre()?.close();
-    montre(rang(), { garde: true });
-    requestAnimationFrame(() => { const c = vise(); c && c !== vues[n] ? amene(c) : scrollTo({ top: 0, behavior: 'instant' }); });
+    montre(rang(), { garde: true, ancre: vise() });
   });
   html.classList.add('js');
   montre(rang(), { garde: true, focus: false });

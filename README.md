@@ -26,10 +26,10 @@ En ligne : https://thot586.github.io/relier-les-soins-et-la-vie-case-management/
 
 Ou ouvrir `index.html` dans un navigateur. La page est seule : elle n'a pas besoin d'internet.
 
-- Avancer : Espace, Entrée, flèche droite, Page suivante, ou le bouton. Au téléphone, glisser le doigt.
-- Reculer : Maj + Espace, flèche gauche, Page précédente.
+- Changez de page avec « Précédent », « Suivant » ou les flèches gauche et droite du clavier.
+- Faites défiler la page avec le doigt, la molette ou les touches habituelles du navigateur.
 - L'accueil tient sur un écran : la recherche, les chapitres, le glossaire, les sources et le bilan. « Reprendre » rouvre la dernière page lue.
-- En haut : l’accueil, le retour, le plan, le glossaire, les sources et la recherche. L’accueil n’a pas de retour. La recherche lit le cours, le glossaire et les sources.
+- Depuis la barre du haut, ouvrez le plan, le glossaire, les sources ou la recherche. Au téléphone, ouvrez le plan pour accéder au glossaire et aux sources. L’accueil n’a pas de retour. La recherche lit le cours, le glossaire et les sources.
 - Un mot souligné montre son explication. « Fermer » ou Échap la referme.
 - L'impression donne une version sur papier.
 
