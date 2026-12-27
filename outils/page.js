@@ -1,6 +1,6 @@
 (() => {
   const html = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-  const vues = $$('.vue');
+  const vues = $$('.vue'), saut = $('.saut');
   const plan = $('.plan'), def = $('.def'), av = $('.av'), re = $('.re');
   for (const i of $$('img[data-copie]')) i.src = $(`img[data-piece="${i.dataset.copie}"]`).src;
   let n = 0;
@@ -25,7 +25,10 @@
   function amene(e, focus) {
     for (let d = e.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
     e.scrollIntoView({ block: 'start', behavior: 'instant' });
-    if (focus) { e.tabIndex = -1; e.focus({ preventScroll: true }); }
+    if (focus) {
+      if (e.tabIndex < 0 && !e.matches('summary, button, [tabindex]')) e.tabIndex = -1;
+      e.focus({ preventScroll: true });
+    }
     e.classList.add('vise'); clearTimeout(e.fin); e.fin = setTimeout(() => e.classList.remove('vise'), 2500);
   }
 
@@ -42,6 +45,7 @@
     $('.barre-retour').hash = v.id !== partie && !['mots', 'sources'].includes(partie) ? partie : 'accueil';
     partie === 'accueil' ? $('.barre-accueil').setAttribute('aria-current', 'page') : $('.barre-accueil').removeAttribute('aria-current');
     html.dataset.partie = partie;
+    saut.setAttribute('href', '#' + v.id);
     const titre = $('h1,h2', v);
     $$('.barre .lieu, .pas .lieu, .plan .lieu').forEach(e => { e.textContent = titre.textContent; });
     $$('.rang').forEach(e => { e.textContent = (i + 1) + ' sur ' + vues.length; });
@@ -79,9 +83,15 @@
     plan.showModal();
     $('[aria-current]', plan)?.scrollIntoView({ block: 'nearest' });
   };
+  /* Un clic sur la marge intérieure et un clic sur le voile visent tous deux le dialogue. */
+  function surLeVoile(e, dialogue) {
+    if (e.target !== dialogue) return false;
+    const { left, right, top, bottom } = dialogue.getBoundingClientRect();
+    return e.clientX < left || e.clientX > right || e.clientY < top || e.clientY > bottom;
+  }
   $$('dialog').forEach(d => {
     $('.fenetre-fermer', d).onclick = () => d.close();
-    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    d.addEventListener('click', e => { if (surLeVoile(e, d)) d.close(); });
   });
 
   /* La recherche. L'index est lu dans la page à la première ouverture : rien à télécharger, rien à tenir à jour. */
@@ -208,6 +218,12 @@
     /* « Retour » est au socle (naviguer.js). */
     const a = e.target.closest('a[href^="#"]:not(.barre-retour)'), m = e.target.closest('.mot');
     if (a && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      if (a === saut) {
+        e.preventDefault();
+        scrollTo({ top: 0, behavior: 'instant' });
+        $('h1,h2', vues[n]).focus({ preventScroll: true });
+        return;
+      }
       const c = document.getElementById(a.hash.slice(1)), v = c?.closest('.vue');
       if (v) { e.preventDefault(); if (plan.open) plan.close(); montre(vues.indexOf(v), { ancre: c }); }
     }
@@ -228,7 +244,16 @@
     fenetre()?.close();
     montre(rang(), { garde: true, ancre: vise() });
   });
+  /* La place du pied se compte avec le texte affiché, y compris si sa taille change sans redimensionnement. */
+  const pas = $('.pas');
+  function reglePas() {
+    const corps = parseFloat(getComputedStyle(html).fontSize);
+    html.toggleAttribute('data-pas-libre', innerWidth <= 22 * corps);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(reglePas).observe(pas);
+  addEventListener('resize', reglePas);
   html.classList.add('js');
+  reglePas();
   montre(rang(), { garde: true, focus: false });
   addEventListener('load', () => requestAnimationFrame(() => { const c = vise(); if (c && c !== vues[n]) amene(c); }));
 })();
