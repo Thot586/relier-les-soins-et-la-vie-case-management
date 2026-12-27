@@ -20,6 +20,9 @@ button,summary{font:inherit;color:inherit;cursor:pointer}
 .barre{display:flex;flex-wrap:wrap;align-items:center;column-gap:clamp(8px,1.4vw,20px);min-height:3.5rem;padding:2px max(14px,env(safe-area-inset-right)) 2px max(12px,env(safe-area-inset-left));font-size:clamp(1rem,.6em,1.3rem)}
 /* Quand la barre défile avec la page, le trait de progression reste sous elle. */
 :root[data-barre=libre] body>.barre{position:relative}
+/* Accueil et retour : posés comme la loupe. Le retour n'existe pas sur l'accueil, ni sans programme. */
+:is(#lx,.luxe) .barre :is(.barre-accueil,.barre-retour){margin:0 0 4px}
+html:not(.js) :is(#lx,.luxe) .barre-retour,html[data-partie=accueil] :is(#lx,.luxe) .barre-retour{display:none}
 .ici{display:inline-flex;align-items:center;gap:.55rem;flex:1 1 7em;max-width:max-content;min-width:44px;min-height:44px;padding:0 .8rem;font:inherit;font-weight:var(--lx-graisse);color:inherit;background:none;border:1.5px solid color-mix(in srgb,var(--lx-encre-bande) 55%,transparent);border-radius:var(--lx-rayon)}
 .ici .lieu{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ici svg,.loupe svg,.cherchefaux svg{flex:none;width:1.3em;height:1.3em}
@@ -34,13 +37,17 @@ button,summary{font:inherit;color:inherit;cursor:pointer}
    en em : le titre, les 3 liens et la recherche ne tiennent plus ensemble, texte agrandi compris. */
 @media (max-width:41.99em){.barre{column-gap:2px;padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}.barre>.rang{display:none}.barre nav{margin:0 auto;gap:0}.ici{flex:none;justify-content:center;padding:0 .55rem}.ici .lieu,.loupe span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}:is(#lx,.luxe) .barre nav a:not(.lx-touche){padding-left:.3rem;padding-right:.3rem}:is(#lx,.luxe) .loupe{padding-left:.6rem;padding-right:.6rem}}
 
+/* Sous 344 px : accueil et retour restent, les 2 rubriques se serrent pour tenir sur la rangée. */
+@media (max-width:21.49em){.barre{column-gap:1px;padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}.barre nav{gap:8px}:is(#lx,.luxe) .barre nav a:not(.lx-touche){padding-left:0;padding-right:0;font-size:.9375rem}}
 /* Le plan : une carte. La liste défile sous un titre fixe. Les lignes restent à plat. */
 .plan{border:0;padding:0;margin:auto;width:min(38em,calc(100vw - 24px));max-height:calc(100dvh - 32px);color:inherit;overflow:hidden}
 .plan[open]{display:flex;flex-direction:column}
 .plan::backdrop{background:#0b1d2199}
 .plan h2{font-size:1.3em}
-.plan header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 6px 20px;border-bottom:1.5px solid var(--lx-creux)}
-:is(#lx,.luxe) .plan .ferme{margin:0 0 7px}
+.plan .fenetre-tete{padding:12px 14px 6px 20px;border-bottom:1.5px solid var(--lx-creux)}
+:is(#lx,.luxe) .fenetre-tete .lx-touche{margin:0 0 6px}
+.plan .fenetre-dit{margin:10px 14px 0}
+@media (max-width:41.99em){.plan .fenetre-tete{gap:8px;padding-left:14px;padding-right:10px}.plan h2{font-size:1.2em}:is(#lx,.luxe) .fenetre-tete .fenetre-fermer{padding-left:.6rem;padding-right:.6rem}}
 .plan ol{flex:1;min-height:0;overflow:auto;padding:8px 12px 14px}
 .plan li a{display:flex;gap:10px;align-items:center;min-height:48px;padding:6px 10px;text-decoration:none;border-radius:var(--lx-rayon)}
 .plan li a b{flex:none;width:1.8em}
@@ -207,6 +214,8 @@ details>div{padding:0 1em .9em;display:grid;gap:.6em}
 .def{position:fixed;inset:auto 12px max(92px,calc(80px + env(safe-area-inset-bottom))) 12px;margin:0 auto;width:auto;max-width:34em;color:inherit;padding:.8em 1em}
 /* La définition s’ouvre par-dessus le texte : le jonc de laiton la détache de la page. */
 :is(#lx,.luxe) .def{box-shadow:var(--lx-ombre-carte-grande)}
+/* La définition : le mot et « Fermer » sur une ligne, le sens dessous. */
+#def-mot{font-weight:var(--graisse-forte);color:var(--encre)}
 .liste{display:grid;gap:.75em;margin-top:1em}.liste li,.liste div{max-width:46em}.liste dt{font-weight:var(--graisse-forte);color:var(--encre)}
 .refs li{padding-left:1.4em;text-indent:-1.4em;font-size:max(16px,.86em);overflow-wrap:anywhere}
 /* Le glossaire en colonnes, sa largeur choisit leur nombre. */
@@ -222,10 +231,9 @@ details>div{padding:0 1em .9em;display:grid;gap:.6em}
 .cherche{border:0;padding:0;margin:auto;width:min(44rem,calc(100vw - 32px));height:min(48rem,calc(100dvh - 32px));max-width:none;max-height:none;color:inherit;overflow:hidden}
 .cherche[open]{display:flex;flex-direction:column}
 .cherche::backdrop{background:#0b1d2199}
-.quoi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 10px;padding:10px 14px;border-bottom:1.5px solid var(--lx-creux)}
+.quoi{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 14px;border-bottom:1.5px solid var(--lx-creux)}
+.quoi .fenetre-tete{padding:0}.quoi .fenetre-dit{margin:0}
 .quoi label{font-family:var(--police-titre);font-weight:var(--lx-graisse);font-size:1.3rem;color:var(--encre)}
-:is(#lx,.luxe) .quoi .ferme{margin:0 0 6px}
-.quoi input,.filtres{grid-column:1/-1}
 :is(#lx,.luxe) .quoi input{font-size:1.1875rem;min-height:48px}
 .filtres{display:flex;flex-wrap:wrap;gap:6px}
 :is(#lx,.luxe) .filtres .lx-touche{margin:0 0 5px;min-height:44px;padding:.3rem .6rem;font-size:1rem}
@@ -252,7 +260,7 @@ html.js[data-partie=accueil] :is(.pas,.rang){display:none}
 @media (max-width:18em){body{overflow-wrap:anywhere}.barre{flex-wrap:wrap;justify-content:space-between}.barre nav{order:3;flex:1 1 100%;flex-wrap:wrap;justify-content:space-around;margin:0}.entrer{flex-direction:column;align-items:stretch}.entrer .cherchefaux{flex:none;width:100%}.ec-premier .ec-image{display:none}.ec-premier .ec-grille[data-n]>a.ec-carte{grid-template-columns:minmax(0,1fr)}.ec-texte{font-size:1rem}.outils{grid-template-columns:minmax(0,1fr)!important}.pas .ou{display:none}h1,h2,.couv h1{font-size:1.4rem}th,td{padding-right:.3em}}
 /* Écran court : téléphone couché. */
 @media (max-height:480px){.pas{gap:10px}:is(#lx,.luxe) .pas .lx-touche{min-width:56px}:is(#lx,.luxe) .pas .lx-touche--pleine{min-width:76px}.vue{padding-top:14px;padding-bottom:88px}.pas{bottom:max(14px,env(safe-area-inset-bottom))}:is(#lx,.luxe) .pas .lx-touche{min-height:44px}:is(#lx,.luxe) .pas .lx-touche--pleine{min-height:48px}.vue.couv{padding-top:0}}
-@media (prefers-contrast:more){.luxe{--encre-3:var(--encre)}.barre,.quoi,.trouve li a,.plan header,.plan details ul,.tab tr,td{border-color:var(--encre)}}
+@media (prefers-contrast:more){.luxe{--encre-3:var(--encre)}.barre,.quoi,.trouve li a,.plan .fenetre-tete,.plan details ul,.tab tr,td{border-color:var(--encre)}}
 @media (forced-colors:active){.p100 i{border:2px solid CanvasText}.p100 .o,.force .o{background:CanvasText}.niche,.ec-image>img{border:1px solid CanvasText}mark{background:Mark;color:MarkText}:is(#lx,.luxe) .vise{outline-color:Highlight}:is(#lx,.luxe) .barre nav a:not(.lx-touche){border-bottom-color:Canvas}:is(#lx,.luxe) .barre nav a[aria-current]:not(.lx-touche){border-bottom-color:Highlight}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{.barre,.pas,.plan,.cherche,.saut,.entrer,.outils,.cherchefaux,.chapsrc{display:none!important}.gloss{columns:auto}.js .vue{display:block!important;break-after:page;padding:0 0 1em}body,body.luxe{font-size:12pt}details>div{display:grid}.carte,.sch,details,.paroles,.msg,.filet,.etiq,.cmp>li,.niv li,.res li,.res .c,.chaps a,.ec-carte{border:1px solid var(--filet-fort);border-radius:var(--lx-rayon-creux)}.p100 i{border:2px solid var(--lx-laiton-vif)}.p100 .o{background:var(--lx-petrole)}.rep{display:flex;gap:.5em;align-items:center}:is(#lx,.luxe) .choix .lx-choix{min-height:0}.res{height:auto}.res svg{display:none}.res .c,.res li{position:static;transform:none;width:auto;margin:0}.res ul{display:grid;gap:.4em;margin-top:.6em;padding:0;border:0}.res li:before{display:none}}

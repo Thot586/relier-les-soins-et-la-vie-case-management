@@ -33,7 +33,12 @@
     vues.forEach((v, k) => v.classList.toggle('on', k === i));
     n = i; saut = null;
     const v = vues[i], partie = v.dataset.partie, ici = ['mots', 'sources'].includes(partie) ? partie : 'accueil';
-    if (!garde) history.pushState(null, '', '#' + (ancre?.id || v.id));
+    /* Pas 2 fois la même adresse : « Retour » resterait sur place. */
+    const cible = '#' + (ancre?.id || v.id);
+    if (!garde && (location.hash || '#' + vues[0].id) !== cible) history.pushState(null, '', cible);
+    /* La page parente : l'ouverture du chapitre pour ses écrans, l'accueil pour le reste. */
+    $('.barre-retour').hash = v.id !== partie && !['mots', 'sources'].includes(partie) ? partie : 'accueil';
+    partie === 'accueil' ? $('.barre-accueil').setAttribute('aria-current', 'page') : $('.barre-accueil').removeAttribute('aria-current');
     html.dataset.partie = partie;
     $$('.barre .lieu, .pas .lieu').forEach(e => { e.textContent = v.dataset.lieu; });
     $$('.rang').forEach(e => { e.textContent = (i + 1) + ' sur ' + vues.length; });
@@ -99,7 +104,7 @@
     $('[aria-current]', plan)?.scrollIntoView({ block: 'nearest' });
   };
   $$('dialog').forEach(d => {
-    $('.ferme', d).onclick = () => d.close();
+    $('.fenetre-fermer', d).onclick = () => d.close();
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
   });
 
@@ -224,9 +229,10 @@
 
   document.addEventListener('click', e => {
     if (e.defaultPrevented) return;
-    const a = e.target.closest('a[href^="#"]'), m = e.target.closest('.mot');
+    /* « Retour » est au socle (naviguer.js). */
+    const a = e.target.closest('a[href^="#"]:not(.barre-retour)'), m = e.target.closest('.mot');
     if (a) { const c = document.getElementById(a.hash.slice(1)), v = c?.closest('.vue'); if (v) { e.preventDefault(); if (plan.open) plan.close(); montre(vues.indexOf(v), { ancre: c }); } }
-    if (m) { def.replaceChildren(cree('b', {}, m.dataset.t + '\u00a0: '), m.dataset.d); if (!def.matches(':popover-open')) def.showPopover(); }
+    if (m) { $('#def-mot').textContent = m.dataset.t; $('#def-sens').textContent = m.dataset.d; if (!def.matches(':popover-open')) def.showPopover(); }
   });
   /* La diapositive des réponses reprend le choix fait à la question. */
   document.addEventListener('change', e => {

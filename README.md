@@ -29,8 +29,8 @@ Ou ouvrir `index.html` dans un navigateur. La page est seule : elle n'a pas beso
 - Avancer : Espace, Entrée, flèche droite, Page suivante, ou le bouton. Au téléphone, glisser le doigt.
 - Reculer : Maj + Espace, flèche gauche, Page précédente.
 - L'accueil tient sur un écran : la recherche, les chapitres, le glossaire, les sources et le bilan. « Reprendre » rouvre la dernière page lue.
-- En haut : le plan, le cours, le glossaire, les sources et la recherche. La recherche lit le cours, le glossaire et les sources.
-- Un mot souligné montre son explication.
+- En haut : l’accueil, le retour, le plan, le glossaire, les sources et la recherche. L’accueil n’a pas de retour. La recherche lit le cours, le glossaire et les sources.
+- Un mot souligné montre son explication. « Fermer » ou Échap la referme.
 - L'impression donne une version sur papier.
 
 ## Modifier le cours
