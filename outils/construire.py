@@ -138,10 +138,15 @@ class Cours:
         a = m[1].strip(" .") if not noms else noms[0] if len(noms) == 1 else f"{noms[0]} et {noms[1]}" if len(noms) == 2 else f"{noms[0]} et al."
         return f"{a}, {m[2]}"
 
-    def sources(self, ids, droit=False):
-        """Les liens sous la page. Une page qui cite une source de droit le dit : le juriste ne l'a pas encore relue."""
+    def avis(self, ids, droit=False):
+        """Signale les pages de droit en attente de relecture juridique."""
+        contient_droit = droit or any(self.d["sources"][i].get("droit") for i in ids)
+        return AVIS if self.d.get("juriste") == "à relire" and contient_droit else ""
+
+    def sources(self, ids, droit=False, avertissement=True):
+        """Place chaque citation près du passage qu'elle étaye."""
         vus = list(dict.fromkeys(ids))
-        droit = AVIS if self.d.get("juriste") == "à relire" and (droit or any(self.d["sources"][i].get("droit") for i in vus)) else ""
+        droit = self.avis(vus, droit) if avertissement else ""
         if not vus:
             return droit
         liens = " ; ".join(f'<a href="{E(self.d["sources"][i]["url"])}" target="_blank" rel="noopener">{E(self.court(i))}</a>' for i in vus)
@@ -150,7 +155,7 @@ class Cours:
     def vue(self, ident, partie, lieu, corps, classe=""):
         self.vues.append(f'<section class="vue {classe}" id="{E(ident)}" data-partie="{E(partie)}" data-lieu="{E(lieu)}">{corps}</section>')
 
-    def schema(self, s, deja):
+    def schema(self, s, deja, sources):
         t, k = lambda x: self.texte(x, deja), s["type"]
         if k == "etapes":
             c = '<ol class="et">' + "".join(f'<li><span class="num lx-medaillon">{i}</span><h3>{t(x["titre"])}</h3>' + (f'<p>{t(x["texte"])}</p>' if x.get("texte") else "") + "</li>" for i, x in enumerate(s["items"], 1)) + "</ol>"
@@ -171,7 +176,7 @@ class Cours:
             c = '<div class="res"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + "".join(f'<line x1="50" y1="50" x2="{x:.1f}" y2="{y:.1f}"/>' for x, y in pts) + f'</svg><div class="c lx-plaque">{E(s["centre"])}</div><ul>' + "".join(f'<li class="lx-creux" style="--x:{x:.1f}%;--y:{y:.1f}%">{t(v)}</li>' for v, (x, y) in zip(s["autour"], pts)) + "</ul></div>"
         else:
             c = '<div class="tab"><table><thead><tr>' + "".join(f'<th scope="col">{E(x)}</th>' for x in s["entetes"]) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f'<td data-t="{E(s["entetes"][i])}">{t(x)}</td>' for i, x in enumerate(li)) + "</tr>" for li in s["lignes"]) + "</tbody></table></div>"
-        return f'<figure class="sch lx-carte"><figcaption>{E(s["titre"])}</figcaption>{c}</figure>'
+        return f'<figure class="sch lx-carte"><figcaption>{E(s["titre"])}</figcaption>{c}{sources}</figure>'
 
     def replis(self, e, deja):
         r = ""
@@ -187,23 +192,36 @@ class Cours:
         sur = f'<p class="sur">Chapitre {i}</p>'
         v = lambda s, corps, classe="": self.vue(f"{ident}-{s}" if s else ident, ident, lieu, corps, classe)
         plan = "".join(f'<li><a class="lx-carte lx-carte--touche" href="#{E(x["id"])}"{" aria-current=true" if x is c else ""}><b class="lx-medaillon">{k}</b>{E(x["titre"])}</a></li>' for k, x in enumerate(self.d["chapitres"], 1))
+        entete = f'<p class="chapitre-question">{E(c.get("question", ""))}</p>' if c.get("question") else ""
         obj = "".join(f"<li>{E(x)}</li>" for x in c["objectifs"])
-        v("", f'<div class="duo"><div>{sur}<h2 tabindex="-1">{E(c["titre"])}</h2><h3 style="margin-top:1.1em">Après ce chapitre, vous pourrez\u00a0:</h3><ul class="puces">{obj}</ul></div>{self.piece(c["piece"])}</div><ol class="chaps">{plan}</ol>', "ouv")
-        v("vf", f'{sur}<h2 tabindex="-1">Vrai ou faux\u00a0?</h2><p class="txt">Décidez si chaque phrase est vraie ou fausse. Puis ouvrez la page suivante pour comparer vos réponses.</p><ol class="grille vf seul">' + "".join(f'<li class="carte lx-carte"><p>{E(x["affirmation"])}</p></li>' for x in c["vrai_faux"]) + "</ol>")
+        v("", f'<div class="duo"><div>{sur}<h2 tabindex="-1">{E(c["titre"])}</h2>{entete}<h3 style="margin-top:1.1em">Après ce chapitre, vous pourrez\u00a0:</h3><ul class="puces">{obj}</ul></div>{self.piece(c["piece"])}</div><ol class="chaps">{plan}</ol>', "ouv")
+        v("vf", f'{sur}<h2 tabindex="-1">Vrai ou faux\u00a0?</h2><ol class="grille vf seul">' + "".join(f'<li class="carte lx-carte"><p>{E(x["affirmation"])}</p></li>' for x in c["vrai_faux"]) + "</ol>")
         deja = set()
-        v("vf-reponses", f'{sur}<h2 tabindex="-1">Vrai ou faux\u00a0: les réponses</h2><ol class="grille vf">' + "".join(f'<li class="carte lx-carte {"vrai" if x["reponse"] else "faux"}"><p class="etiq lx-creux{"" if x["reponse"] else " lx-creux--garde"}">{OUI + "Vrai" if x["reponse"] else NON + "Faux"}</p><h3>{E(x["affirmation"])}</h3><p>{self.texte(x["explication"], deja)}</p></li>' for x in c["vrai_faux"]) + "</ol>" + self.sources([s for x in c["vrai_faux"] for s in x["sources"]], c.get("droit")))
+        v("vf-reponses", f'{sur}<h2 tabindex="-1">Vrai ou faux\u00a0: les réponses</h2><ol class="grille vf">' + "".join(f'<li class="carte lx-carte {"vrai" if x["reponse"] else "faux"}"><p class="etiq lx-creux{"" if x["reponse"] else " lx-creux--garde"}">{OUI + "Vrai" if x["reponse"] else NON + "Faux"}</p><h3>{E(x["affirmation"])}</h3><p>{self.texte(x["explication"], deja)}</p>{self.sources(x["sources"], avertissement=False)}</li>' for x in c["vrai_faux"]) + "</ol>" + self.avis([s for x in c["vrai_faux"] for s in x["sources"]], c.get("droit")))
         k = c["cas"]
-        dialogue = self.piece(k.get("piece") or self.d.get("piece_cas", "entretien"))
-        v("cas", f'<div class="duo"><div><p class="sur">Une situation fictive</p><h2 tabindex="-1">La situation</h2><div class="txt">{self.ps(k["situation"], set())}</div><p class="filet lx-creux">{E(k["question"])}</p></div>{dialogue}</div>', "cas")
+        titre_cas = E(k.get("titre", "La situation"))
+        relire = f'<p class="cas-retour"><a href="#{E(ident)}-cas">Relire la situation</a></p>'
+        v("cas", f'<p class="sur">Chapitre {i} · Situation fictive</p><h2 tabindex="-1">{titre_cas}</h2><div class="txt">{self.ps(k["situation"], set())}</div><p class="filet">{E(k["question"])}</p>', "cas")
         coupe = math.ceil(len(c["ecrans"]) * .6)
         for n, e in enumerate(c["ecrans"], 1):
             deja = set()
-            tete = f'<div>{sur}<h2 tabindex="-1">{E(e["titre"])}</h2><div class="txt">{self.ps(e["texte"], deja)}</div>'
-            s = self.schema(e["schema"], deja) if e.get("schema") else self.piece(c["piece"])
-            v(str(n), f'<div class="duo">{tete}{self.replis(e, deja)}</div>{s}</div>{self.sources(e["sources"], e.get("droit"))}')
+            tete = f'<div>{sur}<h2 tabindex="-1">{E(e["titre"])}</h2><div class="txt">{self.ps(e["texte"], deja)}</div>{self.replis(e, deja)}</div>'
+            if e.get("schema"):
+                schema = self.schema(e["schema"], deja, self.sources(e["sources"], avertissement=False))
+                corps = f'<div class="duo">{tete}{schema}</div>' + self.avis(e["sources"], e.get("droit"))
+            else:
+                corps = tete + self.sources(e["sources"], e.get("droit"))
+            v(str(n), corps)
             if n == coupe:
-                v("cas-2", f'<div class="duo"><div><p class="sur">Une situation fictive, la suite</p><h2 tabindex="-1">Du nouveau dans la situation</h2><div class="txt">{self.ps(k["suite"], set())}</div><p class="filet lx-creux">{E(k["question"])}</p></div>{dialogue}</div>', "cas")
-        v("cas-3", f'<p class="sur">Une situation fictive, la fin</p><h2 tabindex="-1">Ce qui peut se dire de la situation</h2><div class="grille"><div class="carte lx-carte"><h3>Ce qui peut se dire</h3>{self.ps(k["issue"], set())}</div><div class="carte lx-carte"><h3>Ce qui reste incertain</h3>{self.ps(k["incertain"], set())}</div></div>{self.sources([], c.get("droit"))}')
+                question = E(k.get("question_suite", k["question"]))
+                activite = f'<p class="activite">{E(k["activite"])}</p>' if k.get("activite") else ""
+                v("cas-2", f'<p class="sur">Chapitre {i} · Situation fictive, la suite</p><h2 tabindex="-1">{question}</h2><div class="txt">{self.ps(k["suite"], set())}</div><div class="filet">{activite}</div>{relire}', "cas")
+        carte = "carte lx-carte"
+        piste = f'<p class="piste filet">{E(k["piste"])}</p>' if k.get("piste") else ""
+        v("cas-3", f'<p class="sur">Chapitre {i} · Situation fictive, la conclusion</p><h2 tabindex="-1">Ce qui peut se dire de la situation</h2>{piste}'
+          f'<div class="grille"><div class="{carte}"><h3>La suite possible</h3>{self.ps(k["issue"], set())}</div>'
+          f'<div class="{carte}"><h3>Ce qui reste incertain</h3>{self.ps(k["incertain"], set())}</div></div>'
+          + relire + self.sources(k.get("sources", []), c.get("droit")))
         p = c.get("pratique") or {"items": []}
         for n, x in enumerate(p["items"], 1):
             deja = set()
@@ -212,7 +230,13 @@ class Cours:
         v("retenir", f'<div class="duo"><div>{sur}<h2 tabindex="-1">À retenir</h2><ol class="msg lx-carte lx-carte--grande">' + "".join(f'<li><span class="num lx-medaillon">{j}</span><span>{E(x)}</span></li>' for j, x in enumerate(c["messages"], 1)) + f'</ol></div>{self.piece(c["piece"])}</div>{self.sources([], c.get("droit"))}')
         q = lambda j: f"{ident}-q{j}"
         v("quiz", f'{sur}<h2 tabindex="-1">Quiz</h2><div class="grille">' + "".join(f'<fieldset class="carte lx-carte choix"><legend>{E(x["question"])}</legend>' + "".join(f'<div class="rep"><input type="radio" id="{q(j)}-{b}" name="{q(j)}" value="{b}"><label class="lx-choix" for="{q(j)}-{b}"><span class="lx-clou"></span><span>{E(y)}</span></label></div>' for b, y in enumerate(x["choix"])) + "</fieldset>" for j, x in enumerate(c["quiz"])) + "</div>")
-        v("quiz-reponses", f'{sur}<h2 tabindex="-1">Quiz\u00a0: les réponses expliquées</h2><ol class="grille vf">' + "".join(f'<li class="carte lx-carte vrai"><h3>{E(x["question"])}</h3><p class="etiq lx-creux">{OUI}{E(x["choix"][x["bonne"]])}</p><p>{E(x["explication"])}</p><p id="{q(j)}-r" data-b="{x["bonne"]}"></p></li>' for j, x in enumerate(c["quiz"])) + "</ol>" + self.sources([s for x in c["quiz"] for s in x["sources"]], c.get("droit")))
+        v("quiz-reponses", f'{sur}<h2 tabindex="-1">Quiz\u00a0: les réponses expliquées</h2><ol class="grille vf">' + "".join(f'<li class="carte lx-carte vrai"><h3>{E(x["question"])}</h3><p class="etiq lx-creux">{OUI}{E(x["choix"][x["bonne"]])}</p><p>{E(x["explication"])}</p><p id="{q(j)}-r" data-b="{x["bonne"]}"></p>{self.sources(x["sources"], avertissement=False)}</li>' for j, x in enumerate(c["quiz"])) + "</ol>" + self.avis([s for x in c["quiz"] for s in x["sources"]], c.get("droit")))
+
+        chapitres = self.d["chapitres"]
+        suivant = ("#" + chapitres[i]["id"], "Chapitre suivant") if i < len(chapitres) else ("#bilan", "Bilan du cours")
+        reprise = f'<div class="filet"><h3>À refaire de mémoire</h3><p>{E(c["reprise"])}</p><a href="#{E(ident)}-quiz">Reprendre le quiz</a></div>' if c.get("reprise") else ""
+        v("cloture", f'{sur}<h2 tabindex="-1">La suite du cours</h2>{reprise}<ol class="chaps">{plan}</ol>'
+          f'<p class="cours-suite"><a class="lx-touche lx-touche--petite" href="{E(suivant[0])}">{E(suivant[1])}</a><a href="#sources{f"-{i}" if i > 1 else ""}">Sources du chapitre</a></p>')
 
     @staticmethod
     def cites(o):
@@ -223,7 +247,7 @@ class Cours:
 
     def notions(self, c):
         """Les écrans d'un chapitre, dans le plan."""
-        ici = [("vf", "Vrai ou faux"), ("cas", "La situation")] + [(str(n), e["titre"]) for n, e in enumerate(c["ecrans"], 1)] + ([("pratique", c["pratique"]["titre"])] if c.get("pratique") else []) + [("retenir", "À retenir"), ("quiz", "Quiz")]
+        ici = [("vf", "Vrai ou faux"), ("cas", c["cas"].get("titre", "La situation"))] + [(str(n), e["titre"]) for n, e in enumerate(c["ecrans"], 1)] + ([("pratique", c["pratique"]["titre"])] if c.get("pratique") else []) + [("retenir", "À retenir"), ("quiz", "Quiz"), ("cloture", "La suite du cours")]
         return f'<details data-chapitre="{E(c["id"])}"><summary>Le détail du chapitre<span class="cache"> {E(c["titre"])}</span></summary><ul>' + "".join(f'<li><a href="#{E(c["id"])}-{s}">{E(x)}</a></li>' for s, x in ici) + "</ul></details>"
 
     def bibliographie(self):

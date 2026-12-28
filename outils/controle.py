@@ -59,6 +59,11 @@ def main(chemin):
         for k in ("situation", "suite", "issue", "incertain"):
             for x in c["cas"][k]: texte(x, f"{o}/cas/{k}")
         texte(c["cas"]["question"], o + "/cas")
+        for champ in ("question", "reprise"):
+            texte(c.get(champ), o + "/" + champ)
+        for champ in ("titre", "question_suite", "activite", "piste"):
+            texte(c["cas"].get(champ), o + "/cas/" + champ)
+        cite(c["cas"].get("sources"), o + "/cas")
         if not 5 <= len(c["ecrans"]) <= 7: avis.append(f"{o} : {len(c['ecrans'])} écrans")
         nb = 0
         for n, e in enumerate(c["ecrans"], 1):
@@ -99,6 +104,20 @@ def main(chemin):
             for x in q["choix"]: texte(x, o + "/quiz")
             if not 0 <= q["bonne"] < len(q["choix"]): err.append(f"{o} : bonne réponse")
         if len(c["quiz"]) > 1 and len({q["bonne"] for q in c["quiz"]}) < 2: err.append(f"{o} : bonnes réponses à la même place")
+    quiz = [q for c in d["chapitres"] for q in c["quiz"]]
+    extremites = {"court": 0, "long": 0}
+    for q in quiz:
+        tailles = [len(proposition) for proposition in q["choix"]]
+        bonne = q["bonne"]
+        if not 0 <= bonne < len(tailles) or tailles.count(tailles[bonne]) != 1:
+            continue
+        if tailles[bonne] == min(tailles):
+            extremites["court"] += 1
+        if tailles[bonne] == max(tailles):
+            extremites["long"] += 1
+    for sens, total in extremites.items():
+        if total * 5 > len(quiz) * 3:
+            avis.append(f"quiz : choix juste seul le plus {sens} dans {total} questions sur {len(quiz)}")
     tout = json.dumps(d["chapitres"], ensure_ascii=False).lower()
     for t, x in d["glossaire"].items():
         texte(x, "glossaire/" + t)
