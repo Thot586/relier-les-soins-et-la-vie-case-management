@@ -7,14 +7,16 @@ function lecteurDuCours(vues, montre) {
   const cle = 'cours:' + document.documentElement.dataset.titre;
   const premier = debut.hash;
   const blocs = 'h1,h2,h3,p,fieldset,legend,label,li,dt,dd,summary,tr,figure,.carte,.gloss > div';
-  let numero = 0, attente, actif = false;
+  const passages = new Map(), origine = performance.timeOrigin;
+  let numero = 0, attente, mesureEnCours, visite, visites = 0, repere, positions;
   const vue = () => vues[numero];
   const memorisable = () => !['accueil', 'sources', 'mots'].includes(vue().dataset.partie);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   // Les barres libérées au zoom ou en paysage quittent la zone de lecture.
+  const bordHaut = () => ['sticky', 'fixed'].includes(getComputedStyle(barre).position) ? Math.max(0, barre.getBoundingClientRect().bottom) : 0;
   function limites() {
-    const haut = ['sticky', 'fixed'].includes(getComputedStyle(barre).position) ? Math.max(0, barre.getBoundingClientRect().bottom) : 0;
+    const haut = bordHaut();
     const fixe = getComputedStyle(pied).position === 'fixed' && pied.offsetHeight;
     const bas = fixe ? pied.getBoundingClientRect().top : innerHeight;
     const reste = vue().lastElementChild.getBoundingClientRect().bottom - bas;
@@ -34,28 +36,62 @@ function lecteurDuCours(vues, montre) {
     arriere.setAttribute('aria-label', !direct && fixe && remonte ? 'Précédent (écran)' : 'Précédent (diapo)');
   }
 
-  // Au changement de format, garder le bloc lu plutôt qu'une cote devenue fausse.
-  function position() {
-    const { haut } = limites();
+  function format() {
+    return { largeur: innerWidth, hauteur: vue().offsetHeight, haut: bordHaut(),
+      corps: getComputedStyle(document.documentElement).fontSize };
+  }
+
+  function formatChange(point, { largeur, hauteur, haut, corps }) {
+    return point.largeur !== largeur || point.hauteur !== hauteur ||
+      (point.haut !== undefined && point.haut !== haut) || (point.corps !== undefined && point.corps !== corps);
+  }
+
+  const detailsOuverts = () => [...vue().querySelectorAll('details')].flatMap((d, k) => d.open ? [k] : []);
+
+  function mesureBlocs(y) {
     const elements = [...vue().querySelectorAll(blocs)];
-    const index = scrollY > 1 ? elements.findIndex(e => e.getBoundingClientRect().bottom > haut + 1) : -1;
-    const rect = elements[index]?.getBoundingClientRect();
-    const ouverts = [...vue().querySelectorAll('details')].flatMap((d, k) => d.open ? [k] : []);
-    return { id: vue().id, y: scrollY, largeur: innerWidth, hauteur: vue().offsetHeight, index,
-      decalage: rect ? Math.max(0, haut - rect.top) : 0, ouverts };
+    return elements.flatMap((e, index) => {
+      // Une question, une réponse ou un paragraphe donne un meilleur repère que sa carte.
+      if (elements[index + 1] && e.contains(elements[index + 1])) return [];
+      const replie = e.closest('details:not([open])');
+      if (replie && e.closest('summary')?.parentElement !== replie) return [];
+      const { top, bottom, width, height } = e.getBoundingClientRect();
+      return width && height ? [{ index, top: top + y, bottom: bottom + y }] : [];
+    });
+  }
+
+  function position(mesures, ouverts) {
+    const y = scrollY, bord = mesures.haut + y;
+    let index = -1, debut = -Infinity, distance = Infinity;
+    if (y > 1) {
+      positions ??= mesureBlocs(y);
+      for (const bloc of positions) {
+        if (bloc.bottom <= bord + 1) continue;
+        const ecart = Math.max(0, bloc.top - bord);
+        if (ecart < distance || (ecart === distance && bloc.top > debut)) {
+          index = bloc.index;
+          debut = bloc.top;
+          distance = ecart;
+        }
+      }
+    }
+    return { id: vue().id, y, ...mesures, index, decalage: index < 0 ? 0 : bord - debut, ouverts };
+  }
+
+  function ecritReprise() {
+    if (!repere || !memorisable()) return;
+    try {
+      localStorage.setItem(cle, repere.id);
+      localStorage.setItem(cle + ':lecture', JSON.stringify(repere));
+    } catch { /* stockage refusé, la lecture reste libre */ }
   }
 
   function memorise() {
     clearTimeout(attente);
-    if (!actif) return;
-    const point = position();
-    // L'historique de l'onglet et la reprise depuis l'accueil ont des durées de vie distinctes.
-    try { history.replaceState({ ...history.state, lecture: point }, ''); } catch { /* historique indisponible */ }
-    if (!memorisable()) return;
-    try {
-      localStorage.setItem(cle, point.id);
-      localStorage.setItem(cle + ':lecture', JSON.stringify(point));
-    } catch { /* stockage refusé, la lecture reste libre */ }
+    if (!visite) return;
+    releve();
+    try { history.replaceState({ ...history.state, lecture: { ...repere, visite } }, ''); } catch { /* historique indisponible */ }
+    ecritReprise();
   }
 
   function derniere() {
@@ -69,25 +105,39 @@ function lecteurDuCours(vues, montre) {
     return null;
   }
 
-  function restaure(point) {
-    if (point?.id !== vue().id) return;
-    if (Array.isArray(point.ouverts)) {
-      vue().querySelectorAll('details').forEach((d, k) => { d.open = point.ouverts.includes(k); });
-    }
+  function cale(point, mesures) {
     let y = Number(point.y) || 0;
-    if (point.largeur !== innerWidth || point.hauteur !== vue().offsetHeight) {
+    if (formatChange(point, mesures)) {
       const cible = vue().querySelectorAll(blocs)[point.index];
       if (cible) {
         const r = cible.getBoundingClientRect();
-        y = scrollY + r.top - limites().haut + Math.min(point.decalage || 0, r.height / 2);
+        y = scrollY + r.top - mesures.haut + Math.min(point.decalage || 0, r.height - 1);
       }
     }
     scrollTo({ top: y, behavior: 'instant' });
   }
 
+  function releve() {
+    const mesures = format(), ouverts = detailsOuverts();
+    if (!repere || ouverts.join() !== repere.ouverts.join()) {
+      positions = null;
+      repere = position(mesures, ouverts);
+    } else if (formatChange(repere, mesures)) {
+      // Garder le même bloc pendant le recalcul, même quand deux colonnes se forment.
+      positions = null;
+      cale(repere, mesures);
+      repere = { ...repere, ...mesures, y: scrollY };
+    } else if (repere.y !== scrollY) {
+      repere = position(mesures, ouverts);
+    }
+    passages.set(visite, repere);
+  }
+
   function entree(i, point, fin) {
     numero = i;
-    actif = true;
+    visite = history.state?.lecture?.visite ?? origine + ':' + (++visites);
+    point = point?.visite ? passages.get(point.visite) || point : point;
+    repere = positions = null;
     if (!i) {
       const reprise = derniere();
       const cible = vues.find(v => v.id === reprise?.id);
@@ -100,9 +150,20 @@ function lecteurDuCours(vues, montre) {
       // Un pied dans le flux peut occuper tout un petit écran au zoom.
       const dernier = vue().lastElementChild.getBoundingClientRect().bottom;
       scrollTo({ top: scrollY + dernier - limites().bas + 6, behavior: 'instant' });
-    } else restaure(point);
-    libelles();
+    } else if (point?.id === vue().id) {
+      if (Array.isArray(point.ouverts)) {
+        vue().querySelectorAll('details').forEach((d, k) => { d.open = point.ouverts.includes(k); });
+      }
+      const mesures = format();
+      cale(point, mesures);
+      if (point.haut !== undefined) {
+        // Une reprise conserve son bloc, même si le document est trop court pour le caler en haut.
+        repere = { id: point.id, ...mesures, y: scrollY, index: point.index,
+          decalage: point.decalage, ouverts: detailsOuverts() };
+      }
+    }
     memorise();
+    libelles();
   }
 
   function avance(sens) {
@@ -123,9 +184,9 @@ function lecteurDuCours(vues, montre) {
         if (top > haut + 24 && bottom > bas + 1 && top < prochain) prochain = top;
       }
       if (prochain <= bas) delta = prochain - haut - 12;
-    } else if (scrollY <= place) delta = -scrollY;
+    }
     scrollBy({ top: delta, behavior: 'instant' });
-    libelles();
+    actualise();
   }
 
   avant.onclick = () => avance(1);
@@ -150,16 +211,37 @@ function lecteurDuCours(vues, montre) {
   });
   // Un défilement au doigt reste natif. Aucune réponse au quiz n'est écrite dans le stockage.
   function actualise() {
+    if (!visite) return;
+    releve();
     libelles();
     clearTimeout(attente);
     attente = setTimeout(memorise, 140);
   }
+
+  function apresMiseEnPage() {
+    positions = null;
+    if (mesureEnCours) return;
+    // Laisser les barres terminer leur propre mesure avant de recaler le texte.
+    mesureEnCours = requestAnimationFrame(() => {
+      mesureEnCours = 0;
+      actualise();
+    });
+  }
+
   addEventListener('scroll', actualise, { passive: true });
-  addEventListener('resize', actualise);
+  addEventListener('resize', apresMiseEnPage);
+  addEventListener('popstate', e => {
+    if (!visite) return;
+    // L'entrée de destination est déjà active dans history. Le point de départ reste
+    // disponible par visite, même si le délai d'écriture n'a pas encore expiré.
+    clearTimeout(attente);
+    if (e.state?.lecture) releve();
+    ecritReprise();
+  });
   addEventListener('pagehide', memorise);
   document.addEventListener('visibilitychange', () => { if (document.hidden) memorise(); });
   if ('ResizeObserver' in window) {
-    const mesure = new ResizeObserver(actualise);
+    const mesure = new ResizeObserver(apresMiseEnPage);
     for (const e of [barre, pied, cherche('main')]) mesure.observe(e);
   }
   return { entree, memorise, derniere };
