@@ -1417,7 +1417,7 @@ html:not(.js) :is(#lx,.luxe) .barre-retour,html[data-partie=accueil] :is(#lx,.lu
 :is(#lx,.luxe) .loupe{flex:none;min-width:44px;margin:0 0 4px;gap:.45rem}
 .fil{position:absolute;left:0;bottom:-3px;height:3px;width:100%;background:var(--lx-laiton-vif);transform-origin:left;transform:scaleX(0);transition:transform .2s}
 /* Étroit : les rubriques passent dans le plan, qui garde son nom. */
-@media (max-width:41.99em){.barre{column-gap:2px;padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}.barre>.rang{display:none}.barre nav{display:none}.ici{flex:none;justify-content:center;padding:0 .55rem}.ici .lieu,.loupe span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}:is(#lx,.luxe) .barre nav a:not(.lx-touche){padding-left:.3rem;padding-right:.3rem}:is(#lx,.luxe) .loupe{padding-left:.6rem;padding-right:.6rem}}
+@media (max-width:41.99em){.barre{column-gap:8px;padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}.barre>.rang{display:none}.barre nav{display:none}.ici{flex:none;justify-content:center;padding:0 min(.55rem,9px)}.ici .lieu,.loupe span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}:is(#lx,.luxe) .barre nav a:not(.lx-touche){padding-left:.3rem;padding-right:.3rem}:is(#lx,.luxe) .loupe{padding-left:min(.6rem,10px);padding-right:min(.6rem,10px)}:is(#lx,.luxe) .barre :is(a,button):focus-visible{outline-offset:-4px}:is(#lx,.luxe) .barre .loupe:focus-visible{outline-color:var(--lx-petrole)}}
 
 
 /* Le plan : une carte. La liste défile sous un titre fixe. Les lignes restent à plat. */
@@ -2163,8 +2163,25 @@ function lecteurDuCours(vues, montre) {
     const corps = parseFloat(getComputedStyle(html).fontSize);
     html.toggleAttribute('data-pas-libre', innerWidth <= 22 * corps);
   }
+  // Un élément déjà dans la fenêtre peut garder le focus derrière le pied fixe.
+  const piedEtroit = matchMedia('(max-width: 41.99em)');
+  const projection = $('.projection input');
+  function reveleFocus() {
+    const cible = document.activeElement;
+    if (!piedEtroit.matches || projection.checked || !cible?.closest('.vue.on')) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== cible || getComputedStyle(pas).position !== 'fixed' || !pas.offsetHeight) return;
+      const bord = pas.getBoundingClientRect().top - 8;
+      const { bottom } = cible.getBoundingClientRect();
+      if (bottom > bord) scrollBy({ top: Math.ceil(bottom - bord), behavior: 'instant' });
+    });
+  }
+  document.addEventListener('focusin', reveleFocus);
   if ('ResizeObserver' in window) new ResizeObserver(reglePas).observe(pas);
-  addEventListener('resize', reglePas);
+  addEventListener('resize', () => {
+    reglePas();
+    requestAnimationFrame(reveleFocus);
+  });
   html.classList.add('js');
   reglePas();
   const initial = history.state?.lecture;
