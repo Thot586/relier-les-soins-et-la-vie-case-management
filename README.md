@@ -26,9 +26,12 @@ En ligne : https://thot586.github.io/relier-les-soins-et-la-vie-case-management/
 
 Ou ouvrir `index.html` dans un navigateur. La page est seule : elle n'a pas besoin d'internet.
 
-- Les boutons « Précédent » et « Suivant » changent de page. Au clavier, Espace, Entrée, → ou Page suivante poursuivent la lecture, puis ouvrent la page suivante. Maj + Espace, ← ou Page précédente remontent la page, puis ouvrent la précédente.
+- « Écran suivant » avance dans la diapo. En bas, « Diapo suivante » ou « Voir le corrigé » indique ce qui va s’ouvrir. « Précédent » remonte, puis retrouve la fin de la diapo précédente.
+- Au clavier, utilisez Espace, Entrée, → ou Page suivante pour avancer. Maj + Espace, ← ou Page précédente permettent de revenir.
+- Pour présenter le cours, cochez « Mode projection » dans le plan. Les commandes changent alors directement de diapo. Ce choix dure jusqu’au rechargement.
+- « Reprendre » retrouve le passage lu sur cet appareil si le navigateur accepte le stockage local. Les réponses aux questions restent dans la page.
 - Faites défiler la page avec le doigt ou la molette.
-- L'accueil tient sur un écran : la recherche, les chapitres, le glossaire, les sources et le bilan. « Reprendre » rouvre la dernière page lue.
+- L'accueil tient sur un écran : la recherche, les chapitres, le glossaire, les sources et le bilan.
 - Depuis la barre du haut, ouvrez le plan, le glossaire, les sources ou la recherche. Au téléphone, ouvrez le plan pour accéder au glossaire et aux sources. L’accueil n’a pas de retour. La recherche lit le cours, le glossaire et les sources.
 - Un mot souligné montre son explication. « Fermer » ou Échap la referme.
 - L'impression donne une version sur papier.
@@ -43,6 +46,8 @@ python3 outils/construire.py              # refait index.html
 node outils/presente.js index.html   # clavier, cas, quiz et impression, demande Playwright
 node outils/regarde.js index.html /tmp/vues   # essai des écrans, de l'accueil, de la barre et de la recherche, demande Playwright
 ```
+
+Le fichier `outils/lecture.js` provient de `fenohasina-socle/outils/diaporama/lecture.js`. Le générateur l’intègre pour la lecture hors ligne. Après synchronisation, reconstruire et tester aussi avec `node outils/lecture.cjs chemin/vers/index.html` depuis le socle.
 
 ## Auteur et licence
 

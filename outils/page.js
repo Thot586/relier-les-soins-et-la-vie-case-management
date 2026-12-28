@@ -1,25 +1,15 @@
 (() => {
   const html = document.documentElement, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const vues = $$('.vue'), saut = $('.saut');
-  const plan = $('.plan'), def = $('.def'), av = $('.av'), re = $('.re');
+  const plan = $('.plan'), def = $('.def');
   for (const i of $$('img[data-copie]')) i.src = $(`img[data-piece="${i.dataset.copie}"]`).src;
   let n = 0;
+  const lecture = lecteurDuCours(vues, montre);
   /* Une adresse vise une vue, ou une entrée dans une vue : un mot, une source. */
   function vise() {
     try { return document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return null; }
   }
   const rang = () => Math.max(0, vues.indexOf(vise()?.closest('.vue')));
-
-  /* « Reprendre » : la dernière vue lue de ce cours. Sans mémoire permise, la touche reste « Commencer ». */
-  const debut = $('.debut'), premier = debut.hash, cle = 'cours:' + html.dataset.titre;
-  function reprise() {
-    let id = null;
-    try { id = localStorage.getItem(cle); } catch { /* mémoire refusée */ }
-    const v = vues.find(x => x.id === id);
-    debut.textContent = v ? 'Reprendre' : 'Commencer';
-    debut.setAttribute('href', v ? '#' + id : premier);
-    v ? debut.setAttribute('aria-label', 'Reprendre\u00a0: ' + v.dataset.lieu) : debut.removeAttribute('aria-label');
-  }
 
   /* L'entrée demandée vient sous la barre, avec une marque qui s'efface. */
   function amene(e, focus) {
@@ -32,7 +22,8 @@
     e.classList.add('vise'); clearTimeout(e.fin); e.fin = setTimeout(() => e.classList.remove('vise'), 2500);
   }
 
-  function montre(i, { garde = false, focus = true, ancre = null } = {}) {
+  function montre(i, { garde = false, focus = true, ancre = null, point = null, fin = false } = {}) {
+    if (!garde) lecture.memorise();
     i = Math.max(0, Math.min(vues.length - 1, i));
     html.style.setProperty('--sens', i < n ? '-14px' : '14px');
     vues.forEach((v, k) => v.classList.toggle('on', k === i));
@@ -51,54 +42,20 @@
     $$('.rang').forEach(e => { e.textContent = (i + 1) + ' sur ' + vues.length; });
     $('.fil').style.transform = `scaleX(${(i + 1) / vues.length})`;
     document.title = v.dataset.lieu + ' : ' + html.dataset.titre;
-    re.disabled = i === 0; av.disabled = i === vues.length - 1;
     const liensPlan = $$('.plan a');
     const courant = liensPlan.find(a => a.hash === '#' + v.id) || liensPlan.find(a => a.hash === '#' + partie);
     liensPlan.forEach(a => a.removeAttribute('aria-current'));
     courant?.setAttribute('aria-current', 'location');
     $$('.barre nav a').forEach(a => a.hash === '#' + ici ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    if (!['accueil', 'mots', 'sources'].includes(partie)) try { localStorage.setItem(cle, v.id); } catch { /* mémoire refusée */ }
     /* Cachée, la vue d'accueil mesurait 0 : ecran.js la reprend quand elle revient. */
-    if (partie === 'accueil') { reprise(); dispatchEvent(new Event('cours:accueil')); }
+    if (partie === 'accueil') { dispatchEvent(new Event('cours:accueil')); }
     if (def.open) def.close();
     scrollTo({ top: 0, behavior: 'instant' });
-    if (ancre && ancre !== v) amene(ancre, focus);
+    if (!point && ancre && ancre !== v) amene(ancre, focus);
     else if (focus) titre.focus({ preventScroll: true });
+    lecture.entree(i, point, fin);
   }
-  /* Les boutons changent directement de vue. Le clavier laisse d’abord lire le contenu. */
   const fenetre = () => $('dialog[open]');
-  const tourne = sens => { if (vues[n + sens]) montre(n + sens); };
-  av.onclick = () => tourne(1);
-  re.onclick = () => tourne(-1);
-  const touches = new Map([
-    [' ', 1], ['Enter', 1], ['ArrowRight', 1], ['PageDown', 1],
-    ['ArrowLeft', -1], ['PageUp', -1],
-  ]);
-  function defile(sens) {
-    // Mesurer le contenu réellement lisible entre les barres, sans compter le coussin du bas.
-    const bas = $('.pas').getBoundingClientRect();
-    const haut = $('.barre').getBoundingClientRect();
-    const limite = getComputedStyle($('.pas')).position === 'fixed' && bas.height ? bas.top : innerHeight;
-    const vue = vues[n];
-    const contenu = vue.lastElementChild.getBoundingClientRect();
-    const bord = sens > 0 ? contenu.bottom - limite : -scrollY;
-    if (sens * bord <= 2) return false;
-    const pas = Math.max(1, limite - Math.max(0, haut.bottom) - 48);
-    const avant = scrollY;
-    scrollBy({ top: sens * Math.min(pas, Math.abs(bord) + 2), behavior: 'instant' });
-    return Math.abs(scrollY - avant) > 0.5;
-  }
-  addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented || document.querySelector('dialog[open]')) return;
-    if (e.target.closest?.('input,textarea,select,video,audio,[contenteditable],a,button,summary,[role="button"],[role="tab"]')) return;
-    const sens = e.shiftKey ? (e.key === ' ' ? -1 : 0) : touches.get(e.key);
-    if (!sens) return;
-    if (defile(sens)) e.preventDefault();
-    else if (!e.repeat && vues[n + sens]) {
-      e.preventDefault();
-      tourne(sens);
-    }
-  });
   $('.ici').onclick = () => {
     $$('details', plan).forEach(d => { d.open = d.dataset.chapitre === vues[n].dataset.partie; });
     plan.showModal();
@@ -246,7 +203,7 @@
         return;
       }
       const c = document.getElementById(a.hash.slice(1)), v = c?.closest('.vue');
-      if (v) { e.preventDefault(); if (plan.open) plan.close(); montre(vues.indexOf(v), { ancre: c }); }
+      if (v) { e.preventDefault(); if (plan.open) plan.close(); montre(vues.indexOf(v), { ancre: c, point: a.matches('.debut') ? lecture.derniere() : null }); }
     }
     if (m) {
       $('#def-mot').textContent = m.dataset.t;
@@ -263,7 +220,7 @@
   });
   addEventListener('popstate', () => {
     fenetre()?.close();
-    montre(rang(), { garde: true, ancre: vise() });
+    montre(rang(), { garde: true, ancre: vise(), point: history.state?.lecture });
   });
   /* La place du pied se compte avec le texte affiché, y compris si sa taille change sans redimensionnement. */
   const pas = $('.pas');
@@ -275,6 +232,7 @@
   addEventListener('resize', reglePas);
   html.classList.add('js');
   reglePas();
-  montre(rang(), { garde: true, focus: false });
-  addEventListener('load', () => requestAnimationFrame(() => { const c = vise(); if (c && c !== vues[n]) amene(c); }));
+  const initial = history.state?.lecture;
+  montre(rang(), { garde: true, focus: false, point: initial });
+  addEventListener('load', () => requestAnimationFrame(() => { const c = vise(); if (!initial && c && c !== vues[n]) amene(c); }));
 })();
