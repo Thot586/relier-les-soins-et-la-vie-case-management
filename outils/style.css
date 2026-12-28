@@ -285,4 +285,9 @@ html.js[data-partie=accueil] :is(.pas,.rang){display:none}
 .cours-suite{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem}
 .cours-suite a,.filet a,.cas-retour a{display:inline-flex;align-items:center;min-height:44px}
 
+/* Le libellé complet du prochain geste tient entre les deux marges. */
+.plan .projection{display:flex;align-items:center;gap:.7em;min-height:44px;padding:.7em .5em;cursor:pointer;font-size:max(1rem,.86em);overflow-wrap:anywhere}
+.plan .projection input{width:1.2em;height:1.2em;flex:none;margin:0;font:inherit;accent-color:currentColor}
+@media (max-width:34em){.pas button svg{display:none}.pas .ou{display:none}.pas{justify-content:space-between}}
+@media screen{:root[data-pas-libre] .pas{align-items:stretch;flex-wrap:wrap}:root[data-pas-libre] .pas button,:root[data-pas-libre] :is(#lx,.luxe) .pas .lx-touche{flex:1 1 8em}}
 @media print{.barre,.pas,.plan,.cherche,.def,.saut,.entrer,.outils,.cherchefaux,.chapsrc{display:none!important}.gloss{columns:auto}.js .vue{display:block!important;break-after:page;padding:0 0 1em}body,body.luxe{font-size:12pt}details::details-content{content-visibility:visible}details>div{display:grid}h1,h2,h3,summary,figcaption{break-after:avoid}.carte,.sch,details,.paroles,.msg,.filet,.etiq,.cmp>li,.niv li,.res li,.res .c,.chaps a,.ec-carte{border:1px solid var(--filet-fort);border-radius:var(--lx-rayon-creux)}.p100 i{border:2px solid var(--lx-laiton-vif)}.p100 .o{background:var(--lx-petrole)}.rep{display:flex;gap:.5em;align-items:center}:is(#lx,.luxe) .choix .lx-choix{min-height:0}.res{height:auto}.res svg{display:none}.res .c,.res li{position:static;transform:none;width:auto;margin:0}.res ul{display:grid;gap:.4em;margin-top:.6em;padding:0;border:0}.res li:before{display:none}}

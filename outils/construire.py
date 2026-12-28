@@ -285,12 +285,15 @@ class Cours:
         tete_cherche = tete('<label id="cherche-nom" for="cherche-q">Chercher</label>', "dit-cherche", "Saisissez quelques mots, puis choisissez un résultat pour l’ouvrir.")
         corps = f'''<body class="luxe"><a class="saut lx-touche lx-touche--petite" href="#accueil">Aller au cours</a>
 <header class="barre barre-fixe lx-bande lx-bande--haut"><a class="lx-touche lx-touche--sombre barre-accueil" href="#accueil"><span>Accueil</span></a><a class="lx-touche lx-touche--sombre barre-retour" href="#accueil"><span>Retour</span></a><button type="button" class="ici" aria-haspopup="dialog">{fleche("M4 7h16M4 12h16M4 17h10")}<span>Plan</span><span class="lieu" aria-hidden="true"></span></button><span class="rang"></span><nav aria-label="Rubriques"><a href="#mots">Glossaire</a><a href="#sources">Sources</a></nav><button type="button" class="lx-touche lx-touche--petite loupe" data-cherche="tout" aria-haspopup="dialog">{LOUPE}<span>Chercher</span></button><i class="fil" aria-hidden="true"></i></header>
-<dialog class="plan lx-carte" aria-label="Plan du cours">{tete_plan}<p class="plan-lieu">Vous lisez <strong class="lieu"></strong></p><ol>{plan}</ol></dialog>
+<dialog class="plan lx-carte" aria-label="Plan du cours">{tete_plan}<p class="plan-lieu">Vous lisez <strong class="lieu"></strong></p><ol>{plan}<li><label class="projection"><input type="checkbox" autocomplete="off"><span><strong>Mode projection</strong><br>Passer directement d’une diapo à l’autre.</span></label></li></ol></dialog>
 <dialog class="cherche lx-carte" aria-labelledby="cherche-nom"><div class="quoi">{tete_cherche}<input type="search" id="cherche-q" class="lx-champ" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="filtres" role="group" aria-label="Où chercher">{filtres}</div></div><p class="combien" role="status"></p><div class="trouve"></div></dialog>
 <main>{"".join(self.vues)}</main>
 <nav class="pas" aria-label="Pages du cours"><p class="ou"><span class="lieu" aria-hidden="true"></span><span class="rang"></span></p><button type="button" class="lx-touche re">{fleche("m15 5-7 7 7 7")}<span>Précédent</span></button><button type="button" class="lx-touche lx-touche--pleine av">{fleche("m9 5 7 7-7 7")}<span>Suivant</span></button></nav>
 <dialog class="def lx-carte" aria-labelledby="def-mot" aria-describedby="def-sens"><div class="fenetre-tete"><h2 id="def-mot"></h2><button type="button" class="lx-touche lx-touche--petite fenetre-fermer" autofocus>Fermer</button></div><p id="def-sens"></p></dialog>
-<script>{(ICI / "page.js").read_text("utf-8")}</script>{module("barre.js")}{module("naviguer.js")}{module("ecran.js", 'addEventListener("cours:accueil", regleLEcran);')}</body></html>
+<script>(() => {{
+{(ICI / "lecture.js").read_text("utf-8")}
+{(ICI / "page.js").read_text("utf-8")}
+}})();</script>{module("barre.js")}{module("naviguer.js")}{module("ecran.js", 'addEventListener("cours:accueil", regleLEcran);')}</body></html>
 '''
         css = polices(corps) + "".join((SOCLE / n).read_text("utf-8") for n in ("jetons.css", "luxe.css", "luxe-nuit.css", "barre.css", "naviguer.css", "ecran.css")) + (ICI / "style.css").read_text("utf-8")
         return f'''<!DOCTYPE html>

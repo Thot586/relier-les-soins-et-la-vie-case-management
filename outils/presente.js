@@ -63,6 +63,11 @@ async function verifier(page, url, clavier) {
   await page.keyboard.press('ArrowRight');
   assert.equal(await courant(), avant, 'les commandes de choix gardent leurs touches natives');
   assert.ok(await page.locator('.vue.on input:checked').count());
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.locator('.av').evaluate(b => b.click());
+  assert.equal(await courant(), avant, 'le bouton laisse lire le quiz');
+  assert.ok(await position() > 0);
+  await fin();
   await page.locator('.av').focus();
   await page.keyboard.press('Enter');
   assert.equal(await courant(), suivant, 'Entrée active le bouton de navigation');
