@@ -15,19 +15,19 @@
    ],
    "vrai_faux": [
     {
-     "affirmation": "Le case manager fait lui-même toutes les démarches.",
-     "reponse": false,
-     "explication": "Il coordonne les intervenants. Selon le modèle, il donne aussi une partie des soins.",
-     "sources": [
-      "referent2019"
-     ]
-    },
-    {
      "affirmation": "La personne peut s’opposer au partage de ses informations.",
      "reponse": true,
      "explication": "Elle doit connaître ce droit. Elle peut l’utiliser à tout moment.",
      "sources": [
       "has2018"
+     ]
+    },
+    {
+     "affirmation": "Le case manager fait lui-même toutes les démarches.",
+     "reponse": false,
+     "explication": "Il coordonne les intervenants. Selon le modèle, il donne aussi une partie des soins.",
+     "sources": [
+      "referent2019"
      ]
     },
     {
@@ -66,6 +66,14 @@
      "Le voisin ne connaît pas toute la situation.",
      "La suite du stage reste inconnue.",
      "Son état de santé peut changer."
+    ],
+    "titre": "M. T. K. veut reprendre la cuisine",
+    "question_suite": "Qu’est-ce qui a empêché M. T. K. d’aller aux deux rendez-vous ?",
+    "activite": "Séparer le constat et l’interprétation du voisin. Formuler une proposition qui laisse une place au stage.",
+    "piste": "Les rendez-vous tombaient pendant le stage. Le récit du voisin ne renseigne pas sur les souhaits de M. T. K.",
+    "sources": [
+     "has2014",
+     "has2018"
     ]
    },
    "ecrans": [
@@ -473,9 +481,9 @@
     {
      "question": "Que fait le case manager au début ?",
      "choix": [
-      "Il impose un programme de soins",
+      "Il fixe d’abord un calendrier de soins",
       "Il évalue la situation avec la personne",
-      "Il remplit seul tous les dossiers"
+      "Il remplit le dossier avant le premier entretien"
      ],
      "bonne": 1,
      "explication": "Le plan vient après une évaluation partagée.",
@@ -486,9 +494,9 @@
     {
      "question": "Le modèle des forces cherche d’abord :",
      "choix": [
-      "La liste des symptômes",
-      "Le service le plus spécialisé",
-      "Les capacités et les appuis de la personne"
+      "Les symptômes qui limitent la vie quotidienne",
+      "Les compétences des services déjà mobilisés",
+      "Les capacités de la personne et les soutiens qu’elle peut mobiliser"
      ],
      "bonne": 2,
      "explication": "Il part des forces et des ressources du quartier.",
@@ -500,9 +508,9 @@
     {
      "question": "Un professionnel qui suit la personne, hors de l’équipe, demande des informations. Que faire ?",
      "choix": [
-      "Demander d’abord l’accord de la personne",
-      "Envoyer tout le dossier",
-      "Répondre sans prévenir la personne"
+      "Demander à la personne si elle consent à la transmission",
+      "Envoyer le résumé des soins reçus dans l’équipe",
+      "Limiter la réponse aux données des derniers soins"
      ],
      "bonne": 0,
      "explication": "Hors de l’équipe de soins, son consentement est requis. Seul le nécessaire est partagé.",
@@ -510,7 +518,9 @@
       "has2018"
      ]
     }
-   ]
+   ],
+   "question": "Comment organiser les soins autour du projet de la personne ?",
+   "reprise": "Préparer une question sur un rendez-vous manqué. Prévoir comment convenir d’un autre horaire avec la personne."
   },
   {
    "id": "preuves",
@@ -523,9 +533,9 @@
    ],
    "vrai_faux": [
     {
-     "affirmation": "Le suivi intensif réduit toujours les jours à l’hôpital.",
-     "reponse": false,
-     "explication": "Il les réduit surtout quand les hospitalisations étaient nombreuses.",
+     "affirmation": "Le nombre d’hospitalisations antérieures compte dans l’effet du suivi intensif.",
+     "reponse": true,
+     "explication": "La réduction des jours à l’hôpital est surtout observée quand les hospitalisations étaient nombreuses.",
      "sources": [
       "burns2007"
      ]
@@ -575,6 +585,14 @@
      "La bonne durée du suivi reste inconnue.",
      "Ces signes peuvent avoir plusieurs causes.",
      "Une évaluation soignante est nécessaire."
+    ],
+    "titre": "Mme A. S. ne retourne plus à l’hôpital",
+    "question_suite": "Quels éléments restent à explorer avec Mme A. S. ?",
+    "activite": "Comparer ce que disent les séjours à l’hôpital et ce que raconte la vie quotidienne. Proposer une première question.",
+    "piste": "Reparler avec elle des études interrompues, des sorties et du sommeil.",
+    "sources": [
+     "correll2018",
+     "puntis2020"
     ]
    },
    "ecrans": [
@@ -973,9 +991,9 @@
     {
      "question": "Quand le suivi intensif réduit-il surtout l’hôpital ?",
      "choix": [
-      "Quand l’hôpital était déjà peu utilisé",
-      "Quand aucun service n’intervient",
-      "Quand l’hôpital était très utilisé avant"
+      "Quand l’hôpital était déjà peu utilisé auparavant",
+      "Quand les équipes intervenaient déjà à domicile",
+      "Quand les hospitalisations étaient fréquentes avant le suivi"
      ],
      "bonne": 2,
      "explication": "Il y a plus de jours à gagner après des séjours nombreux.",
@@ -986,9 +1004,9 @@
     {
      "question": "À quel moment la CTI intervient-elle ?",
      "choix": [
-      "Pendant toute la vie",
+      "Après chaque rendez-vous, selon les besoins du jour",
       "Lors d’une transition, pour un temps limité",
-      "Seulement à l’intérieur de l’hôpital"
+      "Pendant tout le suivi, dans les mêmes conditions"
      ],
      "bonne": 1,
      "explication": "Elle prépare aussi le relais avec le territoire.",
@@ -1001,8 +1019,8 @@
      "question": "Que montrent les études sur les équipes de crise à domicile ?",
      "choix": [
       "Elles peuvent alléger la charge des proches",
-      "Elles suppriment toute hospitalisation",
-      "Leurs preuves sont très solides"
+      "Elles évitent les hospitalisations",
+      "Elles améliorent surtout la reprise des études"
      ],
      "bonne": 0,
      "explication": "La revue Cochrane trouve cet effet, avec une confiance faible.",
@@ -1010,7 +1028,9 @@
       "murphy2015"
      ]
     }
-   ]
+   ],
+   "question": "Quels éléments guident le rythme du suivi ?",
+   "reprise": "Nommer un résultat important pour la personne, en plus du nombre de séjours à l’hôpital."
   }
  ],
  "glossaire": {

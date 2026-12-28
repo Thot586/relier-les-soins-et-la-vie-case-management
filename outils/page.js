@@ -65,17 +65,38 @@
     if (ancre && ancre !== v) amene(ancre, focus);
     else if (focus) titre.focus({ preventScroll: true });
   }
-  /* Les touches de page changent de vue. Les gestes de défilement restent au navigateur. */
+  /* Les boutons changent directement de vue. Le clavier laisse d’abord lire le contenu. */
   const fenetre = () => $('dialog[open]');
   const tourne = sens => { if (vues[n + sens]) montre(n + sens); };
   av.onclick = () => tourne(1);
   re.onclick = () => tourne(-1);
+  const touches = new Map([
+    [' ', 1], ['Enter', 1], ['ArrowRight', 1], ['PageDown', 1],
+    ['ArrowLeft', -1], ['PageUp', -1],
+  ]);
+  function defile(sens) {
+    // Mesurer le contenu réellement lisible entre les barres, sans compter le coussin du bas.
+    const bas = $('.pas').getBoundingClientRect();
+    const haut = $('.barre').getBoundingClientRect();
+    const limite = getComputedStyle($('.pas')).position === 'fixed' && bas.height ? bas.top : innerHeight;
+    const vue = vues[n];
+    const contenu = vue.lastElementChild.getBoundingClientRect();
+    const bord = sens > 0 ? contenu.bottom - limite : -scrollY;
+    if (sens * bord <= 2) return false;
+    const pas = Math.max(1, limite - Math.max(0, haut.bottom) - 48);
+    const avant = scrollY;
+    scrollBy({ top: sens * Math.min(pas, Math.abs(bord) + 2), behavior: 'instant' });
+    return Math.abs(scrollY - avant) > 0.5;
+  }
   addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented || fenetre()) return;
-    if (e.target.closest?.('input,textarea,select,video,[contenteditable],a,button,summary')) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented || document.querySelector('dialog[open]')) return;
+    if (e.target.closest?.('input,textarea,select,video,audio,[contenteditable],a,button,summary,[role="button"],[role="tab"]')) return;
+    const sens = e.shiftKey ? (e.key === ' ' ? -1 : 0) : touches.get(e.key);
+    if (!sens) return;
+    if (defile(sens)) e.preventDefault();
+    else if (!e.repeat && vues[n + sens]) {
       e.preventDefault();
-      tourne(e.key === 'ArrowRight' ? 1 : -1);
+      tourne(sens);
     }
   });
   $('.ici').onclick = () => {
@@ -121,7 +142,7 @@
   }
   function indexe() {
     const fiche = (g, v, el, titre, texte, lieu = '', blocs = null) => ({ g, v, el, titre, texte, lieu, blocs, t: norme(titre)[0], tout: norme(titre + ' ' + lieu + ' ' + texte)[0] });
-    const cours = vues.filter(v => !['accueil', 'mots', 'sources', 'bilan'].includes(v.dataset.partie) && !v.matches('.ouv') && !/-(vf|quiz)(-reponses)?$/.test(v.id)).map(v => {
+    const cours = vues.filter(v => !['accueil', 'mots', 'sources', 'bilan'].includes(v.dataset.partie) && !v.matches('.ouv') && !/-(vf|quiz|cloture)(-reponses)?$/.test(v.id)).map(v => {
       const blocs = lit(v);
       return fiche(0, v, v, $('h2', v).textContent, blocs.map(([, x]) => /[.!?…:»]$/.test(x) ? x : x + ' ·').join(' '), v.dataset.lieu, blocs);
     });

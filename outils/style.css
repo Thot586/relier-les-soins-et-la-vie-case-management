@@ -277,4 +277,12 @@ html.js[data-partie=accueil] :is(.pas,.rang){display:none}
 @media (prefers-contrast:more){.luxe{--encre-3:var(--encre)}.barre,.quoi,.trouve li a,.plan .fenetre-tete,.plan details ul,.tab tr,td{border-color:var(--encre)}}
 @media (forced-colors:active){.p100 i{border:2px solid CanvasText}.p100 .o,.force .o{background:CanvasText}.niche,.ec-image>img{border:1px solid CanvasText}mark{background:Mark;color:MarkText}:is(#lx,.luxe) .vise{outline-color:Highlight}:is(#lx,.luxe) .barre nav a:not(.lx-touche){border-bottom-color:Canvas}:is(#lx,.luxe) .barre nav a[aria-current]:not(.lx-touche){border-bottom-color:Highlight}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.chapitre-question{font-weight:600;max-width:36em;margin-top:.7em}
+.filet h3{margin:0 0 .45em}
+.filet p,.cours-suite{margin:.65em 0 0}
+.piste{margin-bottom:1em}
+.vue .carte .src,.vue .sch .src{margin-top:.7em}
+.cours-suite{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem}
+.cours-suite a,.filet a,.cas-retour a{display:inline-flex;align-items:center;min-height:44px}
+
 @media print{.barre,.pas,.plan,.cherche,.def,.saut,.entrer,.outils,.cherchefaux,.chapsrc{display:none!important}.gloss{columns:auto}.js .vue{display:block!important;break-after:page;padding:0 0 1em}body,body.luxe{font-size:12pt}details::details-content{content-visibility:visible}details>div{display:grid}h1,h2,h3,summary,figcaption{break-after:avoid}.carte,.sch,details,.paroles,.msg,.filet,.etiq,.cmp>li,.niv li,.res li,.res .c,.chaps a,.ec-carte{border:1px solid var(--filet-fort);border-radius:var(--lx-rayon-creux)}.p100 i{border:2px solid var(--lx-laiton-vif)}.p100 .o{background:var(--lx-petrole)}.rep{display:flex;gap:.5em;align-items:center}:is(#lx,.luxe) .choix .lx-choix{min-height:0}.res{height:auto}.res svg{display:none}.res .c,.res li{position:static;transform:none;width:auto;margin:0}.res ul{display:grid;gap:.4em;margin-top:.6em;padding:0;border:0}.res li:before{display:none}}

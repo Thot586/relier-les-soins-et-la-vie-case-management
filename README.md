@@ -26,8 +26,8 @@ En ligne : https://thot586.github.io/relier-les-soins-et-la-vie-case-management/
 
 Ou ouvrir `index.html` dans un navigateur. La page est seule : elle n'a pas besoin d'internet.
 
-- Changez de page avec « Précédent », « Suivant » ou les flèches gauche et droite du clavier.
-- Faites défiler la page avec le doigt, la molette ou les touches habituelles du navigateur.
+- Les boutons « Précédent » et « Suivant » changent de page. Au clavier, Espace, Entrée, → ou Page suivante poursuivent la lecture, puis ouvrent la page suivante. Maj + Espace, ← ou Page précédente remontent la page, puis ouvrent la précédente.
+- Faites défiler la page avec le doigt ou la molette.
 - L'accueil tient sur un écran : la recherche, les chapitres, le glossaire, les sources et le bilan. « Reprendre » rouvre la dernière page lue.
 - Depuis la barre du haut, ouvrez le plan, le glossaire, les sources ou la recherche. Au téléphone, ouvrez le plan pour accéder au glossaire et aux sources. L’accueil n’a pas de retour. La recherche lit le cours, le glossaire et les sources.
 - Un mot souligné montre son explication. « Fermer » ou Échap la referme.
@@ -40,6 +40,7 @@ Tout le contenu est dans `cours.json`. Python 3 suffit.
 ```bash
 python3 outils/controle.py cours.json     # textes, sources et forme
 python3 outils/construire.py              # refait index.html
+node outils/presente.js index.html   # clavier, cas, quiz et impression, demande Playwright
 node outils/regarde.js index.html /tmp/vues   # essai des écrans, de l'accueil, de la barre et de la recherche, demande Playwright
 ```
 

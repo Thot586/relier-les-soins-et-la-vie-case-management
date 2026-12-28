@@ -13,17 +13,24 @@ await Promise.all([[320,568],[360,640],[390,844,'dark'],[768,1024],[844,390],[12
    return [...new Set(r)]});
   if(d.length){bad+=d.length;console.log(w+'x'+h,id,d.join(' | '))}
   if(cap==='toutes'?[390,1280,1920].includes(w):false)await p.screenshot({path:`${out}/${w}-${String(ids.indexOf(id)).padStart(3,'0')}-${id}.png`,fullPage:w==390});}
- // Les flèches changent de page dans l'ordre. Page suivante et Espace défilent sans changer d'adresse.
+ // Les flèches lisent la page jusqu’en bas, puis changent de vue.
  await p.evaluate(()=>{location.hash='accueil'});await p.waitForTimeout(100);
  for(const id of ids){
   const active=await p.$eval('.vue.on',e=>e.id);
   if(active!==id){bad++;console.log(w,'page attendue',id,'page ouverte',active);break}
-  if(id!==ids.at(-1))await p.keyboard.press('ArrowRight');
+  if(id===ids.at(-1))break;
+  let tournee=false;
+  for(let pas=0;pas<100;pas++){
+   const avant=await p.evaluate(()=>scrollY);
+   await p.keyboard.press('ArrowRight');
+   if(await p.$eval('.vue.on',e=>e.id)!==id){tournee=true;break}
+   if(await p.evaluate(()=>scrollY)<=avant)break;
+  }
+  if(!tournee){bad++;console.log(w,'la flèche ne termine pas',id);break}
  }
+ await p.evaluate(()=>scrollTo(0,0));
  await p.keyboard.press('ArrowLeft');
- const adresse=await p.evaluate(()=>location.hash);
- for(const touche of ['PageDown','Space','PageUp'])await p.keyboard.press(touche);
- if(await p.evaluate(()=>location.hash)!==adresse){bad++;console.log(w,'le défilement change la page')}
+ if(await p.$eval('.vue.on',e=>e.id)!==ids.at(-2)){bad++;console.log(w,'la flèche ne recule pas')}
 if(er.length){bad++;console.log(w,er)}
  console.log(w+'x'+h,ids.length+' pages, ordre et défilement vérifiés');await p.close()}));
 const url='file://'+require('path').resolve(f);
