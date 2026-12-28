@@ -228,8 +228,25 @@
     const corps = parseFloat(getComputedStyle(html).fontSize);
     html.toggleAttribute('data-pas-libre', innerWidth <= 22 * corps);
   }
+  // Un élément déjà dans la fenêtre peut garder le focus derrière le pied fixe.
+  const piedEtroit = matchMedia('(max-width: 41.99em)');
+  const projection = $('.projection input');
+  function reveleFocus() {
+    const cible = document.activeElement;
+    if (!piedEtroit.matches || projection.checked || !cible?.closest('.vue.on')) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement !== cible || getComputedStyle(pas).position !== 'fixed' || !pas.offsetHeight) return;
+      const bord = pas.getBoundingClientRect().top - 8;
+      const { bottom } = cible.getBoundingClientRect();
+      if (bottom > bord) scrollBy({ top: Math.ceil(bottom - bord), behavior: 'instant' });
+    });
+  }
+  document.addEventListener('focusin', reveleFocus);
   if ('ResizeObserver' in window) new ResizeObserver(reglePas).observe(pas);
-  addEventListener('resize', reglePas);
+  addEventListener('resize', () => {
+    reglePas();
+    requestAnimationFrame(reveleFocus);
+  });
   html.classList.add('js');
   reglePas();
   const initial = history.state?.lecture;
