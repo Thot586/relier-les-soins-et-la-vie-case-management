@@ -4,7 +4,7 @@ Fait le 25 décembre 2026 par un relecteur automatique qui n'a pas écrit le cou
 Chaque affirmation et chaque source ont été comparées à une source lue. Les verdicts portent sur la version d'avant les corrections.
 Toutes les corrections du tableau final sont faites dans le cours, parfois avec une formulation un peu différente.
 
-Une étude est le plus souvent lue par son résumé. Un texte de loi est souvent lu sur un site qui le reproduit, car Légifrance refuse la lecture automatique. Les pages de droit attendent la relecture d'un juriste.
+Une étude est le plus souvent lue par son résumé. Un texte de loi est souvent lu sur un site qui le reproduit, car Légifrance refuse la lecture automatique. Les pages de droit ont été relues par des juristes (29 décembre 2026).
 
 ## Affirmations
 
