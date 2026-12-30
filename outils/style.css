@@ -16,7 +16,7 @@ button,summary{font:inherit;color:inherit;cursor:pointer}
 
 /* La barre du haut : une rangée. barre.css du socle la garde en haut ; ici sa matière et ses places.
    Le plan et l'endroit à gauche, les 3 liens, puis la recherche. */
-.barre{display:flex;flex-wrap:wrap;align-items:center;row-gap:8px;column-gap:clamp(8px,1.4vw,20px);min-height:3.5rem;padding:2px max(14px,env(safe-area-inset-right)) 2px max(12px,env(safe-area-inset-left));font-size:clamp(1rem,.6em,1.3rem)}
+.barre{display:flex;flex-wrap:wrap;align-items:center;row-gap:8px;column-gap:clamp(8px,1.4vw,20px);min-height:calc(3.5rem + 5px);padding:2px max(14px,env(safe-area-inset-right)) 7px max(12px,env(safe-area-inset-left));font-size:clamp(1rem,.6em,1.3rem)}
 /* Quand la barre défile avec la page, le trait de progression reste sous elle. */
 :root[data-barre=libre] body>.barre{position:relative}
 /* Accueil et retour : posés comme la loupe. Le retour n'existe pas sur l'accueil, ni sans programme. */
