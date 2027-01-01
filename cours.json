@@ -59,7 +59,7 @@
      "D’abord, demander à M. T. K. ce qui s’est passé, sans reproche.",
      "« Vos rendez-vous tombaient pendant votre stage. Ce n’était pas simple. Quel moment vous irait mieux ? »",
      "Déplacer alors les rendez-vous avec son accord.",
-     "Pour le loyer, proposer de l’aide : « 2 mois de retard, ça peut inquiéter. Voulez-vous voir un travailleur social avec moi ? »",
+     "Proposer une aide pour le loyer. « 2 mois de retard, ça peut inquiéter. Voulez-vous voir un travailleur social avec moi ? »",
      "Garder la cuisine comme objectif, puisqu’il l’a choisie."
     ],
     "incertain": [
@@ -117,13 +117,13 @@
        "Le case management y évalue les besoins, planifie, facilite et coordonne les soins.",
        "La liste comprend l’évaluation globale, le plan, l’information, le suivi, la réévaluation et le retour d’informations au médecin traitant.",
        "Le mot « case » veut dire « cas ». Des personnes concernées le jugent péjoratif.",
-       "Rapp et Goscha le rappellent : ce sont les services qu’il faut organiser, pas les personnes."
+       "Pour Rapp et Goscha, les services s’organisent autour de la personne."
       ]
      },
      "critique": {
       "force": 1,
       "texte": [
-       "La note de la HAS date de 2014. Elle porte sur les soins de premier recours, pas sur la seule psychiatrie.",
+       "La note de la HAS date de 2014. Elle concerne les soins de premier recours dans plusieurs disciplines, dont la psychiatrie.",
        "Elle cite des études aux résultats mitigés. Elles concernent surtout d’autres publics que la psychiatrie. Le même mot recouvre des pratiques très différentes."
       ]
      },
@@ -448,7 +448,7 @@
       }
      },
      {
-      "moment": "Après un nouveau courrier de refus, la personne dit : « Faites-le à ma place. »",
+      "moment": "La personne reçoit un nouveau courrier de refus. Elle dit : « Faites-le à ma place. »",
       "dire": "« Encore un refus, il y a de quoi avoir envie de tout lâcher. On peut préparer l’appel ensemble, ou le passer tous les deux. Qu’est-ce qui vous aiderait le plus ? »",
       "pourquoi": "Le découragement est entendu. La personne reçoit de l’aide et garde sa parole.",
       "bloque": {
@@ -457,7 +457,7 @@
       }
      },
      {
-      "moment": "Avant un appel au travailleur social, la personne demande : « Vous allez tout lui raconter ? »",
+      "moment": "Avant l’appel au travailleur social : « Vous allez tout lui raconter ? »",
       "dire": "« Vous avez raison de poser la question, il s’agit de votre vie. Je vous dis ce que j’aimerais transmettre, et pourquoi. Vous me dites ce que vous acceptez. »",
       "pourquoi": "L’inquiétude est prise au sérieux. La personne sait ce qui serait dit, et à qui.",
       "bloque": {
@@ -535,7 +535,7 @@
     {
      "affirmation": "Le nombre d’hospitalisations antérieures compte dans l’effet du suivi intensif.",
      "reponse": true,
-     "explication": "La réduction des jours à l’hôpital est surtout observée quand les hospitalisations étaient nombreuses.",
+     "explication": "Les journées à l’hôpital diminuent surtout après des hospitalisations fréquentes.",
      "sources": [
       "burns2007"
      ]
@@ -573,10 +573,10 @@
      "Elle sort peu et dort mal."
     ],
     "issue": [
-     "L’absence d’hospitalisation ne dit pas tout : reparler avec elle de ses projets et difficultés.",
+     "Elle n’a pas été hospitalisée. Reparler avec elle de ses projets et de ses difficultés.",
      "« Tant mieux si ça va. Vous sortez peu et dormez mal. Comment se passent vos journées ? »",
-     "Puis demander directement, avec calme : « Est-ce qu’il vous arrive de penser au suicide ? »",
-     "Même si elle répond non, faire vite évaluer son état, idées suicidaires comprises.",
+     "Puis demander calmement : « Vous arrive-t-il de penser au suicide ? »",
+     "Même si elle répond non, faire évaluer son état rapidement. Inclure la recherche d’idées suicidaires dans cette évaluation.",
      "Si elle répond oui, ne pas la laisser seule. Un soignant la voit le jour même.",
      "Appeler le 3114. En urgence, appeler le 15 ou le 112.",
      "Décider avec elle du rythme des contacts, avec des relais avant d’alléger."
@@ -588,7 +588,7 @@
     ],
     "titre": "Mme A. S. ne retourne plus à l’hôpital",
     "question_suite": "Quels éléments restent à explorer avec Mme A. S. ?",
-    "activite": "Comparer ce que disent les séjours à l’hôpital et ce que raconte la vie quotidienne. Proposer une première question.",
+    "activite": "Comparer les séjours à l’hôpital et le quotidien de la personne. Proposer une première question.",
     "piste": "Reparler avec elle des études interrompues, des sorties et du sommeil.",
     "sources": [
      "correll2018",
@@ -605,7 +605,7 @@
      ],
      "schema": {
       "type": "niveaux",
-      "titre": "Du suivi léger au suivi complet",
+      "titre": "Intensité du suivi",
       "items": [
        {
         "titre": "Courtage",
@@ -724,7 +724,7 @@
      "critique": {
       "force": 3,
       "texte": [
-       "Cette analyse compare des essais entre eux. Elle montre une association, pas une preuve de cause.",
+       "Cette analyse compare des essais entre eux. L’association observée ne prouve pas un lien de cause à effet.",
        "Les soins habituels en France diffèrent de ceux des essais. Le résultat ne se transpose pas directement."
       ]
      },
@@ -957,7 +957,7 @@
       }
      },
      {
-      "moment": "La personne sort moins et dort mal. Quand une visite de plus est proposée, elle dit : « Vous voulez me surveiller ? »",
+      "moment": "La personne sort moins et dort mal. À la proposition d’une visite supplémentaire, elle répond : « Vous voulez me surveiller ? »",
       "dire": "« Des visites en plus, ça peut ressembler à un contrôle, je comprends. Vos nuits difficiles m’inquiètent. Cette semaine, quel jour et quel endroit vous conviendraient ? »",
       "pourquoi": "La crainte est reconnue. La raison est dite, et la personne choisit la forme.",
       "bloque": {
@@ -966,7 +966,7 @@
       }
      },
      {
-      "moment": "Reçu avec l’accord de la personne, un proche demande : « Avec ce suivi intensif, fini l’hôpital ? »",
+      "moment": "Un proche vient avec l’accord de la personne. Il demande : « Avec ce suivi intensif, fini l’hôpital ? »",
       "dire": "« Après ce que vous avez vécu, c’est normal de vouloir une garantie. Je ne peux pas vous la donner. Ce suivi peut réduire les jours d’hôpital, surtout quand les séjours étaient nombreux. »",
       "pourquoi": "La peur du proche est reconnue. La réponse suit les études, sans promesse.",
       "bloque": {
@@ -1030,7 +1030,7 @@
     }
    ],
    "question": "Quels éléments guident le rythme du suivi ?",
-   "reprise": "Nommer un résultat important pour la personne, en plus du nombre de séjours à l’hôpital."
+   "reprise": "Quel résultat compte pour la personne en dehors des hospitalisations ?"
   }
  ],
  "glossaire": {
